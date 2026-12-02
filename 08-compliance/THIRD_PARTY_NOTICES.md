@@ -17,3 +17,5 @@ This is a proposed dependency inventory; actual installed versions/licenses must
 | LongMemEval (optional) | https://github.com/xiaowu0162/LongMemEval | separate dataset evaluation |
 
 Record all actual additional dependencies incl. TanStack Query, router, Recharts, pytest, etc. Inspect installed package metadata and upstream licenses; preserve notices. Do not redistribute weights unless allowed. Synthetic data own generation, label as such. Fonts/icons license check, no reference screenshots in app. Remove unused deps from final list. Add actual LICENSE for own code only after user choice; do not license third-party material as own.
+
+**M4 frontend packages.** The installed package manifests identify @xyflow/react 13.0.3 and @dagrejs/dagre 3.1.4 as MIT, lucide-react 1.86.0 as ISC, and Geist 1.9.2 as SIL Open Font License. The npm lockfile pins the resolved packages. Release attribution remains part of G9.

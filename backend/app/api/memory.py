@@ -202,3 +202,9 @@ class ConflictParams(BaseModel):
 def conflict_view(request: Request, params: Annotated[ConflictParams, QueryParams()]):
     with transaction(request) as (db, ws):
         return views.conflicts(db, ws, params.state, params.limit, params.offset)
+
+
+@router.get("/evaluation")
+def evaluation_status(request: Request) -> dict[str, Literal["not_run"]]:
+    with transaction(request):
+        return {"status": "not_run"}

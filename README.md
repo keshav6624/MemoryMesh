@@ -95,6 +95,15 @@ From `backend/`, run `.\.venv\Scripts\python.exe -m scripts.smoke_m3`. It opens 
 
 For interactive inspection, create a session via local Swagger, request `GET /api/graph`, submit the verified migration, then request `GET /api/impact/{fact_id}` using the **original** Server A fact ID. Stored arrows run from dependent to prerequisite. Each impact path runs from prerequisite to dependent. `GET /api/conflicts` lists stored conflict events filtered by state. Graph reads work with the LLM disabled.
 
+## Reproduce M4 on Windows
+
+Start the backend and `npm.cmd run dev` in separate terminals as described above. Open [the local workspace](http://127.0.0.1:5173/) in a fresh browser context to start from the untouched simulated fixture.
+
+1. In Explorer, select Server A to inspect the source. Try the trusted migration and look for one direct path to Service B and one transitive path to Job C.
+2. Try the untrusted contradiction and compare evidence and source tiers in Conflicts. In Timeline, compare valid Nov 26 known Nov 27 and known Nov 28, using 2026 dates.
+3. Open Add memory. Extract a supported statement, edit one proposal and cancel. Repeat and select **Confirm and save claim** only after reviewing the fields and exact quote. With the provider disabled, use structured entry to complete the same flow.
+4. In Query Lab, enter Server A and prod for a cited structured answer. With Ollama available, preview a natural-language interpretation before confirming its filters. Evaluation shows its recorded run status.
+
 ## Engineering harness
 
 This is a development specification, not completed software or measured experimental evidence. Extract the contents at the repository root. Start with [START_HERE](START_HERE.md), then [AGENTS](AGENTS.md). Use the implementation milestones in [MASTER_PLAN](MASTER_PLAN.md) and update [PROGRESS](PROGRESS.md) after each gate. The actual application belongs in `backend/`, `frontend/`, `evaluation/`, `datasets/` and `artifacts/` beside these specifications.
