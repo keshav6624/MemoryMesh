@@ -1,0 +1,3 @@
+# Backend implementation prompt
+
+Implement M0/M1/M3 only as requested. Read architecture, DATABASE, DATA_MODELS, API, SECURITY, temporal, arbitration and blast radius docs. Build Pydantic/SQLAlchemy models, isolated workspaces, atomic revision store, source/evidence/events, idempotency and scoped APIs. Preserve both time axes; test exact boundaries, duplicate key and two sessions. Model inference outside write lock; revalidate candidates before commit. Implement dependency traversal with typed edges, review flags, graph DTO and trace. No direct LLM writes or untrusted authority. Use temporary DB integration tests, actual commands and minimal migrations. Return diff summary, failed tests, limitations and walkthrough. Update logs and stop at current gate.

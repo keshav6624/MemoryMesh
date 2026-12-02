@@ -1,0 +1,21 @@
+:root {
+  color-scheme: light;
+  --mm-canvas: #f7f8f5; --mm-surface: #ffffff; --mm-muted: #eef1ec;
+  --mm-text: #202723; --mm-secondary: #646d66; --mm-border: #dde2dc;
+  --mm-brand: #285d4d; --mm-active: #247a59; --mm-warning: #a66a19;
+  --mm-conflict: #b44747; --mm-historical: #61758a; --mm-info: #5266a0;
+  --mm-active-bg: #e6f0e9; --mm-warning-bg: #f9f0dd; --mm-conflict-bg: #f9eded;
+  --mm-history-bg: #f0f3f5; --mm-info-bg: #eef0f7;
+  --mm-warning-text: #795218; --mm-focus: #285d4d;
+  --mm-font: Geist, Inter, system-ui, sans-serif;
+  --mm-mono: "Geist Mono", ui-monospace, Consolas, monospace;
+  --mm-space-1: 4px; --mm-space-2: 8px; --mm-space-3: 12px; --mm-space-4: 16px;
+  --mm-space-5: 20px; --mm-space-6: 24px; --mm-space-8: 32px; --mm-space-10: 40px;
+  --mm-space-12: 48px; --mm-space-16: 64px;
+  --mm-radius: 6px; --mm-panel-radius: 8px;
+  --mm-topbar: 52px; --mm-sidebar: 220px; --mm-inspector: 328px; --mm-statusbar: 28px;
+  --mm-button-height: 36px; --mm-input-height: 40px; --mm-row-height: 44px;
+  --mm-fast: 140ms; --mm-panel-motion: 200ms;
+}
+:focus-visible { outline: 2px solid var(--mm-focus); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; } }

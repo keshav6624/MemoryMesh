@@ -1,0 +1,3 @@
+# Master implementation prompt
+
+Read AGENTS.md, START_HERE.md, PROJECT_CONTEXT.md, MASTER_PLAN.md, PROGRESS.md and DECISIONS.md. Inspect actual repo and Git status. Identify first unverified milestone, list required contracts and tests, then implement only that slice. Keep React/FastAPI/SQLite/NetworkX and provider abstraction fixed. Never fabricate model output or benchmark results, never silently change design. Use actual commands and report exit status, blockers and paths. Update progress and disclosure logs. Explain code to human. Do not run destructive commands, spend money, publish or submit without approval. Stop at gate. If no app exists, start M0: config, schema, fixture, session, health and tests. Do not build UI until core works.

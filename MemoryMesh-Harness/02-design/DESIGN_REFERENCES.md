@@ -1,0 +1,5 @@
+# Design references and application
+
+Use design patterns, not screenshots/assets as product content. References: [Linear](https://linear.app/) compact navigation and hierarchy; [Obsidian](https://obsidian.md/) focused graph neighborhoods; [GitHub Primer](https://primer.style/) review diff, spacing; [Sentry](https://sentry.io/) event trace and inspector; [Stripe](https://stripe.com/) tables and aligned numbers; [Raycast](https://www.raycast.com/) keyboard-first search, optional. [React Flow](https://reactflow.dev/) custom nodes and layout implementation.
+
+For visual review open these sites or product docs yourself; write notes on specific patterns. No tracing proprietary screenshots, logos or copying source. Original memory mesh mark can be five connected nodes within a square; do not use third-party brand marks. Compose a restrained white/green workspace. Capture actual app screenshots from own running build for presentation. A reference isn't proof that our design is original or accessible. Compare screenshot against DESIGN_SYSTEM and accessibility criteria. Use system fallback fonts if font assets cannot be licensed/loaded. Avoid extra hero screen for demo.
