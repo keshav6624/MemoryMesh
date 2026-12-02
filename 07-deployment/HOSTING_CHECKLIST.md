@@ -9,6 +9,7 @@
 - [ ] Public URL opens from incognito/mobile with laptop off.
 - [ ] Two isolated sessions: updates/reset in one do not affect other.
 - [ ] Reload and restart preserve session data; invalid/expired session handled.
+- [ ] Before public deployment, verify that the retention policy reclaims expired demo workspaces and preserves active workspaces and evaluation data.
 - [ ] Run real claim extraction, NLI conflict, impact, timeline, query; record results.
 - [ ] Actual benchmark report visible and not invented.
 - [ ] Monitor quota and cost through evaluation period; release pinned.
