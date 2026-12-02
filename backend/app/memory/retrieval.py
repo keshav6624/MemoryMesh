@@ -196,13 +196,18 @@ def detail(db: Session, ws: Workspace, rid: str) -> Detail:
     )
 
 
-def query(db: Session, ws: Workspace, request: Query) -> QueryResult:
+def evidence_line(fact: RevisionDTO) -> str:
+    context = context_key(fact.context.environment, fact.context.scope)
+    return f"{fact.entity} · {fact.predicate} · {context}: {fact.value}"
+
+
+def query(db: Session, ws: Workspace, request: Query, neural=None) -> QueryResult:
     filters = request.filters
     stmt, valid, known = snapshot(ws, filters)
     rows = db.execute(stmt.where(Revision.state != "QUARANTINED")).all()
     trace = [
         "STRUCTURED_FILTERS",
-        "NLI_UNAVAILABLE",
+        "NLI_NOT_USED_FOR_QUERY",
         f"CLOCK_MODE={ws.clock_mode}",
         f"VALID_AT={from_micros(valid).isoformat()}",
         f"KNOWN_AT={from_micros(known).isoformat()}",
@@ -261,7 +266,27 @@ def query(db: Session, ws: Workspace, request: Query) -> QueryResult:
                 cited_revision_ids=[],
                 trace=[*trace, "NO_VALID_EVIDENCE"],
             )
-        rows = sorted(rows, key=lambda row: (-authority[row[0].id], row[0].id))
+        scores = {}
+        if neural and request.question and status == "ANSWER":
+            ranked = neural.similarities(
+                request.question,
+                [
+                    (r.id, f"{f.entity_key} {f.predicate} {r.value_text} in {f.context_key}")
+                    for r, f in rows
+                ],
+            )
+            if ranked is None and not (filters.entity or filters.predicate):
+                status, reason = "REVIEW", "SEMANTIC_RANKING_UNAVAILABLE"
+            if ranked is not None:
+                scores = ranked
+                trace.append("SEMANTIC_RANKING")
+                if not filters.entity and not filters.predicate:
+                    rows = [(r, f) for r, f in rows if ranked[r.id] >= 0.45]
+                    if not rows:
+                        status, reason = "ABSTAIN", "NO_SEMANTIC_MATCH"
+        rows = sorted(
+            rows, key=lambda row: (-scores.get(row[0].id, 0), -authority[row[0].id], row[0].id)
+        )
     if len(rows) > 5:
         trace.append("RESULTS_TRUNCATED")
     facts = describe(db, ws.id, rows[:5], known)
@@ -269,11 +294,7 @@ def query(db: Session, ws: Workspace, request: Query) -> QueryResult:
         fact.evidence = fact.evidence[:1]
     answer = None
     if status == "ANSWER":
-        lines = []
-        for fact in facts:
-            context = context_key(fact.context.environment, fact.context.scope)
-            lines.append(f"{fact.entity} · {fact.predicate} · {context}: {fact.value}")
-        answer = "\n".join(lines)
+        answer = "\n".join(evidence_line(fact) for fact in facts)
     return QueryResult(
         status=status,
         facts=[] if blocked else facts,

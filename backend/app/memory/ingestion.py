@@ -37,6 +37,7 @@ def uid() -> str:
 def result(event: Event) -> Resolution:
     return Resolution(
         action=event.action,
+        nli=event.nli,
         event_id=event.id,
         reason_codes=event.reason_codes,
         new_revision_ids=event.new_revision_ids,
@@ -251,7 +252,9 @@ class RevisionWriter:
         self.db.flush()
         return fact.id
 
-    def incoming(self, claim: Claim, fact: str, state: str, previous: str | None = None) -> str:
+    def incoming(
+        self, claim: Claim, fact: str, state: str, previous: str | None = None, *, review=False
+    ) -> str:
         if state == "ACTIVE" and claim.end is not None and claim.end <= self.time:
             state = "HISTORICAL"
         return self.insert(
@@ -263,6 +266,7 @@ class RevisionWriter:
             precision=claim.precision,
             state=state,
             previous=previous,
+            review=review,
             links=[self.evidence.id],
         )
 
@@ -312,8 +316,10 @@ class RevisionWriter:
         return pairs
 
 
-def ingest(db: Session, ws: Workspace, body: Ingest, *, fact_limit: int) -> Resolution:
-    return _commit_request(db, ws, body, fact_limit, None, None)
+def ingest(
+    db: Session, ws: Workspace, body: Ingest, *, fact_limit: int, assessment=None
+) -> Resolution:
+    return _commit_request(db, ws, body, fact_limit, None, None, assessment)
 
 
 def apply_fixture(
@@ -323,9 +329,10 @@ def apply_fixture(
     event_key: str,
     idempotency_key: str,
     fact_limit: int,
+    assessment=None,
 ) -> Resolution:
     body = Ingest(claim=event.proposal(), input_text=event.quote, idempotency_key=idempotency_key)
-    return _commit_request(db, ws, body, fact_limit, event, event_key)
+    return _commit_request(db, ws, body, fact_limit, event, event_key, assessment)
 
 
 def _commit_request(
@@ -335,6 +342,7 @@ def _commit_request(
     fact_limit: int,
     fixture: FixtureEvent | None,
     fixture_key: str | None,
+    assessment=None,
 ) -> Resolution:
     owner = ws.id
     request_hash = digest(
@@ -360,6 +368,7 @@ def _commit_request(
     observed = utc_now()
     last = db.scalar(select(func.max(Event.created_at)).where(Event.workspace_id == owner))
     latest = max(last or 0, ws.simulated_now or 0)
+    nli = assessment[1] if assessment and assessment[0] == last else None
     if fixture:
         timestamp = instant(fixture.recorded)
         if (
@@ -397,6 +406,11 @@ def _commit_request(
         ):
             raise ApiError(429, "FACT_LIMIT", "Workspace fact limit reached.")
     conflicts = []
+    review = bool(
+        nli
+        and decision.action in {"ACCEPT", "COEXIST"}
+        and any(pair["semantic_review"] for pair in nli["pairs"])
+    )
     if decision.action in {"MERGE", "SUPERSEDE", "MODIFY"}:
         writer.replace(decision, claim)
     elif decision.action == "DISPUTE":
@@ -404,7 +418,7 @@ def _commit_request(
     elif decision.action != "REJECT":
         state = "QUARANTINED" if decision.action == "QUARANTINE" else "ACTIVE"
         fact = writer.new_fact(claim)
-        rid = writer.incoming(claim, fact, state)
+        rid = writer.incoming(claim, fact, state, review=review)
         if decision.action == "QUARANTINE":
             writer.link_contradictions(fact, claim, decision.targets)
             conflicts = [(c.id, rid) for c in decision.targets]
@@ -414,11 +428,15 @@ def _commit_request(
         idempotency_key=body.idempotency_key,
         request_hash=request_hash,
         action=decision.action,
-        reason_codes=[decision.reason, "NLI_UNAVAILABLE"],
+        reason_codes=[
+            decision.reason,
+            "NLI_OBSERVED" if nli else "NLI_UNAVAILABLE",
+            *(["NEEDS_REVIEW"] if review else []),
+        ],
         incoming_evidence_id=ev.id,
         old_revision_ids=[c.id for c in decision.targets],
         new_revision_ids=writer.created,
-        nli=None,
+        nli=nli,
         impacted=[],
         created_at=timestamp,
         observed_at=observed,

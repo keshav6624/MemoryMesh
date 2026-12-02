@@ -34,6 +34,12 @@ describe('health', () => {
     respond(503, degraded)
     await expect(readHealth()).rejects.toThrow('Invalid health response')
   })
+
+  it('reads the ready local model components', async () => {
+    const ready = { ...degraded, status: 'ready', embedding: 'ready', nli: 'ready', llm: 'ready' }
+    respond(200, ready)
+    await expect(readHealth()).resolves.toEqual(ready)
+  })
 })
 
 describe('workspace bootstrap', () => {

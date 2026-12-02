@@ -1,6 +1,22 @@
 # Architecture decision records
 
+**G3 sign-off, 2 Dec 2026.** Retain the two-request contract. Extract returns an editable preview and can record inference telemetry. Only a separately submitted claim, original text and idempotency key enter the deterministic public ingestion transaction. The server validates the request and evidence and assigns tier 0. The API cannot attest that a person inspected a client submission. M4 T11 must require an explicit user action after editable review. Structured ingestion stays available during outages.
+
+## ADR-013 · M2 neural inference and provider boundaries · 2026-12-02
+
+Use pinned Hugging Face safetensors and tokenizers with CPU Transformers and four Torch threads. MiniLM uses masked mean pooling and L2 normalization. DeBERTa uses its own configuration labels and softmax in both directions. Keep bounded model-specific vector and pair caches per application process. Weights download explicitly before offline use. Model loading is lazy.
+
+Ingestion takes a workspace-scoped candidate snapshot, performs inference outside the write lock, and rechecks the event time inside the M1 transaction. If another mutation intervened it discards the stale scores. Arbitration still reads all exact candidates. Up to eight comparisons carry revision IDs, both direction scores, similarity and model revision. A high contradiction score on a same-entity semantic neighbor can request review. Only the existing deterministic policy writes claims and assigns authority.
+
+Provider calls serialize per application. The selected server configuration, consent and rate limits govern cloud use. Extraction returns proposals for confirmation. Question interpretation returns a preview and anchors explicit entity/environment mentions to eligible workspace data. Generation accepts cited evidence lines or a single cited value. Invalid citations or unsupported generated prose return the deterministic answer. Metadata telemetry stores timings, model identity and available token counts. Test doubles run separately from recorded real-model probes. Human review of G3 is pending.
+
 G2 human approval on 2 Dec 2026 confirms ADR-012 and its audit clarification.
+
+### Extraction reliability review · 2 Dec 2026
+
+Keep the compact first pass and its bounded Pydantic response. The baseline model sometimes emitted a valid empty list for an explicit runtime fact. Replacing the first pass with examples also made the small model attempt unsupported claims. One additional schema-constrained inference is allowed for an invalid grounded proposal or an empty list with an explicit statement cue. Cues only select a retry. The repair uses different illustrative sentences and requires explicit intent and nullable dates. Relative-day lookup uses the server's workspace clock. Both attempts share a deadline and each consumes an inference quota slot. Transport failures and malformed provider envelopes return errors. Telemetry distinguishes a schema failure from a transport failure.
+
+Apply the same evidence, role, date and authority boundaries to both passes. Explicit date bounds, simple subject/runtime inversions and ambiguous speculative wording can cause rejection. A failed batch yields no confirmed claim. Exact substrings alone cannot establish that a predicate or interpretation is correct, so all proposals still require confirmation. Structured entry remains available. T06 and T07 use the G3 evidence defined in `06-quality/QUALITY_GATES.md`; an approved Groq credential and live account/model check remain necessary before any claim of hosted readiness.
 
 | ADR | Accepted design decision | Reason / rejected alternative |
 |---|---|---|

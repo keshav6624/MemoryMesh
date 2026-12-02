@@ -1,9 +1,9 @@
 export interface Health {
-  status: 'degraded' | 'unavailable'
+  status: 'ready' | 'degraded' | 'unavailable'
   db: 'ready' | 'unavailable'
-  embedding: 'not_initialized'
-  nli: 'not_initialized'
-  llm: 'not_initialized' | 'disabled' | 'unconfigured'
+  embedding: 'ready' | 'unavailable' | 'not_initialized'
+  nli: 'ready' | 'unavailable' | 'not_initialized'
+  llm: 'ready' | 'unavailable' | 'not_initialized' | 'disabled' | 'unconfigured'
   mode: 'ollama' | 'groq' | 'disabled'
 }
 
@@ -21,11 +21,11 @@ function isObject(input: unknown): input is Record<string, unknown> {
 
 function isHealth(input: unknown): input is Health {
   return isObject(input)
-    && ((input.status === 'degraded' && input.db === 'ready')
+    && (((input.status === 'degraded' || input.status === 'ready') && input.db === 'ready')
       || (input.status === 'unavailable' && input.db === 'unavailable'))
-    && input.embedding === 'not_initialized'
-    && input.nli === 'not_initialized'
-    && (input.llm === 'not_initialized' || input.llm === 'disabled' || input.llm === 'unconfigured')
+    && typeof input.embedding === 'string' && ['not_initialized', 'ready', 'unavailable'].includes(input.embedding)
+    && typeof input.nli === 'string' && ['not_initialized', 'ready', 'unavailable'].includes(input.nli)
+    && typeof input.llm === 'string' && ['not_initialized', 'ready', 'unavailable', 'disabled', 'unconfigured'].includes(input.llm)
     && (input.mode === 'ollama' || input.mode === 'groq' || input.mode === 'disabled')
 }
 

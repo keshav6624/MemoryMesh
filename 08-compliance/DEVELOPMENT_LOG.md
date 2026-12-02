@@ -1,5 +1,64 @@
 # Chronological development log
 
+**G3 VERIFIED · M2 COMPLETE · 2 Dec 2026.** The human independently ran the M2 smoke and reviewed the extraction limitations. Codex verified the separate preview and ingestion routes against the API and extraction contracts. A new offline regression reproduced the incorrect Java subject with a provider double. Extraction and attempted submission of the whole preview left memory unchanged. A reviewed submission with an absent quote returned 422. Explicit submission of the edited claim persisted the corrected subject with public authority 0. No production code change was required for sign-off. From backend, python -m pytest -q passed 88 tests in 23.43 s (previously 87), ruff check . passed and ruff format --check . passed on 40 files. Previous separately run real CPU tests (4) and frontend tests (6) remain the recorded evidence. Original extraction improved from 3/7 to 7/7 supported inputs; independent extraction matched 3/5 with two incorrect interpretations. Local Ollama and deterministic outage fallback were verified. Groq remains unverified. M4 T11 requires editable claim review and explicit confirmation. Historical transcripts and intermediate trials are retained.
+
+## 2026-12-02 · M2 implementation and G3 completion review
+
+M1 base `b9191262027fc4aaaf6c1d2f83dc205cd761cf30`. The interrupted implementation supplied the local CPU model adapters, workspace-scoped hybrid retrieval, Ollama/Groq adapters and real-model smoke scripts. This completion pass reused the installed environment and weights. It investigated misses, added a bounded extraction repair, stricter evidence checks, fixed evaluation expectations and reran regression and live validation. Human G3 approval is pending.
+
+### Files in the M2 working tree
+
+| Area | Created | Modified |
+|---|---|---|
+| Inference | `backend/app/intelligence/{assets,neural,provider,service,tasks}.py` | `backend/app/{api/memory,api/routes,core/config,main,memory/ingestion,memory/retrieval,schemas/foundation,schemas/memory}.py` |
+| Tools and tests | `backend/scripts/{download_models,smoke_m2,smoke_m2_cases}.py`, `backend/tests/{conftest,model_smoke_m2,unit/test_intelligence}.py` | `backend/{pyproject.toml,requirements.txt,scripts/smoke_m1.py,tests/integration/test_memory.py}` |
+| Frontend and configuration | | `.env.example`, `frontend/src/{App.tsx,services/foundation.ts,services/foundation.test.ts}` |
+| Documentation and evidence | Baseline `M2_EXTRACTION.txt`, `M2_SMOKE.txt`, four development trial transcripts, `M2_EXTRACTION_REVIEW.txt`, `M2_INDEPENDENT.txt` and `M2_SMOKE_REVIEW.txt` under `08-compliance/` | `README.md`, `PROGRESS.md`, `DECISIONS.md`, `08-compliance/{DEVELOPMENT_LOG,AI_USAGE,REQUIREMENTS_TRACEABILITY,THIRD_PARTY_NOTICES}.md` |
+
+### Extraction investigation
+
+The baseline Ollama responses parsed successfully on all ten original inputs. Three of the six empty lists were misses on supported inputs. One migration was misread as installed software and failed evidence validation. The model and its instructions influenced these failures; the evidence does not isolate an effect of model size. Temperature, model, weights, token budget and public ingestion contract were held constant. No fine-tuning or new dependency was used.
+
+| Original-cohort development run | Correct / 8 expected claims | Incorrect returned claims | Empty abstentions / 3 | Observation |
+|---|---:|---:|---:|---|
+| [Baseline](M2_EXTRACTION.txt) | 4 | 0 | 3 | Three supported inputs fully correct. One invalid migration rejected. |
+| [Short mapping examples](M2_EXTRACTION_TRIAL.txt) | 2 | 5 | 1 | A verbatim quote could accompany a swapped entity and value. |
+| [Full JSON examples](M2_EXTRACTION_TRIAL2.txt) | 3 | 4 | 0 | Role mapping improved on individual cases. Missing dates and attempted unsupported proposals remained. |
+| [Required date and intent fields](M2_EXTRACTION_TRIAL3.txt) | 5 | 2 | 0 | Recovered explicit and relative migrations; one two-fact response used string values for null bounds. |
+| [First bounded-repair run](M2_EXTRACTION_TRIAL4.txt) | 7 | 0 | 3 | One repair returned the then-generic provider/schema error. This evaluation exited 1. The old error cannot distinguish transport from schema failure retrospectively. |
+| [Final bounded repair](M2_EXTRACTION_REVIEW.txt) | 8 | 0 | 3 | All seven supported inputs fully correct, including both facts in the multi-sentence input. Three second attempts. |
+
+The final repair schema requires nullable date fields and an intent. Application date parsing enforces supported timestamps and half-open bounds. Explicit role and date checks reject certain verbatim-but-wrong proposals. The app retains interactive confirmation and structured entry because paraphrases can still mislead the model. Each evaluation compares all normalized semantic fields and checks that returned evidence is a verbatim substring. An incorrect substitution counts as both an extra claim and a missing expected claim. Schema or evidence errors are reported separately from clean abstentions.
+
+### Commands and results
+
+All Python commands used `backend/.venv/Scripts/python.exe` with `backend/` as the working directory unless noted.
+
+| Check | Actual command | Outcome |
+|---|---|---|
+| Offline complete suite | `-m pytest -q` | 87 passed in 20.82 s, exit 0. Covers M0/M1, injected provider failures, invalid schema and evidence, repair accounting, public source tier, snapshot visibility, workspace isolation and citation checks. |
+| Real CPU tests, separately collected | `-m pytest -q tests/model_smoke_m2.py -m model_smoke` | 4 passed in 33.96 s, exit 0. Torch emitted one upstream JIT deprecation warning. |
+| Python quality | `-m ruff check .`, `-m ruff format --check .`, `-m pip check` | All exited 0. Forty files formatted; no broken requirements. |
+| Frontend from `frontend/` | `npm.cmd run test`, `npm.cmd run lint`, `npm.cmd run typecheck`, `npm.cmd run build` | All exited 0. Six Vitest tests passed. Vite built 18 modules. |
+| M1 live regression | `-m scripts.smoke_m1` | Five scenarios passed against loopback Uvicorn. A/D preserved the historical cutoffs, B quarantined, C required context and E abstained. |
+| Real local extraction | `-m scripts.smoke_m2_cases --set original`, `-m scripts.smoke_m2_cases --set independent` | See the scored transcripts. Deliberate pacing between inputs is excluded from latency. The baseline records provider duration; the reruns also record request wall time including any repair. |
+| Real application smoke | `-m scripts.smoke_m2` | Temporary SQLite, in-process FastAPI HTTP routes, real CPU models and loopback Ollama. Original and review transcripts are retained separately. |
+| Cloud | Loaded project settings and printed only credential presence | False. No cloud request was made. Groq connectivity and account-specific model compatibility remain unverified. G3 specifies a provider schema test or disclosed outage; the local provider supplies that test. |
+
+CPU Torch 2.15.0+cpu, Transformers 4.57.6, NumPy 2.5.5, tokenizers 0.22.2, safetensors 0.8.0, SentencePiece 0.2.3, HTTPX 0.29.0 and Groq 1.7.0 were present. The pinned model directories totaled 91,335,697 bytes for MiniLM and 292,012,496 bytes for DeBERTa. The local Ollama inventory reported 2,019,393,189 bytes for `llama3.2:3b`. A restricted loopback status request timed out; the permitted local-service check succeeded. The smoke reports backend peak working set separately from Ollama.
+
+### Final observed results
+
+Both scored cohorts and the FastAPI smoke exited 0. The original ten cases used 13 model calls. All 8 expected claims and all 3 abstentions matched. One invalid migration proposal and two empty responses triggered successful repairs. Median request latency was 7.991 s (2.423–16.954 s). Baseline single-call provider latency was 2.172–14.297 s with a median of 2.805 s.
+
+The [independent run](M2_INDEPENDENT.txt) used 11 calls for eight cases. Five inputs were supported. Three claims matched, two expected claims were missed and two incorrect claims were returned. Three other inputs correctly abstained, one each for ambiguity, unsupported content and an adversarial instruction. One invalid migration proposal was rejected and repaired. Both cohorts had zero final schema failures, zero terminal validation errors and verbatim quotes for all returned claims. Claim precision/recall was 100%/50% at baseline, 100%/100% on the final original cohort, and 60%/60% on the independent cases. The independent errors were a subject of `Java` instead of `the compiler on Atlas` and an `ASSERT` intent on an explicit bounded correction. The latter returned both date bounds correctly. The independent median was 11.090 s (2.886–23.391 s). These are small synthetic engineering probes; the release evaluation remains due at M5.
+
+In the [real application smoke](M2_SMOKE_REVIEW.txt), MiniLM ranked runtime evidence 0.547178 versus 0.028097 for unrelated evidence. The 384-dimensional cold embedding comparison took 10.645 s. Forward NLI maxima were contradiction 0.998658 (open/closed, 747 ms), entailment 0.989641 (dog running/animal moving, 139 ms), and neutral 0.943291 (open door/blue wall, 134 ms). Timings include both NLI directions. Peak backend working set was 636,690,432 bytes (607.2 MiB), excluding the separate Ollama service.
+
+The public Python 3.9 proposal took 10.922 s. Its conflict scored 0.992789 contradiction and deterministic policy quarantined it. The raw question parser incorrectly proposed `interpreter` as the entity. The workspace-scoped preview anchored the explicitly named Server A and production for review (8.656 s). Confirmed filters followed by semantic ranking yielded an Ollama answer of Python 3.12 with the eligible citation (7.532 s). The Nov 26 query as known Nov 27 returned Python 3.10. Missing context yielded review, and the equal-authority dispute abstained. Disconnecting the test application's provider returned HTTP 503, degraded health and a cited deterministic historical answer.
+
+Git verification used `git diff --check`, `git diff --cached --check` and `git diff --no-index --check -- /dev/null <path>` for each intended new file. The audit also checked ignore rules and inspected intended files for binary contents, sensitive paths and common credential signatures. The incidental terminal-output file remains outside the intended changes. The index is empty. Expired-workspace cleanup and capacity verification remain prerequisites for M6 public deployment. The [Windows verification procedure](../README.md#run-m2-locally-on-windows) covers the outstanding human G3 review.
+
 **G2 sign-off, 2 Dec 2026.** The human supplied the five-scenario output and explicitly approved G2 and the local M1 commit. The final pre-commit regression run passed all 66 backend tests.
 
 Actual initial entry: 2026-12-02, AI-assisted planning harness generated; implementation not started or verified in this package. Human review pending. Do not manufacture prior entries or claim code completed.

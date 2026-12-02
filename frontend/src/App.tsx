@@ -2,6 +2,8 @@ import { useEffect, useState } from 'react'
 import { openWorkspace, readHealth, type Health, type Workspace } from './services/foundation'
 
 const inferenceLabels = {
+  ready: 'Ready',
+  unavailable: 'Unavailable',
   not_initialized: 'Not initialized',
   disabled: 'Disabled',
   unconfigured: 'Missing configuration',
@@ -57,7 +59,7 @@ export default function App() {
               <dl>
                 <dt>Database</dt><dd>{health.db === 'ready' ? 'Ready' : 'Unavailable'}</dd>
                 <dt>Model services</dt>
-                <dd>{health.status === 'degraded' ? 'Degraded' : 'Unavailable'}</dd>
+                <dd>{health.status === 'degraded' ? 'Degraded' : inferenceLabels[health.status]}</dd>
                 <dt>Embedding</dt><dd>{inferenceLabels[health.embedding]}</dd>
                 <dt>NLI</dt><dd>{inferenceLabels[health.nli]}</dd>
                 <dt>LLM · {providerLabels[health.mode]}</dt>

@@ -1,5 +1,23 @@
 # Requirement traceability matrix
 
+**Final G3 sign-off, 2 Dec 2026.** T06 passed real CPU embedding/NLI checks. T07 passed local Ollama schema, quote and outage checks. The human reproduced the smoke and reviewed the independent errors. R4/R6 confirmation evidence is in test_extracted_claim_requires_separate_reviewed_submission in backend/tests/integration/test_memory.py. M4 T11 owns editable review and explicit save. Before public deployment verify Groq connectivity, expired-workspace cleanup and capacity. Continue reporting measured component readiness and preserving structured fallback.
+
+## M2 verification · 2 Dec 2026
+
+| Requirement | Observed evidence |
+|---|---|
+| R2 and R7 | `backend/app/intelligence/neural.py` records both NLI directions, labels and source model revision. Four explicit real-model tests cover embeddings and all three labels. The live Python 3.9 contradiction scored 0.99279 and M1 assigned quarantine using server authority. |
+| R3 and R4 | The live query returned Python 3.10 for Nov 26 as known Nov 27, with the original revision and evidence. Confirmed structured input travels through the original M1 transaction. |
+| R5 | Question preview, workspace/temporal eligibility, MiniLM ranking, citation checks, ambiguous-context review, dispute abstention and outage fallback are exercised by the real smoke and the integration suite. |
+| R6 | Local Ollama extracted a synthetic low-authority contradictory claim. Trusted changes used the existing simulated fixture. Raw inputs, model proposals and API outcomes are in [M2_SMOKE.txt](M2_SMOKE.txt) and [M2_EXTRACTION.txt](M2_EXTRACTION.txt). |
+
+| M2 task / gate | Completion evidence |
+|---|---|
+| T06 / G3 | Pinned MiniLM and DeBERTa CPU smoke and four separately collected real-model tests. See `backend/tests/model_smoke_m2.py` and the [application rerun](M2_SMOKE_REVIEW.txt). |
+| T07 / G3 | Ollama schema output, verbatim quote checks, provider outage, quota-bounded repair and deterministic structured fallback. Original cohort 8/8 expected claims. On the independent set 3/5 matched and two incorrect proposals needed human correction. All six non-factual inputs across the two cohorts produced empty lists. [Original rerun](M2_EXTRACTION_REVIEW.txt) · [Independent cases](M2_INDEPENDENT.txt) |
+
+G3 awaits human review. The gate accepts a real provider schema test or disclosed outage. The Ollama path supplies live evidence. Groq account/model connectivity remains unverified pending an approved credential. Held-out release evaluation, graph propagation and deployment remain open at their respective gates.
+
 | ID | Official need (paraphrased) | Proposed implementation | Verification evidence |
 |---|---|---|---|
 | R1 | memory graph and relationships | NetworkX, typed DB edges, React Flow | graph API, cycle/diamond test, demo |

@@ -1,6 +1,12 @@
 # AI assistance disclosure log
 
+**G3 verified, 2 Dec 2026.** The developer independently executed the M2 smoke and reviewed the two incorrect independent proposals, then approved G3 subject to final checks. Codex inspected the routes, added and ran a regression for successful preview, edited confirmation and invalid evidence, and prepared the release records. The automated regression was performed by Codex.
+
+**M2 · 2 Dec 2026.** OpenAI Codex implemented CPU embedding/NLI adapters, the local and configurable cloud provider paths, proposal validation, grounded retrieval, readiness reporting, tests and reproduction scripts. Codex installed the dependencies into the project venv, downloaded pinned public models, ran the real local demos and documented rejected outputs and outages. The recorded Ollama text and neural scores came from local inference. Human G2 approval applies to M1. Human M2 review is pending.
+
 On 2 Dec 2026 the human reproduced the G2 smoke and approved the local M1 commit. Codex recorded sign-off and prepared the reviewed files.
+
+**M2 completion pass · 2 Dec 2026.** Codex inspected the original Ollama transcripts, revised the extraction and evidence checks, authored synthetic case expectations and regression tests, and ran the validation commands. The eight independent texts and their expected fields were specified before inference. Both the prompt and the evaluation were AI-assisted. Raw provider responses, rejected batches and timings were captured from the local services. The developer has yet to reproduce or approve G3. [Development log](DEVELOPMENT_LOG.md)
 
 Initial actual assistance: ChatGPT generated engineering planning/specification harness at user request on 2 Dec 2026. No application code, benchmark result, deployment or submission was produced by this planning artifact. User must record all subsequent AI assistance truthfully. Official rules permit AI tools but require disclosure of significant third-party components and understanding of implementation. This log is recommended transparency, not a mandated format.
 

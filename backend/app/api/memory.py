@@ -14,6 +14,8 @@ from app.api.routes import validate_write_origin
 from app.core.errors import ApiError
 from app.database.models import Workspace
 from app.database.sessions import SESSION_COOKIE, TOKEN_FORMAT
+from app.intelligence import service
+from app.intelligence.tasks import Extract, extract
 from app.memory import retrieval
 from app.memory.demo import EVENTS
 from app.memory.ingestion import apply_fixture, ingest
@@ -85,13 +87,24 @@ def transaction(
 
 @router.post("/memories/ingest")
 def structured_ingest(body: Ingest, request: Request) -> Resolution:
+    assessment = service.prepare(body, request, transaction)
     with transaction(request, write=True) as (db, ws):
-        return ingest(db, ws, body, fact_limit=request.app.state.settings.max_workspace_facts)
+        return ingest(
+            db,
+            ws,
+            body,
+            fact_limit=request.app.state.settings.max_workspace_facts,
+            assessment=assessment,
+        )
 
 
 @router.post("/demo/event")
 def demo_event(body: DemoEvent, request: Request) -> Resolution:
     fixture = EVENTS[body.event_key]
+    data = Ingest(
+        claim=fixture.proposal(), input_text=fixture.quote, idempotency_key=body.idempotency_key
+    )
+    assessment = service.prepare(data, request, transaction)
     with transaction(request, write=True) as (db, ws):
         return apply_fixture(
             db,
@@ -100,6 +113,7 @@ def demo_event(body: DemoEvent, request: Request) -> Resolution:
             body.event_key,
             body.idempotency_key,
             request.app.state.settings.max_workspace_facts,
+            assessment,
         )
 
 
@@ -128,7 +142,12 @@ def memory_detail(id: UUID, request: Request) -> Detail:
         return retrieval.detail(db, ws, str(id))
 
 
+@router.post("/memories/extract")
+async def extract_proposals(body: Extract, request: Request):
+    opts, clock = service.options(request, transaction)
+    return await extract(request.app.state.provider, body.text, opts, clock)
+
+
 @router.post("/query")
-def structured_query(body: Query, request: Request) -> QueryResult:
-    with transaction(request) as (db, ws):
-        return retrieval.query(db, ws, body)
+async def structured_query(body: Query, request: Request) -> QueryResult:
+    return await service.query(body, request, transaction)

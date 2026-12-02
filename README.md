@@ -12,6 +12,7 @@ Backend terminal
 if (-not (Test-Path .env)) { Copy-Item .env.example .env }
 Set-Location backend
 python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.15.0+cpu
 .\.venv\Scripts\python.exe -m pip install -r requirements-dev.txt
 .\.venv\Scripts\python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8000
 ```
@@ -64,6 +65,29 @@ foreach ($cutoff in '2026-11-27', '2026-11-28') {
 ```
 
 The Nov 27 cutoff returns Python 3.10. The Nov 28 cutoff returns Python 3.12, with the cited revision and the simulated source quote. The bounded correction in the smoke uses the server-owned fixture transaction and reads the result over HTTP. The four public demo events and structured input shapes are documented in the [API contract](03-engineering/API.md).
+
+## Run M2 locally on Windows
+
+Use the existing backend virtual environment or the setup above. From `backend/`, download the pinned model assets once. They live under the ignored repository `models/` directory. Start Ollama on loopback with `llama3.2:3b` installed. The two smoke scripts call the actual models with synthetic inputs. The application smoke uses temporary SQLite and the FastAPI application through its ASGI transport.
+
+```powershell
+.\.venv\Scripts\python.exe -m scripts.download_models
+.\.venv\Scripts\python.exe -m pytest -q
+.\.venv\Scripts\python.exe -m pytest -q tests/model_smoke_m2.py -m model_smoke
+.\.venv\Scripts\python.exe -m scripts.smoke_m2
+.\.venv\Scripts\python.exe -m scripts.smoke_m2_cases
+.\.venv\Scripts\python.exe -m scripts.smoke_m2_cases --set independent
+```
+
+For interactive use, start Uvicorn as above and open its local `/docs`. Create a session, then submit `{"text":"Server A uses Python 3.9 in prod from 2026-11-30."}` to `POST /api/memories/extract`. Inspect the exact quote, predicate, scope and dates. Send a confirmed proposal, its original `input_text` and a new `idempotency_key` to the existing ingestion endpoint. Public inputs use tier 0. Use `verified_migration` through the demo endpoint for a trusted simulated change.
+
+A question-only `POST /api/query` returns a filter preview. Inspect `proposed_filters`, edit as needed and resubmit them in `filters` with the question. Set `generate` to true for a citation-checked answer. Disputes still abstain. All three components start cold and report readiness after inference. If Ollama is unreachable, structured filters and deterministic answers remain available. Set `NEURAL_ENABLED=false` for exact-only candidate matching.
+
+For Groq, configure `LLM_PROVIDER=groq`, a server-side `GROQ_API_KEY` and an account-available `LLM_MODEL`. Cloud inference requires the request header `X-MM-Cloud-Consent: true`. The adapter checks model availability and validates JSON responses. Groq connectivity awaits an approved credential. See the [local demonstration](08-compliance/M2_SMOKE.txt) and [ten extraction probes](08-compliance/M2_EXTRACTION.txt).
+
+**Shortest G3 human check.** With the models already installed and Ollama running on loopback, run `.\.venv\Scripts\python.exe -m scripts.smoke_m2` from `backend/`. Inspect the 384-dimensional embedding scores and three NLI relations. Follow the quoted public claim into quarantine, then compare current Python 3.12 with historical Python 3.10. Check the dispute returns `ABSTAIN` and the deliberate provider outage returns HTTP 503 followed by a cited deterministic historical answer. The smoke uses temporary storage. Review the [original cohort rerun](08-compliance/M2_EXTRACTION_REVIEW.txt) and [independent cases](08-compliance/M2_INDEPENDENT.txt) for the extraction limitations before signing off.
+
+An empty proposal list means the extractor found no supported fact. An invalid proposal or a provider error can also require manual input. In either case, use `POST /api/memories/ingest` with the original text, a reviewed structured claim and an idempotency key. This path works during a provider outage. The server assigns public source authority.
 
 ## Engineering harness
 

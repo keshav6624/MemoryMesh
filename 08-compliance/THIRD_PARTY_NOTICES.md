@@ -1,5 +1,7 @@
 # Third-party inventory and license verification
 
+**M2 local inventory.** MiniLM revision `1110a243fdf4706b3f48f1d95db1a4f5529b4d41` and DeBERTa revision `a150876415327c80daeff35ca6f68f5ed8cf5c24` were downloaded into ignored local storage. The model cards identify Apache-2.0. Ollama served the existing Llama 3.2 3B installation under its separate model terms. Runtime packages included CPU Torch 2.15.0+cpu, Transformers 4.57.6, NumPy 2.5.5, tokenizers 0.22.2, safetensors 0.8.0, SentencePiece 0.2.3, HTTPX 0.29.0 and Groq SDK 1.7.0. Distribution and final release notices remain under the release checklist. [MiniLM card](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2) · [DeBERTa card](https://huggingface.co/cross-encoder/nli-deberta-v3-xsmall)
+
 This is a proposed dependency inventory; actual installed versions/licenses must be verified before release. No legal conclusion from this table. Record exact version/revision, license text/URL, attribution obligations, usage and inclusion in repo. Include notices for transitive dependencies as applicable.
 
 | Component | Source to verify | Usage |

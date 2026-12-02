@@ -12,7 +12,7 @@
 | T08 impact graph and events | M3 | T04 | cycle/diamond test |
 | T09 graph/impact/conflict APIs | M3 | T08 | integration |
 | T10 shell, tokens, typed API | M4 | T09 | frontend build |
-| T11 explorer/inspector/ingest | M4 | T10 | manual flow |
+| T11 explorer/inspector/ingest | M4 | T10 | Mandatory editable per-claim preview with original evidence and warnings. Extract, edit and cancel leave memory unchanged. Only an explicit confirm/save action posts the reviewed claim to ingestion. Test all four interactions. |
 | T12 conflicts/timeline/query/eval | M4 | T11 | six routes |
 | T13 dataset + baselines | M5 | T05,T06 | fixed split + report |
 | T14 security/UI checks | M5 | T12 | isolation + screenshots |

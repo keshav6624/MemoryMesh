@@ -146,6 +146,7 @@ async def main() -> None:
                 db_path=Path(temp) / "m1.db",
                 app_env="test",
                 llm_provider="disabled",
+                neural_enabled=False,
                 max_workspace_facts=500,
             )
         )

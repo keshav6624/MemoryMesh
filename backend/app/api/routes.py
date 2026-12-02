@@ -30,17 +30,14 @@ def health(request: Request, response: Response) -> Health:
 
     if not db_ready:
         response.status_code = 503
-    if settings.llm_provider == "disabled":
-        llm = "disabled"
-    elif settings.llm_provider == "groq" and not settings.groq_api_key.get_secret_value():
-        llm = "unconfigured"
-    else:
-        llm = "not_initialized"
+    llm = request.app.state.provider.health()
+    neural = request.app.state.neural.state
+    ready = llm == neural["embedding"] == neural["nli"] == "ready"
     return Health(
-        status="degraded" if db_ready else "unavailable",
+        status=("ready" if ready else "degraded") if db_ready else "unavailable",
         db="ready" if db_ready else "unavailable",
-        embedding="not_initialized",
-        nli="not_initialized",
+        embedding=neural["embedding"],
+        nli=neural["nli"],
         llm=llm,
         mode=settings.llm_provider,
     )

@@ -15,6 +15,8 @@ from app.core.config import Settings
 from app.core.errors import ApiError
 from app.database.schema import initialize_schema, make_engine
 from app.database.sessions import SESSION_COOKIE
+from app.intelligence.neural import Neural
+from app.intelligence.provider import Provider
 
 logger = logging.getLogger(__name__)
 
@@ -36,6 +38,8 @@ def create_app(settings: Settings | None = None) -> FastAPI:
 
     app = FastAPI(title="MemoryMesh", version="0.1.0", lifespan=lifespan)
     app.state.settings = settings
+    app.state.neural = Neural(settings)
+    app.state.provider = Provider(settings)
 
     @app.middleware("http")
     async def request_metadata(request: Request, call_next):

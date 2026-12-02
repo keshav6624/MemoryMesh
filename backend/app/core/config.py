@@ -25,6 +25,7 @@ class Settings(BaseSettings):
     groq_api_key: SecretStr = SecretStr("")
     embedding_model: ModelName = "sentence-transformers/all-MiniLM-L6-v2"
     nli_model: ModelName = "cross-encoder/nli-deberta-v3-xsmall"
+    neural_enabled: bool = True
     max_workspace_facts: int = Field(default=500, ge=3)
     max_graph_nodes: int = Field(default=200, ge=1, le=200)
     max_workspaces: int = Field(default=100, ge=1)

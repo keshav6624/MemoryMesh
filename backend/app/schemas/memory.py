@@ -70,7 +70,7 @@ class Resolution(BaseModel):
     new_revision_ids: list[str]
     old_revision_ids: list[str]
     reason_codes: list[str]
-    nli: None = None
+    nli: dict | None = None
     affected: list[str] = Field(default_factory=list)
 
 
@@ -138,4 +138,6 @@ class QueryResult(BaseModel):
     cited_revision_ids: list[str]
     answer: str | None
     trace: list[str]
-    provider: Literal["deterministic"] = "deterministic"
+    provider: Literal["deterministic", "ollama", "groq"] = "deterministic"
+    proposed_filters: Filters | None = None
+    inference: dict | None = None

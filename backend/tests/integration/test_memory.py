@@ -637,3 +637,107 @@ async def test_mutation_edges_connect_fact_lineages_and_original_evidence(world)
                 prior.fact_id,
             )
             assert (link.tx_from, link.valid_from) == (audit.created_at, incoming.valid_from)
+
+
+async def test_generation_receives_only_authorized_temporal_evidence(world, monkeypatch):
+    client, app = world
+    await event(client, "verified_migration")
+    await event(client, "untrusted_conflict")
+    captured = []
+
+    async def foreign_citation(system, data, schema, **options):
+        captured.extend(data["evidence"])
+        return schema(answer="Unsupported answer", cited_revision_ids=["foreign-id"]), {}
+
+    monkeypatch.setattr(app.state.provider, "structured", foreign_citation)
+    args = dict(
+        filters=dict(
+            entity="Server A", context="prod", valid_at="2026-11-26", known_at="2026-11-27"
+        ),
+        generate=True,
+    )
+    result = await post(client, "query", args)
+    assert result["status"] == "ANSWER" and result["provider"] == "deterministic"
+    assert "INVALID_GENERATED_CITATIONS_OR_TEXT" in result["trace"]
+    assert len(captured) == 1 and "3.10" in captured[0]["quote"]
+    async with AsyncClient(transport=ASGITransport(app=app), base_url=client.base_url) as other:
+        await other.post("/api/session")
+        await post(other, "query", args)
+    assert len(captured) == 2 and captured[0]["id"] != captured[1]["id"]
+    await event(client, "equal_authority_dispute")
+    uncertain = await post(
+        client, "query", {"filters": {"entity": "Server A", "context": "prod"}, "generate": True}
+    )
+    assert uncertain["status"] == "ABSTAIN" and len(captured) == 2
+
+
+async def test_semantic_candidates_respect_visibility_and_scope(world, monkeypatch):
+    client, app = world
+    await post(client, "memories/ingest", body(entity="Historical", end="2026-12-01"))
+    await event(client, "verified_migration")
+    await event(client, "untrusted_conflict")
+    await event(client, "staging_runtime")
+    candidates = []
+
+    def rank(question, items):
+        candidates.extend(text for _, text in items)
+        return {rid: 0.8 if "server a" in text else 0.2 for rid, text in items}
+
+    monkeypatch.setattr(app.state.neural, "similarities", rank)
+    result = await post(
+        client, "query", {"question": "Which interpreter?", "filters": {"context": "prod"}}
+    )
+    assert result["status"] == "ANSWER" and len(result["facts"]) == 1
+    assert result["facts"][0]["value"] == "Python 3.12"
+    assert all("staging" not in t and "historical" not in t and "3.9" not in t for t in candidates)
+
+
+async def test_empty_extraction_and_outage_preserve_memory_and_structured_input(world, monkeypatch):
+    client, app = world
+    submission = body(entity="Exporter", value="Lua 5.4")
+    before = (await client.get("/api/memories")).json()
+    response = await client.post("/api/memories/extract", json={"text": submission["input_text"]})
+    assert response.status_code == 503
+
+    async def empty(system, data, schema, **options):
+        return schema(claims=[], warnings=[]), {}
+
+    monkeypatch.setattr(app.state.provider, "structured", empty)
+    result = await post(client, "memories/extract", {"text": submission["input_text"]})
+    assert result["claims"] == [] and "structured input" in result["warnings"][-1]
+    assert (await client.get("/api/memories")).json() == before
+    assert (await post(client, "memories/ingest", submission))["action"] in {"ACCEPT", "COEXIST"}
+    saved = await fetch(client, entity="Exporter")
+    assert values(saved) == ["Lua 5.4"] and saved["facts"][0]["evidence"][0]["authority"] == 0
+
+
+async def test_extracted_claim_requires_separate_reviewed_submission(world, monkeypatch):
+    client, app = world
+    text = "The compiler on Atlas requires Java 21 in staging."
+    submission = body(
+        entity="Java",
+        value="Java 21",
+        environment="staging",
+        predicate="requires_runtime",
+        quote=text,
+        start=None,
+    )
+
+    async def wrong_subject(system, data, schema, **opts):
+        return schema(claims=[submission["claim"]], warnings=[]), {}
+
+    monkeypatch.setattr(app.state.provider, "structured", wrong_subject)
+    before = (await client.get("/api/memories")).json()
+    preview = await post(client, "memories/extract", {"text": text})
+    assert preview["claims"][0]["entity"] == "Java"
+    assert (await client.post("/api/memories/ingest", json=preview)).status_code == 422
+    assert (await client.get("/api/memories")).json() == before
+    reviewed = {**preview["claims"][0], "entity": "The compiler on Atlas"}
+    invalid = {**reviewed, "evidence_quote": "Absent quote"}
+    assert (
+        await client.post("/api/memories/ingest", json={**submission, "claim": invalid})
+    ).status_code == 422
+    assert (await client.get("/api/memories")).json() == before
+    await post(client, "memories/ingest", {**submission, "claim": reviewed})
+    saved = await fetch(client, entity=reviewed["entity"], context="staging")
+    assert values(saved) == ["Java 21"] and saved["facts"][0]["evidence"][0]["authority"] == 0

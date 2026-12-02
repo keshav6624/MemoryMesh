@@ -6,11 +6,11 @@ from pydantic import BaseModel
 
 
 class Health(BaseModel):
-    status: Literal["degraded", "unavailable"]
+    status: Literal["ready", "degraded", "unavailable"]
     db: Literal["ready", "unavailable"]
-    embedding: Literal["not_initialized"]
-    nli: Literal["not_initialized"]
-    llm: Literal["not_initialized", "disabled", "unconfigured"]
+    embedding: Literal["not_initialized", "ready", "unavailable"]
+    nli: Literal["not_initialized", "ready", "unavailable"]
+    llm: Literal["not_initialized", "ready", "unavailable", "disabled", "unconfigured"]
     mode: Literal["ollama", "groq", "disabled"]
 
 

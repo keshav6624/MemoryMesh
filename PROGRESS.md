@@ -6,13 +6,17 @@ Update only after work occurs. Status vocabulary: NOT_STARTED / IN_PROGRESS / BL
 |---|---|---|
 | M0 | VERIFIED | G1 technical checks passed and the human confirmed verification on 2 Dec 2026. |
 | M1 | VERIFIED | T03–T05 passed. The human reproduced all five scenarios and explicitly approved G2 and the local M1 commit on 2 Dec 2026. |
-| M2 | NOT_STARTED | Smoke real models and provider adapters, including Groq connectivity with approved credentials |
+| M2 | VERIFIED | M2 COMPLETE. G3 VERIFIED on 2 Dec 2026 after independent human smoke reproduction, limitations review and confirmation-boundary regression. |
 | M3 | NOT_STARTED | Add graph and impact |
 | M4 | NOT_STARTED | Connect UI |
 | M5 | NOT_STARTED | Execute held-out tests/benchmarks |
 | M6 | NOT_STARTED | Verify expired demo workspace cleanup before public deployment, then deploy and verify |
 | M7 | NOT_STARTED | Compliance and slides |
 | M8 | NOT_STARTED | Demo and submission |
+
+### M2 completion review · 2 Dec 2026
+
+The actual Ollama rerun recovered 8/8 expected claims on the original ten cases, up from 4/8. The separate eight-case set returned 3/5 expected claims and two incorrect proposals. Each cohort had three correct abstentions. Public extraction remains a review step. Structured entry is available on misses or outage. The backend passed 87 offline tests plus 4 separately invoked real CPU tests. Six frontend tests passed. Local G3 evidence uses MiniLM, DeBERTa and Ollama. Hosted provider connectivity and human sign-off remain open. See the [development log](08-compliance/DEVELOPMENT_LOG.md) and [independent results](08-compliance/M2_INDEPENDENT.txt).
 
 Session entry format: UTC timestamp; milestone; files changed; commands + exit status; tests passed/failed; human verification; next task; risks. Keep failed attempts visible. Record known limitations rather than marking them as done. Harness authoring is planning only.
 
