@@ -46,6 +46,14 @@ def health(request: Request, response: Response) -> Health:
     )
 
 
+def validate_write_origin(request: Request) -> None:
+    settings = request.app.state.settings
+    if settings.app_env == "production" and request.headers.get("origin") != str(
+        settings.app_origin
+    ).rstrip("/"):
+        raise ApiError(403, "ORIGIN_FORBIDDEN", "The request origin is not allowed.")
+
+
 @router.post(
     "/session",
     response_model=SessionSummary,
@@ -54,8 +62,7 @@ def health(request: Request, response: Response) -> Health:
 async def bootstrap_session(request: Request, response: Response) -> SessionSummary:
     settings = request.app.state.settings
     secure = settings.app_env == "production"
-    if secure and request.headers.get("origin") != str(settings.app_origin).rstrip("/"):
-        raise ApiError(403, "ORIGIN_FORBIDDEN", "The request origin is not allowed.")
+    validate_write_origin(request)
     async for chunk in request.stream():
         if chunk:
             raise ApiError(422, "UNEXPECTED_BODY", "The session endpoint requires an empty body.")

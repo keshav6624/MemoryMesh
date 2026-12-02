@@ -12,3 +12,28 @@
 | R8 | dependency relationships | impact BFS + revalidation | impacted ID set tests |
 
 Source: https://snh.hiringspectov.com/tracks/ai/ checked 2026-12-02. All mapped, not implemented. During M3/M7 append actual code path, test name, run output, commit, video timestamp and status for each. No row marked passed solely because doc exists. G4 blocks complete claim if R1–R6 missing. R7/R8 also challenge capabilities, not optional. Demo shows source and context, not just graph appearance. If limitation persists report clearly.
+
+## Evidence at M1 technical review · 2026-12-02
+
+| ID | Implemented and checked | Remaining evidence |
+|---|---|---|
+| R1, R8 | Ingestion records provenance-linked `SUPERSEDES` and `CONTRADICTS` between stable facts. `test_mutation_edges_connect_fact_lineages_and_original_evidence` verifies both relationship kinds. | M3 dependency traversal, review propagation and graph/impact APIs, then UI and demo evidence. |
+| R2 | `backend/app/core/arbitration.py` applies eight ordered actions. `test_policy` exercises precedence and source authority. API tests verify stored disputes, quarantine and abstention. | Real NLI smoke and integration in M2. |
+| R3 | `backend/app/memory/ingestion.py` and `retrieval.py` preserve both time axes. `test_trusted_migration_boundaries_and_provenance` and `test_correction_preserves_previous_belief_and_both_remainders` check exact cutoffs and both unaffected pieces. | Timeline UI and release demonstration. |
+| R4 | Revision detail returns exact quotes, original input, digest, source, related revisions and audited changes. `test_duplicate_merge_is_copy_on_write` and the migration/edge tests verify evidence lineage. | Source inspector UI and release demonstration. |
+| R5 | `backend/app/memory/retrieval.py` filters both time axes and context. `test_contexts_coexist_and_unknown_scope_requires_review`, `test_dispute_blocks_only_overlapping_valid_segment` and `test_query_without_supporting_evidence_cannot_answer` exercise review and abstention. | M2 semantic ranking and later held-out retrieval comparison. |
+| R6 | `backend/scripts/smoke_m1.py` executed all five requested scenarios on isolated SQLite, including conflict over HTTP and a private server-owned correction. | Frontend integration and authentic recorded demonstration. |
+| R7 | Evidence exposes server-assigned source tiers, and arbitration explicitly records `NLI_UNAVAILABLE`. Tests assert absent NLI and the deterministic provider. | Actual NLI outputs and evaluated uncertainty behavior in later milestones. |
+
+The [development log](DEVELOPMENT_LOG.md) records 59 passing backend tests, 5 passing frontend tests and the smoke results. The M1 implementation is uncommitted and G2 awaits human review. Final gate, video, release commit and benchmark evidence are pending.
+
+### Final G2 technical audit · 2026-12-02
+
+| Requirement | Additional verification |
+|---|---|
+| R2, R5 · Resolution and abstention | `test_duplicate_prefers_eligible_lineage_to_quarantine`, `test_trusted_update_cannot_decide_between_multiple_incumbents` and `test_exclusive_values_in_snapshot_abstain_even_without_a_dispute_marker` cover overlapping incumbents, selection of a merge target and withholding a definite answer. |
+| R3, R4 · Time and provenance | `test_bounded_supersession_keeps_supported_remainders_and_prior_snapshot` checks inclusive starts, exclusive ends and both original-evidence remainders. `test_merge_on_either_side_preserves_dispute_and_evidence_at_cutoff` compares evidence IDs and source tiers and verifies the open conflict. |
+| R4, R7 · Durable evidence and authority | `test_idempotency_serializes_writes_and_rejects_changed_payload` counts persisted rows after concurrent replay. `test_public_bounded_correction_carries_only_public_authority` verifies the public fixture boundary and public tier 0. |
+| R6 · Conflicting-input demonstration | Five live scenarios passed. The smoke also read the quarantined revision over HTTP and checked both disputed values. The staging 3.12 scenario used public ingestion and the bounded correction used the internal fixture transaction. |
+
+Final technical run passed 66 backend tests and 5 frontend tests. The [development log](DEVELOPMENT_LOG.md) records actual commands and gate status. Human G2 approval is pending.

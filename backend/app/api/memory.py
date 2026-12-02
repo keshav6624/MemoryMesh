@@ -1,0 +1,134 @@
+from collections.abc import Callable, Coroutine
+from contextlib import AbstractContextManager
+from typing import Annotated, Any
+from uuid import UUID
+
+from fastapi import APIRouter, Request, Response
+from fastapi import Query as QueryParams
+from fastapi.routing import APIRoute
+from pydantic import BaseModel, ConfigDict, Field
+from sqlalchemy.orm import Session
+from starlette.types import Message
+
+from app.api.routes import validate_write_origin
+from app.core.errors import ApiError
+from app.database.models import Workspace
+from app.database.sessions import SESSION_COOKIE, TOKEN_FORMAT
+from app.memory import retrieval
+from app.memory.demo import EVENTS
+from app.memory.ingestion import apply_fixture, ingest
+from app.memory.transaction import workspace_transaction
+from app.schemas.foundation import ErrorResponse
+from app.schemas.memory import (
+    DateText,
+    DemoEvent,
+    Detail,
+    Filters,
+    Ingest,
+    MemoryList,
+    Name,
+    Query,
+    QueryResult,
+    Resolution,
+    State,
+)
+
+
+class MemoryRoute(APIRoute):
+    """Bound the streamed body before FastAPI parses JSON, including chunked requests."""
+
+    def get_route_handler(self) -> Callable[[Request], Coroutine[Any, Any, Response]]:
+        handle = super().get_route_handler()
+
+        async def bounded(request: Request) -> Response:
+            if not TOKEN_FORMAT.fullmatch(request.cookies.get(SESSION_COOKIE, "")):
+                raise ApiError(401, "SESSION_INVALID", "A valid workspace session is required.")
+            if request.method != "POST":
+                return await handle(request)
+            if request.query_params:
+                raise ApiError(422, "INVALID_REQUEST", "This endpoint accepts body fields only.")
+            validate_write_origin(request)
+            data = bytearray()
+            async for part in request.stream():
+                if len(data) + len(part) > 16384:
+                    raise ApiError(413, "BODY_TOO_LARGE", "Request body exceeds 16 KiB.")
+                data.extend(part)
+
+            consumed = False
+
+            async def receive() -> Message:
+                nonlocal consumed
+                if consumed:
+                    return await request.receive()
+                consumed = True
+                return {"type": "http.request", "body": bytes(data), "more_body": False}
+
+            return await handle(Request(request.scope, receive))
+
+        return bounded
+
+
+router = APIRouter(
+    prefix="/api",
+    route_class=MemoryRoute,
+    responses=dict.fromkeys((401, 403, 404, 409, 413, 422, 429, 503), {"model": ErrorResponse}),
+)
+
+
+def transaction(
+    request: Request, *, write: bool = False
+) -> AbstractContextManager[tuple[Session, Workspace]]:
+    return workspace_transaction(
+        request.app.state.engine, request.cookies.get(SESSION_COOKIE), write=write
+    )
+
+
+@router.post("/memories/ingest")
+def structured_ingest(body: Ingest, request: Request) -> Resolution:
+    with transaction(request, write=True) as (db, ws):
+        return ingest(db, ws, body, fact_limit=request.app.state.settings.max_workspace_facts)
+
+
+@router.post("/demo/event")
+def demo_event(body: DemoEvent, request: Request) -> Resolution:
+    fixture = EVENTS[body.event_key]
+    with transaction(request, write=True) as (db, ws):
+        return apply_fixture(
+            db,
+            ws,
+            fixture,
+            body.event_key,
+            body.idempotency_key,
+            request.app.state.settings.max_workspace_facts,
+        )
+
+
+class ListParams(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    entity: Name | None = None
+    predicate: Name | None = None
+    context: Name | None = None
+    valid_at: DateText | None = None
+    known_at: DateText | None = None
+    state: State | None = None
+    limit: int = Field(default=50, ge=1, le=100)
+    offset: int = Field(default=0, ge=0, le=2147483647)
+
+
+@router.get("/memories")
+def memories(request: Request, params: Annotated[ListParams, QueryParams()]) -> MemoryList:
+    filters = Filters(**params.model_dump(exclude={"state", "limit", "offset"}))
+    with transaction(request) as (db, ws):
+        return retrieval.list_memories(db, ws, filters, params.state, params.limit, params.offset)
+
+
+@router.get("/memories/{id}")
+def memory_detail(id: UUID, request: Request) -> Detail:
+    with transaction(request) as (db, ws):
+        return retrieval.detail(db, ws, str(id))
+
+
+@router.post("/query")
+def structured_query(body: Query, request: Request) -> QueryResult:
+    with transaction(request) as (db, ws):
+        return retrieval.query(db, ws, body)

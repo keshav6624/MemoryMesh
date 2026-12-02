@@ -3,11 +3,13 @@ from contextlib import asynccontextmanager
 from uuid import uuid4
 
 from fastapi import FastAPI, Request
+from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from sqlalchemy.exc import SQLAlchemyError
 from starlette.exceptions import HTTPException
 
 from app.api.errors import error_response
+from app.api.memory import router as memory_router
 from app.api.routes import router
 from app.core.config import Settings
 from app.core.errors import ApiError
@@ -70,7 +72,17 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             response.headers.update(exc.headers)
         return response
 
+    @app.exception_handler(RequestValidationError)
+    async def handle_validation(request: Request, exc: RequestValidationError) -> JSONResponse:
+        # Report field names only. Inputs and exception contexts may contain private text.
+        first = exc.errors()[0]
+        field = ".".join(str(part) for part in first["loc"])
+        return error_response(
+            request, ApiError(422, "INVALID_REQUEST", f"Invalid request field: {field}")
+        )
+
     app.include_router(router)
+    app.include_router(memory_router)
     return app
 
 

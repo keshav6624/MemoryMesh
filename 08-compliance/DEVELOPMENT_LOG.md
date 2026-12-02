@@ -1,5 +1,7 @@
 # Chronological development log
 
+**G2 sign-off, 2 Dec 2026.** The human supplied the five-scenario output and explicitly approved G2 and the local M1 commit. The final pre-commit regression run passed all 66 backend tests.
+
 Actual initial entry: 2026-12-02, AI-assisted planning harness generated; implementation not started or verified in this package. Human review pending. Do not manufacture prior entries or claim code completed.
 
 For each work session record: timestamp UTC/IST; task ID; intent; actual files/commit; AI tool use; tests/commands and exit results; design choices; bugs/fixes; unresolved limitations; human explanation and next step. Link benchmark artifacts and screenshots when generated. Keep private registration/contact info outside public log. Use accurate dates; avoid backdating. Log source changes, license review and provider selection. Keep failed attempts if relevant; do not rewrite them into success. Final entry records submitted commit and receipt locally (redact personal info). This is an engineering evidence log, not a guarantee of originality or selection.
@@ -50,3 +52,63 @@ Reviewed the staged foundation against T01, T02, and the G1 evidence requirement
 | Quality | Backend `python -m ruff check app tests`, `python -m ruff format --check app tests`, and `python -m pip check` exited 0. Frontend `npm.cmd run lint`, `npm.cmd run typecheck`, `npm.cmd run build`, and `npm.cmd test -- --run` exited 0. Vitest passed 5 tests. |
 
 M0 G1 verification is complete. M2 tracks Groq connectivity on approved credentials. The hosting gate requires verified expired-workspace cleanup before public deployment. M1 has not started.
+
+## 2026-12-02 08:57 UTC · M1 · T03–T05
+
+Base commit `ed56f7239a9e79f873f31bad16a2fbfd410e1c96` on `main`. T03–T05 are implemented locally. Review the full set of new files as well as tracked diffs. G2 awaits human approval.
+
+### Files
+
+| Change | Paths |
+|---|---|
+| Created normalization, pure policy and schemas | `backend/app/core/claims.py`, `backend/app/core/arbitration.py`, `backend/app/schemas/memory.py` |
+| Created transaction, ingestion, fixture and retrieval services | `backend/app/memory/__init__.py`, `backend/app/memory/transaction.py`, `backend/app/memory/ingestion.py`, `backend/app/memory/demo.py`, `backend/app/memory/retrieval.py` |
+| Integrated API | Created `backend/app/api/memory.py`. Modified `backend/app/api/routes.py` and `backend/app/main.py` for shared origin policy, router registration and standard validation errors. |
+| Created tests and manual smoke | `backend/tests/unit/test_arbitration.py`, `backend/tests/integration/test_memory.py`, `backend/scripts/smoke_m1.py` |
+| Updated documentation | `README.md`, `PROGRESS.md`, `DECISIONS.md`, `08-compliance/DEVELOPMENT_LOG.md`, `08-compliance/AI_USAGE.md`, `08-compliance/REQUIREMENTS_TRACEABILITY.md` |
+
+### Commands and observed results
+
+Backend commands below used `.\.venv\Scripts\python.exe` from `backend/`. Frontend commands ran from `frontend/`.
+
+| Check | Command | Outcome |
+|---|---|---|
+| Backend regression | `python -m pytest -q` | Exit 0. 59 passed in 13.05 s in the final run. Seven M0 integration cases, 31 M1 unit cases and 21 M1 integration cases. |
+| Lint and formatting | `python -m ruff format app tests scripts`, `python -m ruff check app tests scripts`, `python -m ruff format --check app tests scripts` | Final exit 0 for each. 29 Python files passed formatting. An earlier lint run flagged two long lines in the smoke script. Split the lines and reran. |
+| Dependencies | `python -m pip check` | Exit 0, no broken requirements. M1 used the installed packages. |
+| Frontend regression | `npm.cmd run lint`, `npm.cmd run typecheck`, `npm.cmd run build`, `npm.cmd test -- --run` | Exit 0 for each. Vitest passed all 5 M0 tests. |
+| API integration | `python -m scripts.smoke_m1` | Exit 0. Loopback Uvicorn, fresh temporary SQLite, assertions on actions, values, abstention, citations and correction boundaries. |
+| API schema | Generated `app.openapi()` with the backend virtual environment | Exit 0. Seven paths registered including the two M0 paths. The query validation response references the standard error schema. |
+| Git | `git status --short --branch --untracked-files=all`, `git diff --check`, `git diff --cached --check`, `git check-ignore -v` | Checked pending paths, whitespace and ignore matches for environment, dependencies, caches, DB, weights and build output. The pre-existing terminal-output file remains local and untracked. |
+
+### Five executed scenarios
+
+| Scenario | Observed result |
+|---|---|
+| A. Trusted migration | `SUPERSEDE`. Current production returned Python 3.12. For valid Nov 26, known Nov 27 returned 3.10 and known Nov 28 returned 3.12. Exact evidence from the simulated infrastructure source was “Server A migrated to Python 3.12 in prod effective 2026-11-25.” |
+| B. Untrusted contradiction | `QUARANTINE` with `LOW_AUTHORITY` and `NLI_UNAVAILABLE`. Production still returned Python 3.10. |
+| C. Context coexistence | `COEXIST`. Production returned Python 3.10, staging returned 3.12, and the unspecified context returned `REVIEW`. The staging 3.12 claim used ordinary public ingestion. |
+| D. Bounded correction | `MODIFY`. For valid Nov 21, known Dec 1 returned Python 3.10 and known Dec 2 returned 3.11. The Nov 23 boundary returned 3.10. The integration test also checked the Nov 19 prefix, the Nov 25 migration and the original evidence. The private fixture wrote through the production transaction and the smoke queried over HTTP. |
+| E. Equal-authority contradiction | `DISPUTE`. Query returned `ABSTAIN` with both Python 3.10 and Python 3.11 and no answer. Integration tests verified evidence for both sides. |
+
+All dates in the scenario table are simulated dates in 2026. Separate temporary databases backed the tests. Security checks exercised cookie ownership, cross-session reads and writes, forged authority/time/ownership fields, production Origin checks, streamed body limits and quotas. A SQLite trigger forced an audit insert to fail and the test verified rollback of all affected tables and the logical clock. Concurrent retries returned one result. Concurrent incompatible writes retained both claims and produced abstention.
+
+### Gate and follow-ups
+
+G2 technical evidence is available for review. Review the policy precedence, reproduce the smoke and examine the bounded correction and its evidence before signing off. Local application health remains degraded for uninitialized model services. MiniLM, NLI, model-backed extraction and generation, and Groq connectivity belong to M2. M3 owns dependency impact and graph APIs. Deployment requires safe expired-workspace cleanup and capacity verification. The [decision record](../DECISIONS.md) explains the fixture choices and the [README](../README.md#reproduce-m1-on-windows) gives the reproduction commands.
+
+## 2026-12-02 11:49 UTC · Final G2 correctness audit
+
+Reviewed the T03–T05 contracts against the implementation and working tree on M0 base `ed56f72`. The focused run `python -m pytest -q -k "duplicate_prefers or either_side or without_a_dispute_marker or idempotency_serializes"` first returned exit 1 with two failures and three passes. The first failure showed a definite answer when two incompatible values in an exclusive slot had active state in a deliberately inconsistent temporary database. The second showed that an earlier-sorted quarantined exact match could receive evidence intended for an eligible lineage. Corrected both cases in `app/memory/retrieval.py` and `app/core/arbitration.py`, with shared cardinality in `app/core/claims.py`.
+
+Extended `tests/unit/test_arbitration.py` and `tests/integration/test_memory.py`. A merge on either side of an open dispute retained the original source tiers, evidence at the earlier cutoff, and abstention. Repeating a quarantined claim produced two tier-0 evidence records. Three incompatible incumbents/claims including an explicit trusted update remained disputed. Bounded supersession preserved both supported remainders and their evidence at exact microsecond boundaries. Concurrent replay produced exactly one audit entry and one mutation per unique request. The public fixture endpoint rejected the private correction key with HTTP 422. Public scalar ingestion of that correction produced a tier-0 quarantine. Existing two-session, expiry, origin, foreign-key and rollback tests passed.
+
+| Check | Actual command and result |
+|---|---|
+| Backend | From `backend/`, `.\.venv\Scripts\python.exe -m pytest -q` exited 0 with 66 passed in 7.25 seconds, including all 7 M0 tests. |
+| Live HTTP | `python -m scripts.smoke_m1` exited 0. A returned current 3.12, and 3.10/3.12 for Nov 26 known Nov 27/28. B listed quarantined 3.9 with current 3.10. C returned prod 3.10, staging 3.12 and unspecified `REVIEW`. D returned 3.10/3.11 for Nov 21 known Dec 1/2, then 3.10 at Nov 23. E returned `ABSTAIN` with 3.10 and 3.11. All dates are simulated. The extended smoke verified degraded health, a ready database, uninitialized embedding/NLI and disabled LLM. |
+| Python tooling | `python -m ruff check app tests scripts`, `python -m ruff format --check app tests scripts` and `python -m pip check` each exited 0. All 29 Python files passed formatting. |
+| Frontend | From `frontend/`, `npm.cmd test -- --run` exited 0 with 5 passed. |
+| Git preparation | Inspected 8 modified and 12 new intended paths. `git diff --check` and `git diff --cached --check` exited 0. A separate `git diff --no-index --check` comparison against an empty file checked each new path. Ignore probes covered local configuration, environments, DBs, weights, dependencies, caches and builds. A targeted content/path scan found no credential patterns or excluded artifacts in the candidate. The incidental terminal-output file remains untracked outside the candidate. |
+
+**Human review**. The human reviewed the previous implementation report. Manual reproduction of the final audit and explicit G2 approval remain pending. The [README](../README.md#reproduce-m1-on-windows) gives the single-command smoke and direct HTTP walkthrough. M2 retains the Groq connectivity check. Public deployment requires expired-workspace cleanup and capacity verification. Scenario C used ordinary ingestion for staging 3.12 and scenario D used a private fixture write with HTTP reads.

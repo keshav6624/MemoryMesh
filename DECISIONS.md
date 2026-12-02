@@ -1,5 +1,7 @@
 # Architecture decision records
 
+G2 human approval on 2 Dec 2026 confirms ADR-012 and its audit clarification.
+
 | ADR | Accepted design decision | Reason / rejected alternative |
 |---|---|---|
 | 001 | React Vite + FastAPI, one production origin | Polished graph UI; no SSR/Streamlit |
@@ -23,3 +25,18 @@ New ADR format: ID, date, context, alternatives, choice, consequences, changed c
 - **Contract details** — Use `/api/health` per the canonical API contract. Local Vite proxies `/api` to FastAPI. Production session bootstrap requires the configured HTTPS `APP_ORIGIN` and issues a Secure cookie. M0 validates `LLM_PROVIDER=ollama|groq|disabled` and reports actual integration readiness. Model requests belong to M2.
 - **M2 follow-up** — Use approved credentials to verify Groq connectivity and structured-output support for the configured model. Record the actual result before reporting Groq readiness.
 - **Tests and review** — Schema initialization, restart, expiry, workspace isolation, rollback, and production origin handling passed locally. The human confirmed G1 verification on 2 Dec 2026. See the [development log](08-compliance/DEVELOPMENT_LOG.md).
+
+## ADR-012 · Structured memory writes and historical retrieval · 2026-12-02
+
+- **Authority and API**. Public structured writes enter at tier 0. The four enumerated demo keys select immutable server-defined proposals, provenance and simulated recording dates. The bounded correction needed for scenario D has no public key. Tests and the loopback smoke invoke the same fixture transaction internally. The official staging fixture remains Python 3.10. Scenario C supplies Python 3.12 through ordinary structured ingestion in a fresh staging slot.
+- **Validation boundary**. Malformed claims, invalid intervals, unknown predicates and absent quotes return 422 before writing. A well-formed `depends_on` proposal belongs to the edge workflow. Sending it to scalar ingestion records a `REJECT` event and evidence without creating a fact.
+- **Transaction choice**. A SQLite `BEGIN IMMEDIATE` serializes replay checks, candidate reads, policy, evidence, revision splits, relationships, conflicts, audit and clock updates. This avoids a second writer deciding against stale incumbents. Reads explicitly begin a snapshot. The single-worker prototype trades write parallelism for consistent, replayable decisions. Existing schema v1 and dependency locks suffice.
+- **Revision identity**. A migration creates a new fact lineage. A bounded correction retains the original lineage and preserves evidence on the unaffected pieces. An evidence merge creates a revision so earlier snapshots retain their original evidence. Fact-level `SUPERSEDES` and `CONTRADICTS` relationships retain incoming evidence and temporal bounds. Dependency traversal belongs to M3.
+- **Retrieval and limits**. The workspace clock supplies omitted dates. Queries trace both cutoffs, resolve exact structured filters and rank eligible evidence by source tier and stable ID. They return up to five cited revisions with one supporting quote each. Detail provides original evidence and the audit trail. M1 bounds request bodies at 16 KiB, lists at 100 rows, new events at four times the configured fact limit and merged evidence at 64 links per revision. Replay lookup precedes quota checks. Semantic ranking, model interpretation and generation await M2.
+- **Review**. The policy, API, isolation and temporal tests and five-scenario smoke passed. Human acceptance of G2 is pending. See the [development log](08-compliance/DEVELOPMENT_LOG.md).
+
+### G2 audit clarification · 2026-12-02
+
+An exact claim can match an old quarantine and a later eligible revision. Route new evidence to the eligible revision first and use the revision ID as a stable tie-break. A merge copies the selected state and original evidence links. Each source retains its server-assigned authority, and an existing dispute remains open.
+
+After applying both temporal filters and excluding quarantine, retrieval checks each exclusive entity/predicate/context slot for multiple normalized values before ranking and limiting results. Either an explicit dispute or incompatible visible values requires abstention. Ingestion and retrieval share the same multivalued predicate definition. The public fixture catalog and the Scenario C/D choices above continue to apply. Both audit regressions were reproduced and retested. Human G2 approval is pending.

@@ -5,7 +5,7 @@ Update only after work occurs. Status vocabulary: NOT_STARTED / IN_PROGRESS / BL
 | M | Status | Evidence / next action |
 |---|---|---|
 | M0 | VERIFIED | G1 technical checks passed and the human confirmed verification on 2 Dec 2026. |
-| M1 | NOT_STARTED | Implement core transaction and temporal store |
+| M1 | VERIFIED | T03–T05 passed. The human reproduced all five scenarios and explicitly approved G2 and the local M1 commit on 2 Dec 2026. |
 | M2 | NOT_STARTED | Smoke real models and provider adapters, including Groq connectivity with approved credentials |
 | M3 | NOT_STARTED | Add graph and impact |
 | M4 | NOT_STARTED | Connect UI |
@@ -29,3 +29,19 @@ Session entry format: UTC timestamp; milestone; files changed; commands + exit s
 - **T02** — Backend pytest passed 7 tests. The live session smoke verified reuse of the same workspace by cookie, an independent workspace from a second client, and the simulated fixture.
 - **Acceptance** — Frontend lint, typecheck, and build passed. Vitest passed 5 tests. The human confirmed review of the diff, reproduction of the local health and session flow, and review of the test results. See the [development log](08-compliance/DEVELOPMENT_LOG.md).
 - **Follow-ups** — Verify Groq connectivity during M2. Verify that expired demo workspaces can be reclaimed safely before public deployment. M1 remains `NOT_STARTED`.
+
+## 2026-12-02 08:57 UTC · M1 technical verification
+
+- **T03** passed all eight policy branches, normalization, quote and authority checks.
+- **T04** passed bitemporal boundaries, bounded correction, provenance, idempotent replay, concurrent writes, session isolation and injected-failure rollback.
+- **T05** returned cited current and historical facts, requested review for ambiguous contexts, excluded quarantined assertions and abstained on unresolved disputes and missing evidence.
+- **Validation** passed 59 backend tests including all 7 M0 tests, and all 5 frontend tests. Ruff, dependency consistency, frontend lint, typecheck and build passed. Five scenarios ran against temporary SQLite with live loopback HTTP. Scenario D used a private server-owned fixture for the write. See the [development log](08-compliance/DEVELOPMENT_LOG.md) and [reproduction steps](README.md#reproduce-m1-on-windows).
+- **Gate** awaits human review and G2 approval. M2 is pending. Groq verification remains assigned to M2 and expired-workspace cleanup and capacity testing remain prerequisites for public deployment.
+
+## 2026-12-02 11:49 UTC · Final M1 G2 technical audit
+
+- **T03** passed the eight-action policy and duplicate-target regressions. Corroboration from a public source retained tier 0 on both eligible and quarantined lineages.
+- **T04** passed merge-during-dispute snapshots, both remainders of a supported bounded supersession, correction boundaries, and database row counts after concurrent retries.
+- **T05** abstained when competing current values occupied one exclusive slot, including a test database with a missing dispute marker. Compatible multivalued facts remained retrievable.
+- **Checks** passed 66 backend tests, 5 frontend tests, all five live scenarios, Ruff lint and format, dependency consistency and Git whitespace checks. Live health reported a ready database, degraded service and uninitialized embedding/NLI. The smoke used a disabled LLM.
+- **Gate** is technically ready. The human has reviewed the previous report. Manual reproduction and explicit approval of the audited implementation remain pending. Groq connectivity is due in M2. Expired-workspace cleanup and capacity verification are required before M6 public deployment. See the [audit log](08-compliance/DEVELOPMENT_LOG.md) and [manual procedure](README.md#reproduce-m1-on-windows).
