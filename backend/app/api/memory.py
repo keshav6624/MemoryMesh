@@ -14,6 +14,7 @@ from starlette.types import Message
 from app.api.routes import validate_write_origin
 from app.core.config import ROOT
 from app.core.errors import ApiError
+from app.database.journey import catalog
 from app.database.models import Workspace
 from app.database.sessions import SESSION_COOKIE, TOKEN_FORMAT
 from app.graph import views
@@ -207,6 +208,27 @@ def conflict_view(request: Request, params: Annotated[ConflictParams, QueryParam
 
 
 EVALUATION_REPORT = ROOT / "artifacts" / "reports" / "benchmark.json"
+
+
+@router.get("/project-journey")
+def project_catalog(request: Request):
+    with transaction(request):
+        return catalog()
+
+
+@router.get("/evaluation/project-comparison")
+def project_comparison(request: Request):
+    with transaction(request):
+        path = ROOT / "artifacts" / "reports" / "project-comparison.json"
+        try:
+            report = json.loads(path.read_text(encoding="utf-8"))
+        except FileNotFoundError:
+            return {"status": "not_run"}
+        except (OSError, ValueError) as exc:
+            raise ApiError(503, "EVALUATION_UNAVAILABLE", "Project report is unreadable.") from exc
+        if not isinstance(report, dict) or not isinstance(report.get("providers"), dict):
+            raise ApiError(503, "EVALUATION_UNAVAILABLE", "Project report is invalid.")
+        return {"status": "available", "report": report}
 
 
 @router.get("/evaluation")

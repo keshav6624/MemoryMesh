@@ -1,0 +1,25 @@
+.knowledge-node { position: relative; width: max-content; height: max-content; }
+.knowledge-dot { display: flex; padding: 0; min-height: 0; border-radius: 50%; border: 2px solid #687b70; background: #85968a; color: white; box-shadow: 0 0 0 4px var(--mm-canvas); font-size: 20px; line-height: 20px; }
+.knowledge-dot:hover { filter: none !important; }
+.knowledge-node.historical .knowledge-dot { background: var(--mm-historical); border-style: dashed; }
+.knowledge-node.disputed .knowledge-dot, .knowledge-node.quarantined .knowledge-dot { background: var(--mm-conflict); border-color: var(--mm-conflict); }
+.knowledge-node.quarantined .knowledge-dot { border-style: dashed; }
+.knowledge-node.review .knowledge-dot, .knowledge-node.impacted .knowledge-dot { background: var(--mm-warning-text); border-color: var(--mm-warning-text); }
+.knowledge-node.impact-root .knowledge-dot, .react-flow__node.selected .knowledge-dot { background: var(--mm-brand); border-color: var(--mm-brand); outline: 2px solid var(--mm-brand); outline-offset: 5px; }
+.knowledge-dot:focus-visible { outline: 3px solid var(--mm-focus); outline-offset: 5px; }
+.knowledge-label { position: absolute; left: 50%; top: calc(100% + 10px); transform: translateX(-50%); width: 148px; text-align: center; pointer-events: none; opacity: 0; color: var(--mm-text); font: 12px/16px var(--mm-font); }
+.knowledge-label strong { font-weight: 550; overflow-wrap: anywhere; }
+.knowledge-label small { display: block; color: var(--mm-secondary); font: 10px/14px var(--mm-font); }
+.knowledge-node.labels-visible .knowledge-label, .knowledge-node:hover .knowledge-label, .knowledge-node:focus-within .knowledge-label, .react-flow__node.selected .knowledge-label { opacity: 1; }
+.knowledge-node.dimmed { opacity: .3; }
+.knowledge-node.dimmed:hover, .knowledge-node.dimmed:focus-within { opacity: 1; }
+.knowledge-node .react-flow__handle { opacity: 0; pointer-events: none; min-width: 1px; min-height: 1px; width: 1px; height: 1px; }
+.graph-view-controls { padding: 8px 12px; border-bottom: 1px solid var(--mm-border); font-size: 12px; }
+.graph-view-controls .muted { margin-left: auto; }
+.graph-view-controls .text-button, .graph-view-controls label { font-size: 12px; }
+.explorer h1 { font-size: 24px; line-height: 30px; }
+.workspace-picker { margin-bottom: 18px; min-width: 0; }
+.workspace-picker select { font-size: 12px; padding-inline: 5px; min-height: 36px; }
+.journey-evidence[open] { max-height: 45vh; overflow: auto; }
+@media (min-width: 768px) and (max-width: 1099px) { .workspace-picker > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }
+@media (max-width: 767px) { .workspace-picker { margin: 4px 0 8px; display: flex; align-items: center; gap: 12px; } .workspace-picker select { flex: 1; } }

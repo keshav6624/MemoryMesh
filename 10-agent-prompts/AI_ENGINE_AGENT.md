@@ -1,3 +1,0 @@
-# AI integration prompt
-
-Implement M2 with AI_ENGINE, LLM_INTEGRATION, PROMPT_LIBRARY, CLAIM_EXTRACTION, CONTRADICTION_ENGINE, CONFIDENCE_SCORING, RETRIEVAL_ENGINE and policy. Load actual CPU MiniLM and NLI, verify config label map; exact slot union semantic top-k, bound candidates. Ollama/Groq providers same validated schema, no silent cloud fallback, server-only key. Extraction produces proposals with exact quotes and allowed ontology. Ensure NLI signal not source trust. Run real smoke separate from unit mocks, record exact IDs, labels, latency, tokens and errors. If unavailable report degraded mode, never invented scores. Test invalid quote, unknown dates, different context, provider down. Explain neural vs symbolic responsibility. Stop G3.

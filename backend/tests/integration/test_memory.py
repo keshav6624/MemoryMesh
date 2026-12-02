@@ -1,8 +1,9 @@
 import asyncio
+import json
 from uuid import uuid4
 
 import pytest
-from httpx import ASGITransport, AsyncClient
+from httpx import ASGITransport, AsyncClient, ReadTimeout
 from sqlalchemy import delete, func, select, update
 from sqlalchemy.orm import Session
 
@@ -16,8 +17,10 @@ from app.database.models import (
     Revision,
     RevisionEvidence,
     Source,
+    Telemetry,
     Workspace,
 )
+from app.intelligence.provider import Provider
 from app.main import create_app
 from app.memory.demo import FixtureEvent
 from app.memory.ingestion import apply_fixture
@@ -879,3 +882,44 @@ async def test_evaluation_report_is_session_scoped_and_absent_until_run(
     assert (await client.get("/api/evaluation")).json() == {"status": "not_run"}
     report.write_text('{"split":"dev"}', encoding="utf-8")
     assert (await client.get("/api/evaluation")).status_code == 503
+
+
+async def test_hybrid_query_reports_actual_provider_and_persists_telemetry(world, monkeypatch):
+    client, app = world
+    app.state.provider = Provider(
+        Settings(
+            _env_file=None, llm_provider="groq", groq_api_key="test-only", llm_fallback_enabled=True
+        )
+    )
+
+    async def groq(*args):
+        raise ReadTimeout("test timeout")
+
+    async def ollama(route, messages, schema, tokens):
+        evidence = json.loads(messages[-1]["content"])["evidence"][0]
+        answer = schema(answer=evidence["line"], cited_revision_ids=[evidence["id"]])
+        return answer.model_dump_json(), {"prompt_eval_count": 7, "eval_count": 3}
+
+    monkeypatch.setattr(app.state.provider, "groq", groq)
+    monkeypatch.setattr(app.state.provider, "ollama", ollama)
+    response = await client.post(
+        "/api/query",
+        json={"filters": {"entity": "Server A", "context": "prod"}, "generate": True},
+        headers={"X-MM-Cloud-Consent": "true"},
+    )
+    assert response.status_code == 200
+    result = response.json()
+    assert (result["status"], result["provider"]) == ("ANSWER", "ollama")
+    assert result["inference"]["fallback_reason"] == "PROVIDER_TIMEOUT"
+    assert result["cited_revision_ids"]
+    health = (await client.get("/api/health")).json()
+    assert health["llm"] == "ready" and health["status"] == "degraded"
+    assert health["last_successful_provider"] == "ollama"
+    assert [route["status"] for route in health["providers"]] == ["unavailable", "ready"]
+    with Session(app.state.engine) as db:
+        records = {row.operation: row for row in db.scalars(select(Telemetry))}
+        assert records["Answer:groq"].outcome == "provider_timeout"
+        local = records["Answer:ollama"]
+        assert local.outcome == "schema_valid:PROVIDER_TIMEOUT" and local.model_id == "llama3.2:3b"
+        assert (local.input_tokens, local.output_tokens) == (7, 3)
+        assert db.scalar(select(func.count()).select_from(Event)) == 3

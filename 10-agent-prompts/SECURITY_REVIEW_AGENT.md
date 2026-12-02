@@ -1,3 +1,0 @@
-# Security review prompt
-
-Review only owned MemoryMesh code, not organizer infrastructure. Read SECURITY, API, DATABASE and hosting docs. Check session cookie entropy/hash, scope every SQL query/edge/reset, origin checks, quotas, body limits, no trust escalation, prompt injection, XSS, idempotency, secrets and logs. Test two isolated sessions, malicious quote, cross-ID request and provider timeout. Inspect Git for exposed keys without printing secrets; tell user rotate if found. No destructive tests, external scans or attacks. Fix highest severity minimally with tests. Document limitations: demo sessions not production auth. Verify cloud consent and no silent fallback. Report actual results and blockers, no security certification.

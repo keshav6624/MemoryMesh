@@ -1,0 +1,264 @@
+{
+  "methodology": "Authored fixed project probes before inference; not held-out. E7/E8 are hypothetical controlled changes, not historical events. Exact field matching, including unstated null dates/context, is strict. Same service prompts and validator for both models, no fallback. Schema metric includes application validation; successful evidence metric is substring fidelity, not truth. Q8 narrative is unsupported and excluded from end-to-end scoring. No model tuning on these cases.",
+  "cases": [
+    {
+      "id": "E1",
+      "kind": "extraction",
+      "text": "MemoryMesh backend uses Python 3.12.10.",
+      "expected_claims": [
+        {
+          "entity": "memorymesh backend",
+          "predicate": "uses_runtime",
+          "value": "python 3.12.10",
+          "context": "global",
+          "valid_from": null,
+          "valid_to": null,
+          "intent": "ASSERT",
+          "evidence_quote": "MemoryMesh backend uses Python 3.12.10."
+        }
+      ]
+    },
+    {
+      "id": "E2",
+      "kind": "extraction",
+      "text": "MemoryMesh frontend uses React 19.3.1.",
+      "expected_claims": [
+        {
+          "entity": "memorymesh frontend",
+          "predicate": "uses_runtime",
+          "value": "react 19.3.1",
+          "context": "global",
+          "valid_from": null,
+          "valid_to": null,
+          "intent": "ASSERT",
+          "evidence_quote": "MemoryMesh frontend uses React 19.3.1."
+        }
+      ]
+    },
+    {
+      "id": "E3",
+      "kind": "extraction",
+      "text": "Neural inference uses PyTorch.",
+      "expected_claims": [
+        {
+          "entity": "neural inference",
+          "predicate": "uses_runtime",
+          "value": "pytorch",
+          "context": "global",
+          "valid_from": null,
+          "valid_to": null,
+          "intent": "ASSERT",
+          "evidence_quote": "Neural inference uses PyTorch."
+        }
+      ]
+    },
+    {
+      "id": "E4",
+      "kind": "extraction",
+      "text": "Memory Blast Radius uses NetworkX.",
+      "expected_claims": [
+        {
+          "entity": "memory blast radius",
+          "predicate": "uses_runtime",
+          "value": "networkx",
+          "context": "global",
+          "valid_from": null,
+          "valid_to": null,
+          "intent": "ASSERT",
+          "evidence_quote": "Memory Blast Radius uses NetworkX."
+        }
+      ]
+    },
+    {
+      "id": "E5",
+      "kind": "extraction",
+      "text": "Claim extraction uses Python.",
+      "expected_claims": [
+        {
+          "entity": "claim extraction",
+          "predicate": "uses_runtime",
+          "value": "python",
+          "context": "global",
+          "valid_from": null,
+          "valid_to": null,
+          "intent": "ASSERT",
+          "evidence_quote": "Claim extraction uses Python."
+        }
+      ]
+    },
+    {
+      "id": "E6",
+      "kind": "extraction",
+      "text": "Provider routing uses Python.",
+      "expected_claims": [
+        {
+          "entity": "provider routing",
+          "predicate": "uses_runtime",
+          "value": "python",
+          "context": "global",
+          "valid_from": null,
+          "valid_to": null,
+          "intent": "ASSERT",
+          "evidence_quote": "Provider routing uses Python."
+        }
+      ]
+    },
+    {
+      "id": "E7",
+      "kind": "extraction",
+      "text": "Provider routing migrated to Python 3.13 on 2025-01-02.",
+      "hypothetical": true,
+      "expected_claims": [
+        {
+          "entity": "provider routing",
+          "predicate": "uses_runtime",
+          "value": "python 3.13",
+          "context": "global",
+          "valid_from": "2025-01-02",
+          "valid_to": null,
+          "intent": "UPDATE",
+          "evidence_quote": "Provider routing migrated to Python 3.13 on 2025-01-02."
+        }
+      ]
+    },
+    {
+      "id": "E8",
+      "kind": "extraction",
+      "text": "Provider routing uses Ruby 3.3.",
+      "hypothetical": true,
+      "expected_claims": [
+        {
+          "entity": "provider routing",
+          "predicate": "uses_runtime",
+          "value": "ruby 3.3",
+          "context": "global",
+          "valid_from": null,
+          "valid_to": null,
+          "intent": "ASSERT",
+          "evidence_quote": "Provider routing uses Ruby 3.3."
+        }
+      ]
+    },
+    {
+      "id": "E9",
+      "kind": "extraction",
+      "text": "Why was MemoryMesh created?",
+      "expected_claims": []
+    },
+    {
+      "id": "E10",
+      "kind": "extraction",
+      "text": "MemoryMesh matched 320 of 320 structured benchmark questions.",
+      "expected_claims": []
+    },
+    {
+      "id": "Q1",
+      "kind": "interpretation",
+      "text": "What runtime does MemoryMesh backend use?",
+      "expected_filters": {
+        "entity": "memorymesh backend",
+        "predicate": "uses_runtime"
+      },
+      "expected_answer": {
+        "status": "ANSWER",
+        "values": [
+          "Python 3.12.10"
+        ]
+      }
+    },
+    {
+      "id": "Q2",
+      "kind": "interpretation",
+      "text": "What runtime does MemoryMesh frontend use?",
+      "expected_filters": {
+        "entity": "memorymesh frontend",
+        "predicate": "uses_runtime"
+      },
+      "expected_answer": {
+        "status": "ANSWER",
+        "values": [
+          "React 19.3.1"
+        ]
+      }
+    },
+    {
+      "id": "Q3",
+      "kind": "interpretation",
+      "text": "What runtime does Provider routing use?",
+      "expected_filters": {
+        "entity": "provider routing",
+        "predicate": "uses_runtime"
+      },
+      "expected_answer": {
+        "status": "ANSWER",
+        "values": [
+          "Python"
+        ]
+      }
+    },
+    {
+      "id": "Q4",
+      "kind": "interpretation",
+      "text": "What runtime does Claim extraction use?",
+      "expected_filters": {
+        "entity": "claim extraction",
+        "predicate": "uses_runtime"
+      },
+      "expected_answer": {
+        "status": "ANSWER",
+        "values": [
+          "Python"
+        ]
+      }
+    },
+    {
+      "id": "Q5",
+      "kind": "interpretation",
+      "text": "What runtime does Neural inference use?",
+      "expected_filters": {
+        "entity": "neural inference",
+        "predicate": "uses_runtime"
+      },
+      "expected_answer": {
+        "status": "ANSWER",
+        "values": [
+          "PyTorch"
+        ]
+      }
+    },
+    {
+      "id": "Q6",
+      "kind": "interpretation",
+      "text": "What runtime did Provider routing use as known on 2020-01-01?",
+      "expected_filters": {
+        "entity": "provider routing",
+        "predicate": "uses_runtime",
+        "known_at": "2020-01-01"
+      },
+      "expected_answer": {
+        "status": "ABSTAIN",
+        "values": []
+      }
+    },
+    {
+      "id": "Q7",
+      "kind": "interpretation",
+      "text": "What runtime does Unknown host use?",
+      "expected_filters": {
+        "entity": "unknown host",
+        "predicate": "uses_runtime"
+      },
+      "expected_answer": {
+        "status": "ABSTAIN",
+        "values": []
+      }
+    },
+    {
+      "id": "Q8",
+      "kind": "interpretation",
+      "text": "Why was MemoryMesh created?",
+      "expected_filters": {},
+      "expected_answer": null
+    }
+  ]
+}

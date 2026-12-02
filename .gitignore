@@ -23,3 +23,18 @@ models/
 .cache/
 .DS_Store
 Thumbs.db
+
+# Local planning archive and incidental output
+/MemoryMesh-Harness/
+/tatus --short --untracked-files=all
+
+# Local credentials and temporary runtime files
+*.key
+*.pem
+*.p12
+*.pfx
+*.tmp
+*.sqlite-wal
+*.sqlite-shm
+*.sqlite3-wal
+*.sqlite3-shm

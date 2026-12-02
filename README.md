@@ -1,12 +1,57 @@
-# MemoryMesh engineering harness
+# MemoryMesh
 
-SNH-AI-03 | solo implementation | 36-hour target | specification v1.0 | 2 December 2026.
+Conflict-aware, bitemporal memory infrastructure for AI assistants. MemoryMesh detects competing claims, preserves what was known at earlier points in time, and shows which downstream memories need review after a change.
 
-## Run the M0 foundation on Windows
+Built as a solo project for SpectoV SNH-AI-03.
 
-Use Python 3.12 and Node.js 22.13+ on the 22.x line, or Node.js 24+. The verified environment used Python 3.12.10 and Node.js 26.12.1. Run these commands from the repository root in two PowerShell terminals.
+## What you can do
 
-Backend terminal
+- **Memory Blast Radius** shows direct and transitive dependencies and the shortest path to each affected memory. Downstream records keep their values and evidence and are flagged for review.
+- **Contradiction Court** compares evidence and source authority, with quarantine for lower-authority contradictions and abstention when a dispute is unresolved.
+- **Memory Time Machine** lets you query when a claim applied and when the workspace knew it.
+- **Query Lab** combines contextual filters, semantic ranking and revision citations. Natural-language extraction produces editable proposals for explicit human confirmation. Structured entry and retrieval work during a provider outage.
+
+## Application showcase
+
+[![Explorer after the trusted migration](docs/screenshots/explorer.png)](docs/screenshots/explorer.png)
+
+Captured locally with the model provider disabled. The migration and dependency paths came from the running API.
+
+[Contradiction Court](docs/screenshots/conflicts.png) · [Query Lab](docs/screenshots/query-lab.png) · [Evaluation](docs/screenshots/evaluation.png)
+
+## Architecture
+
+```mermaid
+flowchart LR
+    UI["React workspace"] --> API["FastAPI"]
+    API --> AI["Ollama or Groq · editable proposals"]
+    AI --> UI
+    API --> Engine["Deterministic arbitration and retrieval"]
+    NLP["MiniLM similarity · DeBERTa NLI"] --> Engine
+    Engine <--> DB["SQLite · revisions, evidence and edges"]
+    DB --> Graph["NetworkX · dependency impact"]
+    Graph --> API
+```
+
+Models propose interpretations and provide similarity and NLI signals. The engine validates evidence, assigns source authority and commits changes under deterministic rules. The stack includes React, TypeScript, Vite, React Flow, Dagre, FastAPI, SQLAlchemy, SQLite, NetworkX and CPU PyTorch. [Architecture and API](docs/ARCHITECTURE.md)
+
+## Evaluation
+
+The seed-42 run used 40 development cases and 200 held-out synthetic cases with 320 questions per system.
+
+| System | Correct | Historical | Stale answers |
+|---|---:|---:|---:|
+| Semantic RAG | 158/320 | 63/90 | 50 |
+| Semantic + recency | 165/320 | 60/90 | 0 |
+| MemoryMesh | 320/320 | 90/90 | 0 |
+
+MemoryMesh matched 424/424 expected arbitration actions, 290/290 provenance checks, 70/70 correct abstentions and all 6 nonempty Blast Radius cases. Uncached retrieval measured 66.3 ms median and 174.5 ms p95 on the Windows test laptop. These structured cases supplied explicit filters and persisted conflict state to MemoryMesh. Both baselines ranked the same raw candidates by similarity or similarity plus recency. In separate model evaluations, DeBERTa reached 0.817 macro F1 on 30 pairs and Ollama fully matched 6/12 supported extraction inputs. Review extracted claims against their evidence before saving. [Methodology, failures and limitations](docs/EVALUATION.md) · [Saved run](artifacts/reports/benchmark.json)
+
+## Getting started
+
+Verified on Windows with Python 3.12.10 and Node.js 26.12.1. Use Node.js 22.13+ on the 22.x line or Node.js 24+. Run these commands from the repository root in two PowerShell terminals.
+
+**Backend**
 
 ```powershell
 if (-not (Test-Path .env)) { Copy-Item .env.example .env }
@@ -14,10 +59,31 @@ Set-Location backend
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.15.0+cpu
 .\.venv\Scripts\python.exe -m pip install -r requirements-dev.txt
+.\.venv\Scripts\python.exe -m scripts.download_models
 .\.venv\Scripts\python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8000
 ```
 
-Frontend terminal
+For local language-model features, start Ollama on loopback with `llama3.2:3b` installed (`ollama pull llama3.2:3b` if needed). Set `LLM_PROVIDER=disabled` in the root `.env` to use structured entry and query without Ollama. The CPU model downloader installs the pinned embedding and NLI weights. To use exact filtering without those weights, set `NEURAL_ENABLED=false` and skip the downloader. The health panel reports component availability. Server-side provider configuration is documented in [.env.example](.env.example).
+
+**Groq with optional local fallback**
+
+Set these values in your existing root `.env`. Enter your actual Groq key in that file only, then restart the backend.
+
+```dotenv
+LLM_PROVIDER=groq
+LLM_MODEL=openai/gpt-oss-20b
+GROQ_API_KEY=
+LLM_FALLBACK_ENABLED=true
+LLM_FALLBACK_PROVIDER=ollama
+LLM_FALLBACK_MODEL=llama3.2:3b
+OLLAMA_BASE_URL=http://127.0.0.1:11434
+```
+
+In **Query Lab**, load **Current production runtime**. Leave cloud consent unchecked and preview the interpretation to test Ollama. Enable cloud consent and preview again to test Groq. The preview lists the provider and model actually used. A fallback response lists its reason. **Add memory** follows the same consent rule and returns an editable proposal for explicit review. Run structured filters or structured entry if both model routes are unavailable.
+
+Set `LLM_FALLBACK_ENABLED=false` for Groq-only operation, including hosts that have no local Ollama. Set `LLM_PROVIDER=ollama` and `LLM_MODEL=llama3.2:3b` for local-only operation.
+
+**Frontend**
 
 ```powershell
 Set-Location frontend
@@ -25,115 +91,65 @@ npm.cmd ci
 npm.cmd run dev -- --strictPort
 ```
 
-Open [the local workspace](http://127.0.0.1:5173/) and select **Open demo workspace**. The screen shows live database and model integration status, the fixture identifier, the simulated workspace time and the real session expiry. Refresh and open again in the same browser to resume the workspace. A separate browser profile gets its own fixture. Direct API checks can run from a third terminal.
+Open the [local workspace](http://127.0.0.1:5173/). In a fresh browser context, select **Try trusted migration** in Explorer. Inspect the two affected paths, then try the untrusted contradiction. In Timeline, compare valid time 2026-11-26 with known time 2026-11-27 and 2026-11-28.
+
+## Reproducibility
+
+Run from the repository root after installing dependencies. The M2 smoke requires local Ollama and the downloaded CPU weights.
 
 ```powershell
-Invoke-RestMethod http://127.0.0.1:8000/api/health
-Invoke-RestMethod http://127.0.0.1:8000/api/session -Method Post -SessionVariable memoryMeshSession
-Invoke-RestMethod http://127.0.0.1:8000/api/session -Method Post -WebSession $memoryMeshSession
-```
-
-Expect HTTP 200 with `db=ready` and `status=degraded`. M0 configures provider selection and the in-app model services are pending. Both session calls return the same workspace ID. The backend loads `.env` from the repository root, and relative `DB_PATH` values resolve from that root. The default database is `data/memorymesh.db`. Runtime-only installs can use `backend/requirements.txt`.
-
-From `backend/`, run `python -m pytest -q`, `python -m ruff check app tests`, and `python -m ruff format --check app tests` with the virtual environment executable. From `frontend/`, run `npm.cmd run lint`, `npm.cmd run typecheck`, `npm.cmd run build`, and `npm.cmd test -- --run`. See the [development log](08-compliance/DEVELOPMENT_LOG.md) for observed outcomes and [progress](PROGRESS.md) for milestone status.
-
-## Reproduce M1 on Windows
-
-From the repository root, the following commands run the backend suite and five scenarios in isolated temporary databases. The smoke starts its own Uvicorn server on a free loopback port. It checks trusted migration, quarantine, context, bounded correction and dispute.
-
-```powershell
-Set-Location backend
-.\.venv\Scripts\python.exe -m pytest -q
-.\.venv\Scripts\python.exe -m scripts.smoke_m1
-```
-
-For the shortest human G2 check, run the smoke command alone from `backend/`. Inspect A for current Python 3.12 and the Nov 26 historical result changing from 3.10 to 3.12 across knowledge cutoffs. Inspect B for quarantined 3.9 with current 3.10 in its fresh workspace. Inspect E for `ABSTAIN` with 3.10 and 3.11. The script exits with an error if any expected result is missing.
-
-To inspect a single migration, start the backend using the M0 instructions above. Run these commands in another PowerShell terminal. The session cookie selects the workspace. The event advances its simulated clock to Nov 28.
-
-```powershell
-$api = 'http://127.0.0.1:8000/api'
-Invoke-RestMethod "$api/session" -Method Post -SessionVariable mm
-$migration = '{"event_key":"verified_migration","idempotency_key":"review-migration"}'
-Invoke-RestMethod "$api/demo/event" -Method Post -WebSession $mm -ContentType application/json -Body $migration
-foreach ($cutoff in '2026-11-27', '2026-11-28') {
-    $body = @{filters=@{entity='Server A';predicate='uses_runtime';context='prod';valid_at='2026-11-26';known_at=$cutoff}} | ConvertTo-Json
-    $result = Invoke-RestMethod "$api/query" -Method Post -WebSession $mm -ContentType application/json -Body $body
-    $result | Select-Object status,answer,cited_revision_ids
-    Invoke-RestMethod "$api/memories/$($result.cited_revision_ids[0])" -WebSession $mm
-}
-```
-
-The Nov 27 cutoff returns Python 3.10. The Nov 28 cutoff returns Python 3.12, with the cited revision and the simulated source quote. The bounded correction in the smoke uses the server-owned fixture transaction and reads the result over HTTP. The four public demo events and structured input shapes are documented in the [API contract](03-engineering/API.md).
-
-## Run M2 locally on Windows
-
-Use the existing backend virtual environment or the setup above. From `backend/`, download the pinned model assets once. They live under the ignored repository `models/` directory. Start Ollama on loopback with `llama3.2:3b` installed. The two smoke scripts call the actual models with synthetic inputs. The application smoke uses temporary SQLite and the FastAPI application through its ASGI transport.
-
-```powershell
-.\.venv\Scripts\python.exe -m scripts.download_models
+Push-Location backend
 .\.venv\Scripts\python.exe -m pytest -q
 .\.venv\Scripts\python.exe -m pytest -q tests/model_smoke_m2.py -m model_smoke
+.\.venv\Scripts\python.exe -m scripts.smoke_m1
 .\.venv\Scripts\python.exe -m scripts.smoke_m2
-.\.venv\Scripts\python.exe -m scripts.smoke_m2_cases
-.\.venv\Scripts\python.exe -m scripts.smoke_m2_cases --set independent
+.\.venv\Scripts\python.exe -m scripts.smoke_m3
+Pop-Location
+Push-Location frontend
+npm.cmd test -- --run
+npm.cmd run lint
+npm.cmd run typecheck
+npm.cmd run build
+Pop-Location
 ```
 
-For interactive use, start Uvicorn as above and open its local `/docs`. Create a session, then submit `{"text":"Server A uses Python 3.9 in prod from 2026-11-30."}` to `POST /api/memories/extract`. Inspect the exact quote, predicate, scope and dates. Send a confirmed proposal, its original `input_text` and a new `idempotency_key` to the existing ingestion endpoint. Public inputs use tier 0. Use `verified_migration` through the demo endpoint for a trusted simulated change.
+The [evaluation guide](docs/EVALUATION.md#reproduce-the-benchmark) has the fixture generation, model evaluation and benchmark commands.
 
-A question-only `POST /api/query` returns a filter preview. Inspect `proposed_filters`, edit as needed and resubmit them in `filters` with the question. Set `generate` to true for a citation-checked answer. Disputes still abstain. All three components start cold and report readiness after inference. If Ollama is unreachable, structured filters and deterministic answers remain available. Set `NEURAL_ENABLED=false` for exact-only candidate matching.
+## Repository
 
-For Groq, configure `LLM_PROVIDER=groq`, a server-side `GROQ_API_KEY` and an account-available `LLM_MODEL`. Cloud inference requires the request header `X-MM-Cloud-Consent: true`. The adapter checks model availability and validates JSON responses. Groq connectivity awaits an approved credential. See the [local demonstration](08-compliance/M2_SMOKE.txt) and [ten extraction probes](08-compliance/M2_EXTRACTION.txt).
+```text
+backend/           FastAPI, schemas, engine, models, tests and smokes
+frontend/          React workspace and Precision Light design tokens
+datasets/          Seeded development and held-out fixtures
+evaluation/        Dataset generator, baselines and benchmark runner
+artifacts/reports/ Recorded results, CSV observations and screenshots
+docs/              Architecture, evaluation, screenshots and compliance
+```
 
-**Shortest G3 human check.** With the models already installed and Ollama running on loopback, run `.\.venv\Scripts\python.exe -m scripts.smoke_m2` from `backend/`. Inspect the 384-dimensional embedding scores and three NLI relations. Follow the quoted public claim into quarantine, then compare current Python 3.12 with historical Python 3.10. Check the dispute returns `ABSTAIN` and the deliberate provider outage returns HTTP 503 followed by a cited deterministic historical answer. The smoke uses temporary storage. Review the [original cohort rerun](08-compliance/M2_EXTRACTION_REVIEW.txt) and [independent cases](08-compliance/M2_INDEPENDENT.txt) for the extraction limitations before signing off.
+## Project Journey and provider comparison
 
-An empty proposal list means the extractor found no supported fact. An invalid proposal or a provider error can also require manual input. In either case, use `POST /api/memories/ingest` with the original text, a reviewed structured claim and an idempotency key. This path works during a provider outage. The server assigns public source authority.
+Open the health/status menu in the top bar and choose **Open Project Journey**. This opens a separate, resumable workspace; **Open infrastructure demo** returns to the original fixture. The lifecycle evidence panel provides 51 sourced records across inception, planning, M0–M5, repository cleanup, hybrid integration and pending M6–M8. Eight supported runtime claims and three real code-dependency edges appear in Explorer and Memories. This is a curated snapshot, not unrestricted narrative retrieval. Valid dates are unknown; recording time is the actual load time.
 
-## Reproduce M3 on Windows
+In Query Lab use entity `Provider routing`, predicate `uses_runtime`, context `global`. In Explorer select that component to inspect three downstream impacts (two direct and one transitive), computed by the existing graph service. A hypothetical lower-authority runtime contradiction is quarantined. A known-at cutoff before workspace loading correctly abstains; it does **not** reconstruct historical milestones. Those remain documentary evidence. No operational Ollama-to-Groq transition is claimed without live Groq verification.
 
-From `backend/`, run `.\.venv\Scripts\python.exe -m scripts.smoke_m3`. It opens a fresh canonical fixture through FastAPI in a temporary SQLite database. The output includes each API request and response and then three local synthetic BFS timings. Compare the migration event's two affected IDs with Service B and Job C in the initial graph. The history overlay shows the old Server A lineage. The earlier recorded snapshot retains Python 3.10 and neither dependent needs review at that cutoff. [Observed transcript](08-compliance/M3_SMOKE.txt)
+The tracked [dataset](backend/app/database/project_journey.json) embeds sanitized source excerpts, including historical harness excerpts, so runtime never reads the ignored archive. For future verified events, edit this catalog with exact evidence and a portable source reference, review the scalar mapping, increment the fixture version for a new snapshot, and test before release. Existing workspaces stay unchanged. Use reviewed ordinary ingestion for subsequent untrusted claims. There is no automatic Git ingestion or public trust-setting API.
 
-For interactive inspection, create a session via local Swagger, request `GET /api/graph`, submit the verified migration, then request `GET /api/impact/{fact_id}` using the **original** Server A fact ID. Stored arrows run from dependent to prerequisite. Each impact path runs from prerequisite to dependent. `GET /api/conflicts` lists stored conflict events filtered by state. Graph reads work with the LLM disabled.
+The example configuration now selects Groq `openai/gpt-oss-20b` with optional local `llama3.2:3b` fallback. Edit your existing ignored root `.env` locally, preserving unrelated settings; enter your own `GROQ_API_KEY`. Never paste it into chat or commit it. Restart the backend after setting `LLM_PROVIDER=groq`, `LLM_MODEL=openai/gpt-oss-20b`, `LLM_FALLBACK_ENABLED=true`, `LLM_FALLBACK_PROVIDER=ollama`, `LLM_FALLBACK_MODEL=llama3.2:3b`, and `OLLAMA_BASE_URL=http://127.0.0.1:11434`. Hosted Groq-only operation uses `LLM_FALLBACK_ENABLED=false`. Original Ollama-only and disabled configurations remain supported.
 
-## Reproduce M4 on Windows
+Without cloud consent, preview uses the enabled local fallback. With consent, it attempts Groq first. After a failed cloud evidence repair, one local attempt still shares the original deadline and inference quota. All proposals require separate review and confirmation. Structured input and deterministic queries remain available during total provider outage.
 
-Start the backend and `npm.cmd run dev` in separate terminals as described above. Open [the local workspace](http://127.0.0.1:5173/) in a fresh browser context to start from the untouched simulated fixture.
-
-1. In Explorer, select Server A to inspect the source. Try the trusted migration and look for one direct path to Service B and one transitive path to Job C.
-2. Try the untrusted contradiction and compare evidence and source tiers in Conflicts. In Timeline, compare valid Nov 26 known Nov 27 and known Nov 28, using 2026 dates.
-3. Open Add memory. Extract a supported statement, edit one proposal and cancel. Repeat and select **Confirm and save claim** only after reviewing the fields and exact quote. With the provider disabled, use structured entry to complete the same flow.
-4. In Query Lab, enter Server A and prod for a cited structured answer. With Ollama available, preview a natural-language interpretation before confirming its filters. Evaluation shows its recorded run status.
-
-## Reproduce M5 on Windows
-
-From the repository root, run the following with the existing CPU model files and Ollama on loopback. The Ollama command runs the separate raw-text probes and respects the configured request limit. The structured benchmark uses the pinned CPU models and a disposable SQLite database.
+The separate fixed comparison appears below the original Evaluation report. To reproduce from the repository root (the cloud flag expressly consents to sending the fixed sanitized inputs):
 
 ```powershell
 $env:PYTHONPATH = 'backend'
-.\backend\.venv\Scripts\python.exe -m evaluation.generate_cases --seed 42
-.\backend\.venv\Scripts\python.exe -m evaluation.neural_eval --output artifacts/reports/extraction-test.json
-.\backend\.venv\Scripts\python.exe -m evaluation.run_benchmark --split test --seed 42 --output artifacts/reports/benchmark.json --extraction artifacts/reports/extraction-test.json
+.\backend\.venv\Scripts\python.exe -m evaluation.project_comparison --provider ollama
+.\backend\.venv\Scripts\python.exe -m evaluation.project_comparison --provider groq --cloud-consent
 ```
 
-Open **Evaluation** in the local workspace to inspect the saved run. Select a category to change the comparison and inspect the per-query CSV for individual outcomes. [Evaluation protocol and results](06-quality/M5_RESULTS.md)
+Each command replaces only that provider's new comparison entry. Archive it first if retaining multiple runs. Fallback is disabled for fair attribution. Groq is currently `not_run` because runtime configuration had no credential; model access remains unverified. See [actual results and limitations](docs/EVALUATION.md#project-provider-comparison).
 
-## Engineering harness
+## Hosting and disclosure
 
-This is a development specification, not completed software or measured experimental evidence. Extract the contents at the repository root. Start with [START_HERE](START_HERE.md), then [AGENTS](AGENTS.md). Use the implementation milestones in [MASTER_PLAN](MASTER_PLAN.md) and update [PROGRESS](PROGRESS.md) after each gate. The actual application belongs in `backend/`, `frontend/`, `evaluation/`, `datasets/` and `artifacts/` beside these specifications.
+Local execution is verified. Public deployment and Groq connectivity remain unverified. Before hosting, verify expired-workspace cleanup, capacity, public inference quota protection, production frontend serving, persistent SQLite and session isolation under G8. [Development record](docs/compliance/DEVELOPMENT_LOG.md)
 
-| Section | Canonical contracts |
-|---|---|
-| 01-product | PRD, acceptance criteria, user workflows |
-| 02-design | UI, screen specs, CSS tokens and visual review |
-| 03-engineering | Architecture, database, data models, API, security |
-| 04-intelligence | AI pipeline, prompts, arbitration, time and dependency logic |
-| 05-development | 36-hour plan, tasks, recovery |
-| 06-quality | tests, benchmarks, dataset, quality gates |
-| 07-deployment | local/cloud configurations and hosting |
-| 08-compliance | official links, evidence mapping and disclosures |
-| 09-recruitment | pitch, presentation, interview |
-| 10-agent-prompts | bounded prompts for sequential implementation |
-
-Authority: official participant instructions override this harness. API.md defines HTTP shapes; DATABASE.md defines persistence; EVIDENCE_ARBITRATION.md defines mutation precedence; DESIGN_SYSTEM.md and design-tokens.css define visual values. DECISIONS.md records approved changes. No spec can override the rules or honest reporting. All implementation gates are initially unpassed. Do not publish personal registration details in the repo. Public hosting is a strategic goal, not a separate required form field.
-
-Bundle also includes `.gitignore`, `.env.example` (configuration contract, no secrets) and `MANIFEST.json` (file integrity). Verify actual provider/model IDs, licenses, budget, private event instructions and exact deadline before submission.
+ChatGPT assisted with planning and Codex assisted with implementation, testing and documentation. MiniLM, DeBERTa and Llama 3.2 are third-party models. The developer independently verified the core workflows and evaluation results. [AI usage](docs/compliance/AI_USAGE.md) · [Third-party notices](docs/compliance/THIRD_PARTY_NOTICES.md)

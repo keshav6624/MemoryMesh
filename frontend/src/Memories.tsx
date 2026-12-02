@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type KeyboardEvent } from 'react'
 import { Plus, X } from 'lucide-react'
-import { api, errorText, type Claim, type Resolution, type Revision, type Times } from './services/workspace'
+import { api, errorText, inferenceLabel, type Claim, type Inference, type Resolution, type Revision, type Times } from './services/workspace'
 import { RequestState, SnapshotForm, Status, Trace, useRead } from './shared'
 
 export const predicates = ['uses_runtime', 'requires_runtime', 'has_installed_runtime', 'guidance_mode', 'deployment_status', 'captions_enabled']
@@ -65,12 +65,15 @@ const blank: Claim = {
   intent: 'ASSERT', valid_from: null, valid_to: null, evidence_quote: '',
 }
 
-export function MemoryDialog({ close, change, cloud }: { close: () => void; change: (event: Resolution) => void; cloud: boolean }) {
+export function MemoryDialog({ close, change, cloud, localFallback }: {
+  close: () => void; change: (event: Resolution) => void; cloud: boolean; localFallback: boolean
+}) {
   const dialog = useRef<HTMLDialogElement>(null)
   const [text, setText] = useState('')
   const [claims, setClaims] = useState<Claim[]>([])
   const [picked, setPicked] = useState(0)
   const [warnings, setWarnings] = useState<string[]>([])
+  const [inference, setInference] = useState<Inference>()
   const [consent, setConsent] = useState(false)
   const [intent, setIntent] = useState<'extract' | 'save'>()
   const [error, setError] = useState('')
@@ -93,6 +96,7 @@ export function MemoryDialog({ close, change, cloud }: { close: () => void; chan
     setClaims([{ ...blank, evidence_quote: text.length <= 1000 ? text : '' }])
     setPicked(0)
     setWarnings([])
+    setInference(undefined)
     setError('')
   }
   async function extract() {
@@ -104,6 +108,7 @@ export function MemoryDialog({ close, change, cloud }: { close: () => void; chan
       setClaims(data.claims)
       setPicked(0)
       setWarnings(data.warnings)
+      setInference(data)
       if (!data.claims.length) setError('No proposal was returned. Use structured entry to enter your claim.')
     } catch (error) { setError(errorText(error) + ' Structured entry is available below.') }
     finally { setIntent(undefined) }
@@ -152,9 +157,11 @@ export function MemoryDialog({ close, change, cloud }: { close: () => void; chan
         <label>Original evidence<textarea value={text} maxLength={8000} rows={3} placeholder="Paste the statement you want to record." disabled={!!intent} readOnly={!!claim} onChange={e => setText(e.target.value)} /></label>
         {!claim && <>
           {cloud && <label className="check"><input type="checkbox" checked={consent} onChange={e => setConsent(e.target.checked)} /> Send this text to Groq for extraction.</label>}
-          <div className="toolbar"><button disabled={!!intent || !text.trim() || (cloud && !consent)} onClick={() => void extract()}>{intent === 'extract' ? 'Extracting…' : 'Extract claims'}</button>
+          {cloud && localFallback && !consent && <p className="muted">Extraction uses local Ollama without cloud consent.</p>}
+          <div className="toolbar"><button disabled={!!intent || !text.trim() || (cloud && !consent && !localFallback)} onClick={() => void extract()}>{intent === 'extract' ? 'Extracting…' : 'Extract claims'}</button>
             <button className="quiet" disabled={!!intent || !text.trim()} onClick={structured}>Use structured entry</button></div>
         </>}
+        {inference && <p className="muted">Extraction · {inferenceLabel(inference)}</p>}
         {warnings.length > 0 && <ul className="notice">{warnings.map((warning, index) => <li key={index}>{warning}</li>)}</ul>}
         {error && <p className="notice error" role="alert">{error}</p>}
         {claim && <form className="page-stack" onSubmit={e => { e.preventDefault(); if (!intent) void save() }}>

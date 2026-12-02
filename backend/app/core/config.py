@@ -20,7 +20,14 @@ class Settings(BaseSettings):
     app_origin: HttpUrl | None = None
     db_path: Path = Path("data/memorymesh.db")
     llm_provider: Literal["ollama", "groq", "disabled"] = "ollama"
-    llm_model: ModelName = "llama3.2:3b"
+    llm_model: ModelName = Field(
+        default_factory=lambda data: (
+            "openai/gpt-oss-20b" if data.get("llm_provider") == "groq" else "llama3.2:3b"
+        )
+    )
+    llm_fallback_enabled: bool = False
+    llm_fallback_provider: Literal["ollama"] = "ollama"
+    llm_fallback_model: ModelName = "llama3.2:3b"
     ollama_base_url: HttpUrl = HttpUrl("http://127.0.0.1:11434")
     groq_api_key: SecretStr = SecretStr("")
     embedding_model: ModelName = "sentence-transformers/all-MiniLM-L6-v2"

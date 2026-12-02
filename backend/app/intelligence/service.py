@@ -56,25 +56,25 @@ def prepare(body, request, transaction):
 
 
 def options(request, transaction):
-    def record(operation, model, usage, duration, outcome):
+    def record(operation, model, usage, duration, outcome, provider, fallback_reason):
         with transaction(request, write=True) as (db, ws):
             db.add(
                 Telemetry(
                     id=str(uuid4()),
                     workspace_id=ws.id,
-                    operation=operation,
+                    operation=f"{operation}:{provider}",
                     model_id=model,
                     duration_ms=duration,
                     input_tokens=usage.get("prompt_eval_count", usage.get("prompt_tokens")),
                     output_tokens=usage.get("eval_count", usage.get("completion_tokens")),
-                    outcome=outcome,
+                    outcome=f"{outcome}:{fallback_reason}" if fallback_reason else outcome,
                     created_at=utc_now(),
                 )
             )
 
     with transaction(request) as (_, ws):
         return dict(
-            record=record,
+            record_route=record,
             owner=ws.id,
             ip=request.client.host if request.client else "local",
             consent=request.headers.get("X-MM-Cloud-Consent") == "true",
@@ -175,7 +175,7 @@ async def query(body, request, transaction):
             else:
                 answer.answer = parsed.answer
                 answer.cited_revision_ids = ids
-                answer.provider = provider.kind
+                answer.provider = meta.get("provider", provider.kind)
                 answer.inference = meta
                 answer.trace.remove("GENERATION_UNAVAILABLE")
         except ApiError as exc:

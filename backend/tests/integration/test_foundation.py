@@ -68,7 +68,14 @@ def test_schema_migration_runs_twice_and_sets_pragmas(database: Path) -> None:
 
 
 async def test_health_distinguishes_database_and_model_readiness(database: Path) -> None:
-    settings = Settings(db_path=database, llm_provider="groq", groq_api_key="test-only")
+    settings = Settings(
+        _env_file=None,
+        db_path=database,
+        llm_provider="groq",
+        llm_model="openai/gpt-oss-20b",
+        groq_api_key="test-only",
+        llm_fallback_enabled=False,
+    )
     app = create_app(settings)
     async with running_client(app) as client:
         response = await client.get("/api/health")
@@ -80,6 +87,14 @@ async def test_health_distinguishes_database_and_model_readiness(database: Path)
             "nli": "not_initialized",
             "llm": "not_initialized",
             "mode": "groq",
+            "providers": [
+                {
+                    "provider": "groq",
+                    "model": "openai/gpt-oss-20b",
+                    "status": "not_initialized",
+                }
+            ],
+            "last_successful_provider": None,
         }
         assert "test-only" not in response.text
 

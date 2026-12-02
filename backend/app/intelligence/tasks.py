@@ -191,7 +191,7 @@ async def extract(provider, text, options, clock):
         dates = {
             day: (reference + timedelta(days=offsets[day])).isoformat() for day in sorted(days)
         }
-    deadline = monotonic() + (30 if provider.kind == "groq" else 60)
+    deadline = monotonic() + provider.timeout
     parsed, meta = await provider.structured(prompt, payload, Proposals, tokens=1024, **options)
     # Reconsider a rejected proposal or an empty response with explicit statement cues.
     # These cues only select a second inference attempt. They never construct claims.
@@ -221,11 +221,47 @@ async def extract(provider, text, options, clock):
             raise ApiError(
                 503, "PROVIDER_UNAVAILABLE", "Extraction timed out.", retryable=True
             ) from None
-        validate_proposals(parsed, text, dates, clock)
+        try:
+            validate_proposals(parsed, text, dates, clock)
+        except ApiError:
+            if review_meta.get("provider") != "groq" or not getattr(provider, "fallback", None):
+                raise
+            # One local attempt after the cloud repair still fails evidence validation.
+            # It shares the original deadline, quota, schema and confirmation boundary.
+            try:
+                async with asyncio.timeout(max(0, deadline - monotonic())):
+                    parsed, local_meta = await provider.structured(
+                        REVIEW_PROMPT,
+                        review_input,
+                        ReviewedProposals,
+                        tokens=1024,
+                        local_only=True,
+                        fallback_reason="INVALID_PROPOSAL",
+                        **options,
+                    )
+            except TimeoutError:
+                raise ApiError(503, "INFERENCE_TIMEOUT", "Extraction timed out.") from None
+            validate_proposals(parsed, text, dates, clock)
+            review_meta = {
+                **local_meta,
+                "provider_attempts": [
+                    *review_meta.get("provider_attempts", []),
+                    *local_meta.get("provider_attempts", []),
+                ],
+                "duration_ms": review_meta.get("duration_ms", 0) + local_meta.get("duration_ms", 0),
+            }
         meta = {
             **review_meta,
-            "attempts": 2,
+            "attempts": max(
+                2,
+                len(meta.get("provider_attempts", []))
+                + len(review_meta.get("provider_attempts", [])),
+            ),
             "first_outcome": reason,
+            "provider_attempts": [
+                *meta.get("provider_attempts", []),
+                *review_meta.get("provider_attempts", []),
+            ],
             "duration_ms": round(meta.get("duration_ms", 0) + review_meta.get("duration_ms", 0), 2),
             "usage": {
                 key: meta["usage"][key] + review_meta["usage"][key]

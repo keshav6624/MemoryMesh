@@ -1,7 +1,0 @@
-# Project explanation at three depths
-
-**20 seconds:** MemoryMesh is a memory engine for AI agents that keeps track of when facts are valid, where they came from and how they conflict. When a fact changes, it identifies related knowledge that needs review instead of blindly retrieving outdated information.
-
-**60 seconds:** It converts text into structured claims using a replaceable LLM, retrieves candidate memories using embeddings and checks linguistic contradiction with NLI. A deterministic policy decides whether to accept, merge, supersede, correct, coexist, dispute or quarantine, preserving two timelines and evidence. A dependency graph identifies downstream records for revalidation. Queries filter by context, valid time and recorded time before answering. It runs on CPU and can use local Ollama or cloud inference. Report only implemented parts.
-
-**Technical:** Walk through exact slot and cosine candidate union, NLI label mapping, source policy, half-open intervals and copy-on-write, atomic event commit, reverse BFS with visited, retrieval abstention and evidence citations. Explain local/cloud separation, session isolation, rate limits, persistence and real baseline protocol. Show actual results, limitations and original integration. No claim of causal discovery, guaranteed truth or revolutionary novelty. Mention AI assistance openly. If asked commercial relevance, explain possible persistent assistants and enterprise configurations; no company product assumptions.

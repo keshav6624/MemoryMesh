@@ -1,3 +1,0 @@
-# UI review prompt
-
-Inspect running app at 1440x900, 1280x720 and 390x844. Read design specs and token CSS. Verify consistent typography, spacing, alignment, no over-rounded cards, gradients or generic dashboard. Test actual graph node inspector, conflict diff, timeline and loading/error/empty states, keyboard tab/focus, reduced motion, contrast and no overflow. Capture real screenshots if environment supports; otherwise report manual checks not run. Identify severity and minimal fixes, do not redesign architecture. Never invent screenshot verification. Check every action connected to backend and actual counts. Record issues, fixes, remaining limitations and build result.

@@ -9,6 +9,7 @@ from app.core.clock import MICROS_PER_SECOND, from_micros, utc_now
 from app.core.config import Settings
 from app.core.errors import ApiError
 from app.database.fixtures import FIXTURE_ID, FIXTURE_NOW, seed_infrastructure
+from app.database.journey import JOURNEY_ID, catalog, seed_journey
 from app.database.models import Workspace
 from app.schemas.foundation import SessionSummary
 
@@ -21,7 +22,7 @@ def token_hash(token: str) -> str:
 
 
 def open_session(
-    engine: Engine, settings: Settings, cookie: str | None
+    engine: Engine, settings: Settings, cookie: str | None, fixture: str = FIXTURE_ID
 ) -> tuple[SessionSummary, str]:
     if cookie is not None and TOKEN_FORMAT.fullmatch(cookie) is None:
         raise ApiError(401, "SESSION_INVALID", "This workspace session is no longer valid.")
@@ -57,6 +58,8 @@ def open_session(
             clock_mode = row["clock_mode"]
             logical_now = row["simulated_now"] if clock_mode == "SIMULATED" else now
         else:
+            if fixture == JOURNEY_ID and len(catalog()["claims"]) > settings.max_workspace_facts:
+                raise ApiError(429, "FACT_LIMIT", "Project snapshot exceeds the workspace limit.")
             workspace_count = connection.execute(
                 select(func.count()).select_from(table)
             ).scalar_one()
@@ -67,7 +70,9 @@ def open_session(
             cookie = token_urlsafe(32)
             workspace_id = str(uuid4())
             expires = now + ttl
-            fixture_id, clock_mode, logical_now = FIXTURE_ID, "SIMULATED", FIXTURE_NOW
+            fixture_id = fixture
+            clock_mode = "REAL" if fixture == JOURNEY_ID else "SIMULATED"
+            logical_now = now if fixture == JOURNEY_ID else FIXTURE_NOW
             connection.execute(
                 insert(table).values(
                     id=workspace_id,
@@ -77,10 +82,13 @@ def open_session(
                     expires_at=expires,
                     fixture_id=fixture_id,
                     clock_mode=clock_mode,
-                    simulated_now=logical_now,
+                    simulated_now=logical_now if clock_mode == "SIMULATED" else None,
                 )
             )
-            seed_infrastructure(connection, workspace_id, observed_at=now)
+            if fixture == JOURNEY_ID:
+                seed_journey(connection, workspace_id, observed_at=now)
+            else:
+                seed_infrastructure(connection, workspace_id, observed_at=now)
         summary = SessionSummary(
             workspace_id=workspace_id,
             fixture_id=fixture_id,

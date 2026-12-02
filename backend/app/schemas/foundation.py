@@ -4,14 +4,25 @@ from uuid import UUID
 
 from pydantic import BaseModel
 
+ProviderKind = Literal["ollama", "groq", "disabled"]
+ProviderStatus = Literal["not_initialized", "ready", "unavailable", "disabled", "unconfigured"]
+
+
+class ProviderHealth(BaseModel):
+    provider: ProviderKind
+    model: str | None
+    status: ProviderStatus
+
 
 class Health(BaseModel):
     status: Literal["ready", "degraded", "unavailable"]
     db: Literal["ready", "unavailable"]
     embedding: Literal["not_initialized", "ready", "unavailable"]
     nli: Literal["not_initialized", "ready", "unavailable"]
-    llm: Literal["not_initialized", "ready", "unavailable", "disabled", "unconfigured"]
-    mode: Literal["ollama", "groq", "disabled"]
+    llm: ProviderStatus
+    mode: ProviderKind
+    providers: list[ProviderHealth]
+    last_successful_provider: Literal["ollama", "groq"] | None
 
 
 class SessionSummary(BaseModel):

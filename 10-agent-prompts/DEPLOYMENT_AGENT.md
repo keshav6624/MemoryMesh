@@ -1,3 +1,0 @@
-# Deployment implementation prompt
-
-Implement M6 per deployment docs. Create multi-stage Docker, static SPA fallback after API, one worker, cache CPU models, persistent /data, env example and health. Test local build/run and restart; no secret in image. Confirm actual provider model/quota and hosting resource budget with human before paid action. Provide exact manual deployment steps; do not publish without permission. Verify public HTTPS on separate device/laptop off with human, two sessions and persistence; record actual URL only when verified. If no host, mark deferred and ensure local repo/video. Do not expose local Ollama. No claim of successful deployment from config alone.

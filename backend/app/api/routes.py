@@ -6,6 +6,7 @@ from sqlalchemy.exc import SQLAlchemyError
 from starlette.concurrency import run_in_threadpool
 
 from app.core.errors import ApiError
+from app.database.journey import JOURNEY_ID
 from app.database.models import Base, Workspace
 from app.database.schema import SCHEMA_VERSION
 from app.database.sessions import SESSION_COOKIE, open_session
@@ -30,9 +31,11 @@ def health(request: Request, response: Response) -> Health:
 
     if not db_ready:
         response.status_code = 503
-    llm = request.app.state.provider.health()
+    provider = request.app.state.provider
+    providers = provider.details()
+    llm = provider.health()
     neural = request.app.state.neural.state
-    ready = llm == neural["embedding"] == neural["nli"] == "ready"
+    ready = providers[0]["status"] == neural["embedding"] == neural["nli"] == "ready"
     return Health(
         status=("ready" if ready else "degraded") if db_ready else "unavailable",
         db="ready" if db_ready else "unavailable",
@@ -40,6 +43,8 @@ def health(request: Request, response: Response) -> Health:
         nli=neural["nli"],
         llm=llm,
         mode=settings.llm_provider,
+        providers=providers,
+        last_successful_provider=provider.last_successful_provider,
     )
 
 
@@ -57,6 +62,20 @@ def validate_write_origin(request: Request) -> None:
     responses=dict.fromkeys((401, 403, 422, 429, 503), {"model": ErrorResponse}),
 )
 async def bootstrap_session(request: Request, response: Response) -> SessionSummary:
+    return await session_response(request, response)
+
+
+@router.post("/session/project-journey", response_model=SessionSummary)
+async def project_session(request: Request, response: Response) -> SessionSummary:
+    return await session_response(request, response, JOURNEY_ID)
+
+
+@router.post("/session/infrastructure", response_model=SessionSummary)
+async def infrastructure_session(request: Request, response: Response) -> SessionSummary:
+    return await session_response(request, response, "infrastructure-v1")
+
+
+async def session_response(request, response, fixture=None):
     settings = request.app.state.settings
     secure = settings.app_env == "production"
     validate_write_origin(request)
@@ -64,15 +83,19 @@ async def bootstrap_session(request: Request, response: Response) -> SessionSumm
         if chunk:
             raise ApiError(422, "UNEXPECTED_BODY", "The session endpoint requires an empty body.")
 
+    cookie_name = "mm_journey" if fixture == JOURNEY_ID else "mm_infrastructure"
+    cookie = request.cookies.get(cookie_name if fixture else SESSION_COOKIE)
     summary, token = await run_in_threadpool(
-        open_session, request.app.state.engine, settings, request.cookies.get(SESSION_COOKIE)
+        open_session, request.app.state.engine, settings, cookie, fixture or "infrastructure-v1"
     )
-    response.set_cookie(
-        SESSION_COOKIE,
-        token,
-        max_age=settings.session_ttl_days * 86_400,
-        httponly=True,
-        secure=secure,
-        samesite="lax",
-    )
+    cookie_name = "mm_journey" if summary.fixture_id == JOURNEY_ID else "mm_infrastructure"
+    for name in (SESSION_COOKIE, cookie_name):
+        response.set_cookie(
+            name,
+            token,
+            max_age=settings.session_ttl_days * 86_400,
+            httponly=True,
+            secure=secure,
+            samesite="lax",
+        )
     return summary

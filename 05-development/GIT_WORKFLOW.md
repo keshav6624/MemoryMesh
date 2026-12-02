@@ -1,5 +1,0 @@
-# Git and evidence workflow
-
-Initialize new repo after checking .gitignore. Commit harness as AI-assisted planning, then one commit per working slice: `feat: implement temporal revision store`, `test: verify dispute abstention`, `fix: scope graph edges to session`. Do not backdate, squash to hide origin, fabricate history, commit another participant's code or publish private registration IDs. Review `git status`, `git diff`, `git diff --cached` before commit. Run secret scan (`git grep` for obvious tokens; optional gitleaks). Keep `.env` excluded; rotate leaked key and remove from history only with user approval.
-
-Tag final verified commit `snh26-submission` only after audit. Store commit SHA in evaluation report, README and presentation notes, and preserve zip backup. Host deployment tied to same commit. After deadline do not change submission unless organizer permits; disable automatic redeploy if needed. Keep docs/AI usage log truthful. Push public repo or approved accessible link and verify incognito. Do not push or submit automatically from coding agent without human permission.

@@ -1,7 +1,7 @@
 import { useState, type ReactNode } from 'react'
 import { ChartNoAxesColumn, ShieldAlert } from 'lucide-react'
-import { api, errorText, type Filters, type QueryResult, type Revision } from './services/workspace'
-import type { Health } from './services/foundation'
+import { api, errorText, inferenceLabel, type Filters, type QueryResult, type Revision } from './services/workspace'
+import { localFallbackEnabled, type Health } from './services/foundation'
 import { environments, predicates } from './Memories'
 import { EvidenceList, RequestState, Status, TimeFields, Trace, useRead } from './shared'
 import { BenchmarkReport } from './BenchmarkReport'
@@ -76,11 +76,13 @@ export function QueryLab({ version, inspect, health, offline, demo, refreshed }:
   const hasFilters = Object.values(filters).some(Boolean)
   const cloud = health?.mode === 'groq'
   const cannotUseModel = offline || !health || health.llm === 'disabled' || health.llm === 'unconfigured'
-  const modelControlsDisabled = cannotUseModel || (cloud && !consent)
+  const localWithoutConsent = localFallbackEnabled(health) && !consent
+  const modelControlsDisabled = cannotUseModel || (cloud && !consent && !localWithoutConsent)
   const modelNote = offline ? 'The API is unreachable. Model controls will return when it reconnects.'
     : health?.llm === 'disabled' ? 'The model provider is disabled. Use structured filters for a cited answer.'
     : health?.llm === 'unconfigured' ? 'The model provider needs server configuration. Structured filters are available.'
     : health?.llm === 'unavailable' ? 'The last model request failed. Retry the preview or use structured filters.'
+    : localWithoutConsent ? 'Model requests use local Ollama without cloud consent.'
     : health?.llm === 'not_initialized' ? 'Model readiness is checked on the first request. Structured filters are available immediately.'
     : !health ? 'Checking model availability…' : ''
 
@@ -126,6 +128,7 @@ export function QueryLab({ version, inspect, health, offline, demo, refreshed }:
       {preview && <div className="notice" role="status">{preview.proposed_filters
         ? 'Review and edit the proposed filters, then confirm and query.'
         : 'The provider could not propose filters. Enter structured filters below to continue.'}</div>}
+      {preview?.inference && <p className="muted">Interpretation · {inferenceLabel(preview.inference)}</p>}
       <div className="query-filters">
         <button type="button" className="quiet" aria-expanded={showFilters} aria-controls="structured-query" onClick={() => setShowFilters(value => !value)}>{showFilters ? 'Hide structured filters' : 'Use structured filters'}</button>
       <form id="structured-query" hidden={!showFilters} className={showFilters ? 'page-stack' : ''} onSubmit={e => { e.preventDefault(); if (!phase) void run(false) }}>
@@ -151,7 +154,7 @@ export function QueryLab({ version, inspect, health, offline, demo, refreshed }:
       <div role="status"><h2>{result.status === 'ANSWER' ? 'Answer' : result.status === 'ABSTAIN' ? 'Abstain' : 'Review required'}</h2></div>
       {result.answer ? <p className="answer">{result.answer}</p>
         : <p>{result.status === 'ABSTAIN' ? (result.disputed.length ? 'Competing claims prevent a definitive answer.' : 'No eligible evidence supports an answer.') : 'Review the available claims or refine the context before reaching a conclusion.'}</p>}
-      <p className="muted">Provider · {result.provider}{result.trace.includes('GENERATION_UNAVAILABLE') && result.status === 'ANSWER' ? ' · Deterministic fallback' : ''}</p>
+      <p className="muted">Provider · {result.inference ? inferenceLabel(result.inference) : result.provider}{result.trace.includes('GENERATION_UNAVAILABLE') && result.status === 'ANSWER' ? ' · Deterministic fallback' : ''}</p>
       <details><summary>Retrieval trace</summary><ul>{result.trace.map((line, index) => <li key={index} className="mono">{line}</li>)}</ul></details>
       {[...result.facts, ...result.disputed].map(item => <article key={item.id} className="panel-section">
         {result.cited_revision_ids.includes(item.id) && <p className="muted">Cited revision</p>}
@@ -167,6 +170,8 @@ export function Evaluation({ version, demo }: { version: number; demo: ReactNode
     <RequestState {...data} />
     {data.data?.status === 'not_run' && <div className="empty"><ChartNoAxesColumn size={28} /><h3>Evaluation has yet to run</h3><p>Measured baseline results, latency and failure counts will appear after the held-out evaluation.</p></div>}
     {data.data?.status === 'complete' && <BenchmarkReport report={data.data.report} />}
+    <ProjectComparison />
     {demo}
   </div>
 }
+import { ProjectComparison } from './ProjectJourney'

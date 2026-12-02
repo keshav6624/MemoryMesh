@@ -1,10 +1,15 @@
+type ProviderKind = 'ollama' | 'groq' | 'disabled'
+type ProviderStatus = 'ready' | 'unavailable' | 'not_initialized' | 'disabled' | 'unconfigured'
+
 export interface Health {
   status: 'ready' | 'degraded' | 'unavailable'
   db: 'ready' | 'unavailable'
   embedding: 'ready' | 'unavailable' | 'not_initialized'
   nli: 'ready' | 'unavailable' | 'not_initialized'
-  llm: 'ready' | 'unavailable' | 'not_initialized' | 'disabled' | 'unconfigured'
-  mode: 'ollama' | 'groq' | 'disabled'
+  llm: ProviderStatus
+  mode: ProviderKind
+  providers?: { provider: ProviderKind; model: string | null; status: ProviderStatus }[]
+  last_successful_provider?: 'ollama' | 'groq' | null
 }
 
 export interface Workspace {
@@ -27,6 +32,15 @@ function isHealth(input: unknown): input is Health {
     && typeof input.nli === 'string' && ['not_initialized', 'ready', 'unavailable'].includes(input.nli)
     && typeof input.llm === 'string' && ['not_initialized', 'ready', 'unavailable', 'disabled', 'unconfigured'].includes(input.llm)
     && (input.mode === 'ollama' || input.mode === 'groq' || input.mode === 'disabled')
+    && (input.providers === undefined || (Array.isArray(input.providers) && input.providers.every(route =>
+      isObject(route) && ['ollama', 'groq', 'disabled'].includes(String(route.provider))
+      && (route.model === null || typeof route.model === 'string')
+      && ['ready', 'unavailable', 'not_initialized', 'disabled', 'unconfigured'].includes(String(route.status)))))
+    && [undefined, null, 'ollama', 'groq'].includes(input.last_successful_provider as ProviderKind | null | undefined)
+}
+
+export function localFallbackEnabled(health?: Health) {
+  return health?.mode === 'groq' && health.providers?.some(route => route.provider === 'ollama') === true
 }
 
 function isWorkspace(input: unknown): input is Workspace {
@@ -50,8 +64,8 @@ export async function readHealth(signal?: AbortSignal): Promise<Health> {
   return payload
 }
 
-export async function openWorkspace(): Promise<Workspace> {
-  const response = await fetch('/api/session', { method: 'POST', credentials: 'same-origin' })
+export async function openWorkspace(fixture?: 'project-journey' | 'infrastructure'): Promise<Workspace> {
+  const response = await fetch('/api/session' + (fixture ? '/' + fixture : ''), { method: 'POST', credentials: 'same-origin' })
   if (response.status === 401) {
     throw new Error('Your session is no longer valid. Open a workspace to start a new session.')
   }

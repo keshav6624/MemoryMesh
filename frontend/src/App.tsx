@@ -1,10 +1,12 @@
 import { lazy, Suspense, useEffect, useRef, useState, type MouseEvent } from 'react'
 import { Activity, ArrowUpRight, ChartNoAxesColumn, Clock3, Database, FlaskConical, GitFork, Network, Plus, ShieldAlert } from 'lucide-react'
-import { openWorkspace, readHealth, type Health, type Workspace } from './services/foundation'
+import { localFallbackEnabled, openWorkspace, readHealth, type Health, type Workspace } from './services/foundation'
 import { api, errorText, type DemoEvent, type Graph, type Impact, type Resolution, type Times } from './services/workspace'
 import { Inspector, RequestState, Trace } from './shared'
 import { Memories, MemoryDialog } from './Memories'
 import { Conflicts, Evaluation, QueryLab } from './Pages'
+import { ProjectJourney } from './ProjectJourney'
+import './graphNodes.css'
 
 const Explorer = lazy(() => import('./Explorer').then(module => ({ default: module.Explorer })))
 
@@ -70,6 +72,22 @@ export default function App() {
     refreshHealth()
     void openWorkspace().then(data => { setWorkspace(data); setClock(data.logical_now) })
       .catch(error => setWorkspaceError(errorText(error))).finally(() => setOpening(false))
+  }
+
+  async function switchWorkspace(fixture: 'project-journey' | 'infrastructure') {
+    setOpening(true)
+    setWorkspaceError('')
+    try {
+      const session = await openWorkspace(fixture)
+      setWorkspace(session)
+      setClock(session.logical_now)
+      setVersion(value => value + 1)
+      setSelected(undefined)
+      setTimes({})
+      setDemoResult(undefined)
+      setEventImpact(undefined)
+    } catch (error) { setWorkspaceError(errorText(error)) }
+    finally { setOpening(false) }
   }
 
   useEffect(() => {
@@ -152,7 +170,7 @@ export default function App() {
     finally { setDemoBusy(false) }
   }
 
-  const demo = <details className="demo-panel" open={route === '/' || route === '/evaluation'}>
+  const demo = <details className="demo-panel" open={route === '/evaluation'}>
     <summary><GitFork size={16} /> Demo scenarios <span>Simulated</span></summary>
     <div className="demo-actions">{demoEvents.map(item => <button key={item.key} className="quiet" disabled={demoBusy || workspace?.fixture_id !== 'infrastructure-v1'} onClick={() => void runDemo(item.key)}>{item.label}<ArrowUpRight size={14} /></button>)}
       {workspace?.fixture_id !== 'infrastructure-v1' && <p className="muted">These events require the infrastructure fixture.</p>}
@@ -174,38 +192,52 @@ export default function App() {
         <div className="system-menu">
           {health && <dl><dt>Database</dt><dd>{health.db}</dd><dt>Embedding</dt><dd>{health.embedding.replaceAll('_', ' ')}</dd><dt>NLI</dt><dd>{health.nli.replaceAll('_', ' ')}</dd><dt>LLM · {health.mode}</dt><dd>{health.llm.replaceAll('_', ' ')}</dd></dl>}
           {health?.llm === 'not_initialized' && <p className="muted">Awaiting a successful model request. The server checks readiness on demand.</p>}
+          {health?.providers && <dl>{health.providers.map((route, index) => (
+            <div key={route.provider} style={{ display: 'contents' }}>
+              <dt>{index === 0 ? 'Primary' : 'Fallback'} · {route.provider}</dt>
+              <dd>{route.status.replaceAll('_', ' ')}{route.model && <><br />{route.model}</>}</dd>
+            </div>
+          ))}{health.last_successful_provider && <><dt>Last successful</dt><dd>{health.last_successful_provider}</dd></>}</dl>}
           {workspace && <dl><dt>Fixture</dt><dd>{workspace.fixture_id ?? 'None'}</dd><dt>Session expires</dt><dd>{formatTime(workspace.expires_at)}</dd></dl>}
           <button className="quiet" onClick={refreshHealth}>Refresh health</button>
+          <button className="quiet" disabled={opening || adding || demoBusy} onClick={() => void switchWorkspace('project-journey')}>Open Project Journey</button>
+          <button className="quiet" disabled={opening || adding || demoBusy} onClick={() => void switchWorkspace('infrastructure')}>Open infrastructure demo</button>
         </div>
       </details>
       <button onClick={() => setAdding(true)} disabled={!workspace}><Plus size={16} /> Add memory</button>
     </header>
     <div className={'workspace-shell' + (selected ? ' with-inspector' : '')}>
       <aside className="sidebar">
+        <div>
+        <label className="workspace-picker"><span>Workspace</span><select aria-label="Choose workspace" value={workspace?.fixture_id === 'project-journey-v1' ? 'project-journey' : 'infrastructure'} disabled={opening || adding || demoBusy} onChange={event => void switchWorkspace(event.target.value as 'project-journey' | 'infrastructure')}>
+          <option value="infrastructure">Infrastructure demo</option><option value="project-journey">Project Journey</option>
+        </select></label>
         <nav aria-label="Workspace">
           {routes.map(({ path, label, icon: Icon }) => <a key={path} href={path} title={label} aria-current={path === route ? 'page' : undefined} onClick={event => navigate(path, event)}><Icon size={18} /><span>{label}</span></a>)}
         </nav>
+        </div>
         <div className="sidebar-foot"><Database size={15} /><span>{workspace?.fixture_id ? 'Demo workspace' : 'Workspace'}</span></div>
       </aside>
       <main id="main" className={route === '/' ? 'main explorer' : 'main'}>
-        <div className="page-header"><h1 ref={heading} tabIndex={-1}>{active.label}</h1><p>{descriptions[route]}</p></div>
+        <div className="page-header"><h1 ref={heading} tabIndex={-1}>{route === '/' ? 'Knowledge graph' : active.label}</h1><p>{route === '/' ? workspace?.fixture_id === 'project-journey-v1' ? 'MemoryMesh — Project Journey' : 'Infrastructure demo' : descriptions[route]}</p></div>
         {opening && <RequestState loading />}
         {workspaceError && <RequestState error={workspaceError} refresh={connect} />}
-        {workspace && <>
-          {route === '/' && <>{demo}<Suspense fallback={<RequestState loading />}>
+        {workspace && <div key={workspace.workspace_id} style={{ display: 'contents' }}>
+          {workspace.fixture_id === 'project-journey-v1' && <ProjectJourney />}
+          {route === '/' && <>{workspace.fixture_id === 'infrastructure-v1' && demo}<Suspense fallback={<RequestState loading />}>
             <Explorer version={version} eventImpact={eventImpact} times={times} setTimes={value => { setTimes(value); setSelected(undefined) }} inspect={inspect} reportGraph={reportGraph} />
           </Suspense></>}
           {(route === '/memories' || route === '/timeline') && <Memories key={route} timeline={route === '/timeline'} version={version} inspect={inspect} add={() => setAdding(true)} />}
           {route === '/conflicts' && <Conflicts version={version} inspect={inspect} />}
           {route === '/query' && <QueryLab version={version} health={health} offline={healthError} demo={workspace.fixture_id === 'infrastructure-v1'} inspect={inspect} refreshed={refreshHealth} />}
           {route === '/evaluation' && <Evaluation version={version} demo={demo} />}
-        </>}
+        </div>}
       </main>
       {selected && <Inspector id={selected} version={version} close={closeInspector} select={setSelected} />}
     </div>
     <footer className="statusbar"><span><span className={'status-dot ' + (healthError || health?.db !== 'ready' ? 'unavailable' : '')} /> {healthError ? 'API unavailable' : health?.db === 'ready' ? 'Database ready' : 'Database unavailable'}</span>
       {workspace && <span>{workspace.clock_mode === 'SIMULATED' ? 'Simulated clock' : 'Workspace clock'} · {formatTime(clock)}</span>}
     </footer>
-    {adding && <MemoryDialog cloud={health?.mode === 'groq'} close={() => { setAdding(false); refreshHealth() }} change={changed} />}
+    {adding && <MemoryDialog cloud={health?.mode === 'groq'} localFallback={localFallbackEnabled(health)} close={() => { setAdding(false); refreshHealth() }} change={changed} />}
   </>
 }

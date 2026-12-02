@@ -38,11 +38,13 @@ export type Claim = {
   evidence_quote: string; valid_from: string | null; valid_to: string | null
 }
 export type DemoEvent = 'verified_migration' | 'untrusted_conflict' | 'staging_runtime' | 'equal_authority_dispute'
+export type Inference = { provider: string; model: string; fallback_reason?: string | null }
 type Conflict = { id: string; state: string; old: Revision; incoming: Revision; event: Resolution }
 export type QueryResult = {
   status: 'ANSWER' | 'REVIEW' | 'ABSTAIN'; facts: Revision[]; disputed: Revision[]
   cited_revision_ids: string[]; answer: string | null; trace: string[]
   provider: string; proposed_filters: Filters | null
+  inference?: Inference | null
 }
 
 export type EvaluationMetrics = {
@@ -106,7 +108,7 @@ export const api = {
     read<{ items: Revision[]; total: number; limit: number }>('/memories', { ...params, limit: 25 }, signal),
   conflicts: (state: string, offset: number, signal?: AbortSignal) =>
     read<{ items: Conflict[]; limit: number }>('/conflicts', { state, offset, limit: 20 }, signal),
-  extract: (text: string, consent: boolean) => send<{ claims: Claim[]; warnings: string[]; provider: string }>('/memories/extract', { text }, consent),
+  extract: (text: string, consent: boolean) => send<Inference & { claims: Claim[]; warnings: string[] }>('/memories/extract', { text }, consent),
   ingest: (claim: Claim, input_text: string, idempotency_key: string) =>
     send<Resolution>('/memories/ingest', { claim, input_text, idempotency_key }),
   query: (filters: Filters, question?: string, generate = false, consent = false) =>
@@ -117,4 +119,9 @@ export const api = {
 
 export function errorText(error: unknown) {
   return error instanceof Error ? error.message : 'The request failed. Try again.'
+}
+
+export function inferenceLabel(inference: Inference) {
+  const reason = inference.fallback_reason?.replaceAll('_', ' ').toLowerCase()
+  return [inference.provider, inference.model, reason].filter(Boolean).join(' · ')
 }

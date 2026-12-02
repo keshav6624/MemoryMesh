@@ -1,0 +1,509 @@
+{
+  "name": "MemoryMesh — Project Journey",
+  "version": 1,
+  "limitations": [
+    "Source-grounded snapshot, not an unrestricted narrative knowledge engine.",
+    "Lifecycle excerpts are read-only records, not disguised scalar memories.",
+    "Runtime claims are curated interpretations of quoted code; inspect source before relying on them.",
+    "Valid dates are unknown. Recorded dates are actual workspace load times, not historical development dates.",
+    "Dependencies are runtime code-call dependencies between represented components, not milestone prerequisites.",
+    "No claim that Groq was the historical or current operational primary before successful inference.",
+    "Historical milestone and provider transitions remain documentary; no invented bitemporal replay."
+  ],
+  "records": [
+    {
+      "id": "journey-01",
+      "phase": "Inception",
+      "status": "historical rationale",
+      "source": "historical-harness/01-product/PROBLEM_STATEMENT.md",
+      "quote": "Official challenge: SNH-AI-03, conflict-aware long-term AI memory. Source: https://snh.hiringspectov.com/tracks/ai/ (checked 2026-12-02). In plain terms, an agent must manage changes to claims rather than simply append every incoming statement. Temporal validity, provenance, confidence, disagreement, context and dependencies are first-class.",
+      "evidence_sha256": "a70e89dfdca630a9acef33e8ee2a81ceac7365a74848d83f5dbf56dd75fb1213"
+    },
+    {
+      "id": "journey-02",
+      "phase": "Inception",
+      "status": "historical rationale",
+      "source": "historical-harness/01-product/PROBLEM_STATEMENT.md",
+      "quote": "Example: server runtime version changes, old fact remains historically valid; a later unverified message conflicts with the update. Distinguish actual change (new valid interval) from correction (revised knowledge of past interval) and independent context (e.g. staging versus prod). Neither NLI nor recency alone can establish truth. Show a graph, conflict engine, temporal engine, provenance, context-aware retrieval and deliberately conflicting inputs. See traceability matrix for verification paths. Original extensions: impact propagation, explicit abstention and side-by-side evidence UI. Not a claim of first-ever invention.",
+      "evidence_sha256": "b9329b1a7f86213e91c8588841603290267c789a7343efb361b85cb5537b8655"
+    },
+    {
+      "id": "journey-03",
+      "phase": "Planning",
+      "status": "original plan, not completion evidence",
+      "source": "historical-harness/MASTER_PLAN.md",
+      "quote": "| M0 | 0–2 | Setup, API health, DB schema, fixture and git; G1 |",
+      "evidence_sha256": "c606ab3bf73971427853059b1ef59d880c0144057de027108c31cf2eaf2cdacf"
+    },
+    {
+      "id": "journey-04",
+      "phase": "Planning",
+      "status": "original plan, not completion evidence",
+      "source": "historical-harness/MASTER_PLAN.md",
+      "quote": "| M1 | 2–7 | Structured ingestion, policy, source, temporal retrieval; G2 |",
+      "evidence_sha256": "d10912a53a08d2ff7f727c08bbb4fe0aa9692bc40d6d897a4386061538766829"
+    },
+    {
+      "id": "journey-05",
+      "phase": "Planning",
+      "status": "original plan, not completion evidence",
+      "source": "historical-harness/MASTER_PLAN.md",
+      "quote": "| M2 | 7–10 | MiniLM/NLI, Ollama/Groq adapters, schema extraction; G3 |",
+      "evidence_sha256": "e000ad7a9ff2199bc919b6f2f2b8a366c24a04c0edd6c7f4747e57829634db87"
+    },
+    {
+      "id": "journey-06",
+      "phase": "Planning",
+      "status": "original plan, not completion evidence",
+      "source": "historical-harness/MASTER_PLAN.md",
+      "quote": "| M3 | 10–12 | Dependency graph, impact, required outputs; G4 |",
+      "evidence_sha256": "6f7988c77c344b293c67007f7f06962843e818524bf9b65f2d55747e184ecd69"
+    },
+    {
+      "id": "journey-07",
+      "phase": "Planning",
+      "status": "original plan, not completion evidence",
+      "source": "historical-harness/MASTER_PLAN.md",
+      "quote": "| M4 | 18–25 | React explorer, conflicts, timeline, query, memory entry; G5 |",
+      "evidence_sha256": "264ceab35ce4091eb396f5cb8539ab8a4984f1d4f24461c0a4cb22547ec64e06"
+    },
+    {
+      "id": "journey-08",
+      "phase": "Planning",
+      "status": "original plan, not completion evidence",
+      "source": "historical-harness/MASTER_PLAN.md",
+      "quote": "| M5 | 25–29 | Held-out evaluation, security tests, UI review; G6/G7 |",
+      "evidence_sha256": "2c05d01f270108c2d654db4496ec44f852cf848fed90ac0a62d3a4f07ced7f96"
+    },
+    {
+      "id": "journey-09",
+      "phase": "Planning",
+      "status": "original plan, not completion evidence",
+      "source": "historical-harness/MASTER_PLAN.md",
+      "quote": "| M6 | 29–32 | Docker deploy and remote smoke; G8 |",
+      "evidence_sha256": "2fae868e5749ddcb5529a78dc37be5a7e94899903c0f1356936851fdb39ef7b0"
+    },
+    {
+      "id": "journey-10",
+      "phase": "Planning",
+      "status": "original plan, not completion evidence",
+      "source": "historical-harness/MASTER_PLAN.md",
+      "quote": "| M7 | 32–34 | Audit, PPT, README, measured telemetry; G9 |",
+      "evidence_sha256": "c545e0f4e7495767e86e5b55c270e974729313945cbe2572ec727d6da31b3b33"
+    },
+    {
+      "id": "journey-11",
+      "phase": "Planning",
+      "status": "original plan, not completion evidence",
+      "source": "historical-harness/MASTER_PLAN.md",
+      "quote": "| M8 | 34–36 | Video <=5 min, check links, submit; G10 |",
+      "evidence_sha256": "61b7c8600c8225f8532abe43b8a3a3738a6605ec4c471085dcd7af678cf3c456"
+    },
+    {
+      "id": "journey-12",
+      "phase": "Planning",
+      "status": "recorded decision",
+      "source": "historical-harness/DECISIONS.md",
+      "quote": "| 001 | React Vite + FastAPI, one production origin | Polished graph UI; no SSR/Streamlit |",
+      "evidence_sha256": "3491c1ddbdeac9602b32d97e530f1a842a7f9c5e92eba88d72abb6e12b22e0aa"
+    },
+    {
+      "id": "journey-13",
+      "phase": "Planning",
+      "status": "recorded decision",
+      "source": "historical-harness/DECISIONS.md",
+      "quote": "| 002 | SQLite WAL + SQLAlchemy, one worker | Simple durable prototype; no Neo4j |",
+      "evidence_sha256": "43149ad6a34fdf0c55394433ca5372d85cfedfbdd0a8ba0e0d7c6ccf979b1175"
+    },
+    {
+      "id": "journey-14",
+      "phase": "Planning",
+      "status": "recorded decision",
+      "source": "historical-harness/DECISIONS.md",
+      "quote": "| 003 | NetworkX derived from persisted typed edges | BFS impact; no GNN training |",
+      "evidence_sha256": "48ab4023c167ede164c9ec946e1004beace7dbb061493aa92a801a7575692b1c"
+    },
+    {
+      "id": "journey-15",
+      "phase": "Planning",
+      "status": "recorded decision",
+      "source": "historical-harness/DECISIONS.md",
+      "quote": "| 004 | Valid time + transaction time | Late correction and historical replay |",
+      "evidence_sha256": "13b99b0676fc4dcc5d15052fef56179e95bbc2f2bafab29da7b42fcff4d9b415"
+    },
+    {
+      "id": "journey-16",
+      "phase": "Planning",
+      "status": "recorded decision",
+      "source": "historical-harness/DECISIONS.md",
+      "quote": "| 005 | Source trust policy + NLI + structured facts | No LLM-authorized mutations |",
+      "evidence_sha256": "eb554326a44edb30834d20151cb4eb86870afe011f4d34f143f553bcaacdb6cb"
+    },
+    {
+      "id": "journey-17",
+      "phase": "Planning",
+      "status": "recorded decision",
+      "source": "historical-harness/DECISIONS.md",
+      "quote": "| 006 | Ollama local; Groq remote; template fallback | Laptop independent, model replaceable |",
+      "evidence_sha256": "191858cca521e9d69447ec1fabab240cd5dd0986e99dc93770bfed3645e7c81e"
+    },
+    {
+      "id": "journey-18",
+      "phase": "Planning",
+      "status": "recorded decision",
+      "source": "historical-harness/DECISIONS.md",
+      "quote": "| 007 | Precision Light; graph-first | Product identity, not generic dashboard |",
+      "evidence_sha256": "434cd8a1b2b2c2d568555499a0ebf87c8ef1a5efa7d3ff6681dad1f77389c250"
+    },
+    {
+      "id": "journey-19",
+      "phase": "Planning",
+      "status": "recorded decision",
+      "source": "historical-harness/DECISIONS.md",
+      "quote": "| 008 | Session cookie, isolated synthetic workspaces | Public demo without account system |",
+      "evidence_sha256": "0a79e7d81df9c29d0fe5b885ba38db2a868c02e33dfb49412e5f281b718862a8"
+    },
+    {
+      "id": "journey-20",
+      "phase": "Planning",
+      "status": "recorded decision",
+      "source": "historical-harness/DECISIONS.md",
+      "quote": "| 009 | Actual held-out comparisons | Honest evidence; no fabricated results |",
+      "evidence_sha256": "0c9e8177d5c52d46e453cdf7d750c29837fc733aeaace3c837ca6b567c788fc0"
+    },
+    {
+      "id": "journey-21",
+      "phase": "Planning",
+      "status": "recorded decision",
+      "source": "historical-harness/DECISIONS.md",
+      "quote": "| 010 | 36-hour target, mandatory outputs first | Solo feasibility |",
+      "evidence_sha256": "cd8425e8666e7c0f11564f7a9b21f080986fb35a5d85a5eb0a8ab6f03b3a122b"
+    },
+    {
+      "id": "journey-22",
+      "phase": "M0",
+      "status": "historical validation",
+      "source": "historical-harness/PROGRESS.md",
+      "quote": "- **T01** — Verified Git, Python, Node, npm, SQLite and local Ollama on this Windows host. Installed pinned local dependencies, built and type-checked the frontend, and verified the live `GET /api/health` response through Uvicorn and Vite. One direct Ollama smoke returned the expected JSON.",
+      "evidence_sha256": "658e48e7a5ee35840665ed7b64a31a41780f216133c9e45557bf8101afa55940"
+    },
+    {
+      "id": "journey-23",
+      "phase": "M0",
+      "status": "historical validation",
+      "source": "historical-harness/PROGRESS.md",
+      "quote": "- **T02** — Added schema v1, per-session simulated seeds, and `POST /api/session`. Verified persistence across app restart, cookie reuse and expiry, distinct workspaces, cross-workspace foreign key rejection, fixture rollback and production origin validation.",
+      "evidence_sha256": "7de5c099d05002ccc3902c0db6bdead4685e6fe715c599c18b3c8082ce116fdd"
+    },
+    {
+      "id": "journey-24",
+      "phase": "M1",
+      "status": "historical validation",
+      "source": "historical-harness/PROGRESS.md",
+      "quote": "- **T03** passed the eight-action policy and duplicate-target regressions. Corroboration from a public source retained tier 0 on both eligible and quarantined lineages.",
+      "evidence_sha256": "3c46cb34345eb3b859b9520e206b0166e558cc27e7dea1fbf5513184fd7ca368"
+    },
+    {
+      "id": "journey-25",
+      "phase": "M1",
+      "status": "historical validation",
+      "source": "historical-harness/PROGRESS.md",
+      "quote": "- **T04** passed merge-during-dispute snapshots, both remainders of a supported bounded supersession, correction boundaries, and database row counts after concurrent retries.",
+      "evidence_sha256": "683f33372e885df3ed17c308aad24fe55273790d4995de35b0fdc022389f9da1"
+    },
+    {
+      "id": "journey-26",
+      "phase": "M1",
+      "status": "historical validation",
+      "source": "historical-harness/PROGRESS.md",
+      "quote": "- **T05** abstained when competing current values occupied one exclusive slot, including a test database with a missing dispute marker. Compatible multivalued facts remained retrievable.",
+      "evidence_sha256": "d16f9a17abeb7719c1554343e27ea1dcc1f6a6ee0873b276e318f49cdb6af72e"
+    },
+    {
+      "id": "journey-27",
+      "phase": "M2",
+      "status": "measured limitation",
+      "source": "docs/EVALUATION.md",
+      "quote": "DeBERTa macro F1 was **0.817 on 30 pairs** (10 per class), below the 0.85 target. Five of ten neutral pairs were mislabeled. For example, the staging/production Rust version pair was interpreted as contradiction and a runtime requirement as entailment of actual use. Ollama fully matched **6/12 supported inputs**, correctly abstained on **6/8** remaining texts, missed six expected claims and returned six extra claims. Two inputs returned validation errors. M2 retains its separate recorded results of **7/7 original supported inputs** and **3/5 independent supported inputs**, with two incorrect independent proposals. Review and explicit confirmation remain required.",
+      "evidence_sha256": "b1949c1c7bd81c727fe00509890bbf22be032b62185c2d171a6265804e8b0b75"
+    },
+    {
+      "id": "journey-28",
+      "phase": "M3",
+      "status": "human approved historical milestone",
+      "source": "historical-harness/PROGRESS.md",
+      "quote": "T08 and T09 are complete on base 3ed0f853. The human independently ran the M3 smoke, verified the canonical migration, two unique impacts, dependency paths and historical snapshot, and approved G4. The latest implementation validation passed 94 offline backend tests, four additional real CPU model tests and six frontend tests. M1, M2 and M3 smokes, Ruff, dependency consistency, TypeScript, build and whitespace checks passed. R1-R6 code/test evidence is mapped in 08-compliance/REQUIREMENTS_TRACEABILITY.md.",
+      "evidence_sha256": "8ab031735dee8919043dfbbf2bacf94b4101be55c6e62b23495ac6c4618118ee"
+    },
+    {
+      "id": "journey-29",
+      "phase": "M4",
+      "status": "implemented",
+      "source": "historical-harness/DECISIONS.md",
+      "quote": "Use the existing React/Vite foundation with self-hosted Geist, Lucide, React Flow and Dagre. Native controls and dialog use Precision Light tokens. Navigation uses browser history and data hooks key requests to the selected view, snapshot and mutation version. The server session cookie owns workspace selection.",
+      "evidence_sha256": "a56130dc3137690d71a1ed0a22442afe484a00d55ccbf506cb8ea62236101d1c"
+    },
+    {
+      "id": "journey-30",
+      "phase": "M4",
+      "status": "implemented",
+      "source": "historical-harness/DECISIONS.md",
+      "quote": "An extraction response opens editable proposals. Each confirmation sends one reviewed claim, the original evidence and an idempotency key. Cancel closes the form without calling ingestion. Query Lab uses the same preview-then-confirm interaction for proposed filters. Display mutation impact from the audit response and use the impact endpoint to inspect a selected prerequisite.",
+      "evidence_sha256": "e1f95ab01cdc1eed91f6f212f330b1fc086383bda3f83e73177c8dcf4c3a5f70"
+    },
+    {
+      "id": "journey-31",
+      "phase": "M5",
+      "status": "historical measurement",
+      "source": "docs/EVALUATION.md",
+      "quote": "| Semantic RAG | 158 | 95 | 63 | 50 | 0 | 158 | 10 |",
+      "evidence_sha256": "60cbda0cd34ef4720036035a89fe2c981c559d7aff762f6774532e0d55431f16"
+    },
+    {
+      "id": "journey-32",
+      "phase": "M5",
+      "status": "historical measurement",
+      "source": "docs/EVALUATION.md",
+      "quote": "| Semantic + recency | 165 | 105 | 60 | 0 | 0 | 165 | 0 |",
+      "evidence_sha256": "7d510f697abfe03ded7eb8e4968679557ed1930af8670344a7c2d0bba59c0ab7"
+    },
+    {
+      "id": "journey-33",
+      "phase": "M5",
+      "status": "historical measurement",
+      "source": "docs/EVALUATION.md",
+      "quote": "| MemoryMesh | 320 | 230 | 90 | 0 | 70 | 290 | 25 |",
+      "evidence_sha256": "70788ae74dbcfb076f9ab5ae0733f43bc8342f4f1e583642dcf4e27f416d824d"
+    },
+    {
+      "id": "journey-34",
+      "phase": "M5",
+      "status": "historical measurement",
+      "source": "docs/EVALUATION.md",
+      "quote": "The structured engine matched 424/424 expected actions across seven action types. REJECT remains covered by the deterministic suite. Blast Radius matched 200/200 cases, including **6 nonempty scenarios**, with 18 true affected IDs, zero false positives and zero misses. The report contains 317 result or provenance mismatch rows across the systems, including 162 wrong semantic answers and 155 wrong recency answers. These are synthetic policy results with explicit filters and curated labels.",
+      "evidence_sha256": "887707e7be7ea094f34e26f5201defb63a7144985f58558cbba62b512336fa18"
+    },
+    {
+      "id": "journey-35",
+      "phase": "M5",
+      "status": "historical measurement",
+      "source": "docs/EVALUATION.md",
+      "quote": "| MemoryMesh | 66.323 / 174.495 | 81.771 / 205.174 | 5.980 / 12.254 |",
+      "evidence_sha256": "72a5151d777c5301e3899b20cd47538a22d0c8e0aafa54c156bcaba3f889ebfe"
+    },
+    {
+      "id": "journey-36",
+      "phase": "Current status",
+      "status": "human approved",
+      "source": "historical-harness/PROGRESS.md",
+      "quote": "| M0 | VERIFIED | G1 technical checks passed and the human confirmed verification on 2 Dec 2026. |",
+      "evidence_sha256": "da865d430885f2f4bc9e370b67466ae0ad5e6d99e05f04ec83c2d9797384bbc3"
+    },
+    {
+      "id": "journey-37",
+      "phase": "Current status",
+      "status": "human approved",
+      "source": "historical-harness/PROGRESS.md",
+      "quote": "| M1 | VERIFIED | T03–T05 passed. The human reproduced all five scenarios and explicitly approved G2 and the local M1 commit on 2 Dec 2026. |",
+      "evidence_sha256": "384f75c79034b781d97d5963086ce93963285877db1ded9f4f890056a3294aa0"
+    },
+    {
+      "id": "journey-38",
+      "phase": "Current status",
+      "status": "human approved",
+      "source": "historical-harness/PROGRESS.md",
+      "quote": "| M2 | VERIFIED | M2 COMPLETE. G3 VERIFIED on 2 Dec 2026 after independent human smoke reproduction, limitations review and confirmation-boundary regression. |",
+      "evidence_sha256": "408a9c1c6359d796c9fc51a8641c6d08065001b02e0ecb31a6bb950e3e47eaeb"
+    },
+    {
+      "id": "journey-39",
+      "phase": "Current status",
+      "status": "human approved",
+      "source": "historical-harness/PROGRESS.md",
+      "quote": "| M3 | VERIFIED | M3 COMPLETE. G4 VERIFIED after human smoke reproduction and approval on 2 Dec 2026. |",
+      "evidence_sha256": "555953e4c8d364a18d73129bee00ae267093e80bb4b9bcaf38daacf1f3769b94"
+    },
+    {
+      "id": "journey-40",
+      "phase": "Current status",
+      "status": "human approved",
+      "source": "historical-harness/PROGRESS.md",
+      "quote": "| M4 | VERIFIED | M4 COMPLETE. G5 VERIFIED after manual frontend workflow review and approval on 2 Dec 2026. |",
+      "evidence_sha256": "3f2dd52c2a4ba9d4b8cbce8d209e4f4ad30bbaf59963e6149c9a2bce758e5448"
+    },
+    {
+      "id": "journey-41",
+      "phase": "Current status",
+      "status": "human approved",
+      "source": "historical-harness/PROGRESS.md",
+      "quote": "| M5 | VERIFIED | M5 COMPLETE. G6/G7 VERIFIED after manual evaluation review and approval on 2 Dec 2026. See [M5 results](06-quality/M5_RESULTS.md). |",
+      "evidence_sha256": "501ca1877fe74488a8975305a7c20a4c8490e91476e5c579a266c72353ef57bf"
+    },
+    {
+      "id": "journey-42",
+      "phase": "Remaining work",
+      "status": "pending",
+      "source": "historical-harness/PROGRESS.md",
+      "quote": "| M6 | NOT_STARTED | Verify Groq connectivity, expired-workspace cleanup and capacity before public deployment. Verify hosted persistence and session isolation at G8. |",
+      "evidence_sha256": "3ec3f9584720f540cd203438c4cbbc51086ebb551d3105d6b00848dcf4679c3f"
+    },
+    {
+      "id": "journey-43",
+      "phase": "Remaining work",
+      "status": "pending",
+      "source": "historical-harness/PROGRESS.md",
+      "quote": "| M7 | NOT_STARTED | Compliance and slides |",
+      "evidence_sha256": "abe0596a14c405e365934aaf981381fe2f2e05f2ecda42d7908b81064ce0f11e"
+    },
+    {
+      "id": "journey-44",
+      "phase": "Remaining work",
+      "status": "pending",
+      "source": "historical-harness/PROGRESS.md",
+      "quote": "| M8 | NOT_STARTED | Demo and submission |",
+      "evidence_sha256": "4f6b1a15ead55e1e2f2097dfc303bc182f3f48193b625212ebe600af1fa285a3"
+    },
+    {
+      "id": "journey-45",
+      "phase": "Hybrid integration",
+      "status": "implemented; cloud connectivity unverified at capture",
+      "source": "docs/ARCHITECTURE.md",
+      "quote": "Groq and Ollama keep separate model IDs and readiness. A hosted timeout, connection failure, rate limit, unavailable model or invalid response can trigger one local attempt. The same rolling quota counts both routes per workspace or IP. The inference budget is 30 seconds for Groq-only and 60 seconds for local or hybrid routing. Extraction retains one validation repair within that budget. A successful Ollama fallback can make LLM service available while the overall health stays degraded until the primary is ready. No health check sends prompts or marks a provider ready before schema-valid inference.",
+      "evidence_sha256": "5b47d875a853903f21f8c08afb411e152792018e65908b8cd72aec1322ab9275"
+    },
+    {
+      "id": "journey-46",
+      "phase": "Hybrid integration",
+      "status": "implemented; cloud connectivity unverified at capture",
+      "source": "docs/ARCHITECTURE.md",
+      "quote": "GPT-OSS uses best-effort JSON Schema for the application's optional fields. Other configured Groq models retain JSON object mode. The backend validates both with Pydantic and retains exact quote, revision citation and arbitration checks. Attempt telemetry records the route, actual model, fallback reason, outcome, wall time and reported token counts in the existing telemetry table. Response metadata attributes the accepted proposal, interpretation or answer to its actual provider. [Groq structured outputs](https://console.groq.com/docs/structured-outputs)",
+      "evidence_sha256": "f78e708bf9aea200a023fe76bec546eac83c79cdcaafc2f9e7c6081f666741dd"
+    },
+    {
+      "id": "journey-47",
+      "phase": "Repository organization",
+      "status": "archive exists locally; cleanup staged, not committed",
+      "source": ".gitignore",
+      "quote": "/MemoryMesh-Harness/",
+      "evidence_sha256": "1a82fab7b241cb79b47acb111bdfc18b26f7fdd71ddcbb2821694fee43946d8d"
+    },
+    {
+      "id": "journey-48",
+      "phase": "M4 polish",
+      "status": "historical validation",
+      "source": "docs/compliance/DEVELOPMENT_LOG.md",
+      "quote": "React Flow 13 declared its own light/dark color scheme with a dark background fallback. Explorer now forces light and applies the Precision Light canvas token. Updated node title wrapping, layout and keyboard activation. The audit-backed migration summary precedes the canvas, and the two actual paths link to provenance. Query Lab prioritizes the prompt, offers two fixture examples, groups structured filters and explains cold, unavailable and disabled provider states. Closing the inspector restores focus after the graph remeasures. Add Memory cycles Tab and Shift+Tab within its modal.",
+      "evidence_sha256": "7aa0af7634af323797a3b880072e59556de9ef415318ecb785245c679902e323"
+    },
+    {
+      "id": "journey-49",
+      "phase": "M4 polish",
+      "status": "historical validation",
+      "source": "docs/compliance/DEVELOPMENT_LOG.md",
+      "quote": "Validation used the existing cache-only Chrome runner, real FastAPI and Vite, and an isolated SQLite file. With the OS dark preference, the canvas computed to #f7f8f5 at 1440×900, 1280×720, 390×844 and 720×450 (desktop reflow check). The initial desktop pages fit without vertical scrolling. Service B and Job C titles fit. Chrome verified zoom/fit, visible keyboard focus, node selection, provenance and Escape focus return, empty search recovery, 2 affected / 1 direct / 1 transitive, both paths and the cited historical and current answers. The first browser checks exposed delayed focus restoration and Tab escaping the dialog to browser chrome. Both fixes passed the final runs.",
+      "evidence_sha256": "f20df7c43a37c1819072063caa2543a6095992bf63b7cb16ea8f47280c9b82fd"
+    },
+    {
+      "id": "journey-50",
+      "phase": "M4 polish",
+      "status": "historical validation",
+      "source": "docs/compliance/DEVELOPMENT_LOG.md",
+      "quote": "Local Ollama listed llama3.2:3b. API LLM readiness was not_initialized at startup and ready after an actual Query Lab preview. Existing server behavior also reverts to not_initialized after 300 seconds without a successful model request. A separate browser run with the provider disabled verified the explained inactive controls, structured cited answer, modal focus loop and Escape. Sampled contrast ratios were 15.26:1 for node text, 7.13:1 for the focus ring, 3.81:1 for input borders, 6.11:1 for impact labels and 5.02:1 for edge labels. These are focused accessibility checks.",
+      "evidence_sha256": "a9f0434ba9656197fc3e722ae392de859c9349b7a3896e641fbb1ed3d7e24759"
+    },
+    {
+      "id": "journey-51",
+      "phase": "Repository organization",
+      "status": "completed locally; not committed",
+      "source": "docs/compliance/DEVELOPMENT_LOG.md",
+      "quote": "Archived 97 original files locally, including the numbered harness, internal planning files and original README. A SHA-256 inventory matched every archived file byte for byte. The public copies retain the AI disclosure, development log, requirement traceability, submission records and smoke transcripts. The only application dependency on the harness was Precision Light CSS. The relocated frontend token file is byte-identical to the original.",
+      "evidence_sha256": "43391f3343cb0b7821d36a8a448db6d7c5fdb9d91840b372d6d1264de6fdbb96"
+    }
+  ],
+  "claims": [
+    {
+      "id": "backend",
+      "entity": "MemoryMesh backend",
+      "predicate": "uses_runtime",
+      "value": "Python 3.12.10",
+      "source": "backend/requirements.txt",
+      "quote": "# M0 runtime resolution verified on Windows with Python 3.12.10."
+    },
+    {
+      "id": "provider",
+      "entity": "Provider routing",
+      "predicate": "uses_runtime",
+      "value": "Python",
+      "source": "backend/app/intelligence/provider.py",
+      "quote": "import asyncio"
+    },
+    {
+      "id": "extraction",
+      "entity": "Claim extraction",
+      "predicate": "uses_runtime",
+      "value": "Python",
+      "source": "backend/app/intelligence/tasks.py",
+      "quote": "import asyncio"
+    },
+    {
+      "id": "query",
+      "entity": "Query interpretation",
+      "predicate": "uses_runtime",
+      "value": "Python",
+      "source": "backend/app/intelligence/service.py",
+      "quote": "import re"
+    },
+    {
+      "id": "neural",
+      "entity": "Neural inference",
+      "predicate": "uses_runtime",
+      "value": "PyTorch",
+      "source": "backend/app/intelligence/neural.py",
+      "quote": "import torch"
+    },
+    {
+      "id": "frontend",
+      "entity": "MemoryMesh frontend",
+      "predicate": "uses_runtime",
+      "value": "React 19.3.1",
+      "source": "frontend/package.json",
+      "quote": "\"react\": \"19.3.1\","
+    },
+    {
+      "id": "graph",
+      "entity": "Memory Blast Radius",
+      "predicate": "uses_runtime",
+      "value": "NetworkX",
+      "source": "backend/app/graph/engine.py",
+      "quote": "import networkx as nx"
+    },
+    {
+      "id": "database",
+      "entity": "MemoryMesh persistence",
+      "predicate": "uses_runtime",
+      "value": "SQLite",
+      "source": "backend/app/database/schema.py",
+      "quote": "engine = create_engine(URL.create(\"sqlite+pysqlite\", database=str(path)))"
+    }
+  ],
+  "dependencies": [
+    {
+      "dependent": "query",
+      "prerequisite": "provider",
+      "source": "backend/app/intelligence/service.py",
+      "quote": "parsed, meta = await provider.structured("
+    },
+    {
+      "dependent": "extraction",
+      "prerequisite": "provider",
+      "source": "backend/app/intelligence/tasks.py",
+      "quote": "parsed, meta = await provider.structured(prompt, payload, Proposals, tokens=1024, **options)"
+    },
+    {
+      "dependent": "backend",
+      "prerequisite": "query",
+      "source": "backend/app/api/memory.py",
+      "quote": "return await service.query(body, request, transaction)"
+    }
+  ]
+}
