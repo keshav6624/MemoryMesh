@@ -170,6 +170,13 @@ async def test_correction_preserves_previous_belief_and_both_remainders(world):
         ("2026-11-25", "2026-12-02", "Python 3.12"),
     ]:
         assert values(await fetch(c, valid_at=day, known_at=known)) == [expected]
+    assert len(change.affected) == 2
+    for valid, known, status in [
+        ("2026-11-20", "2026-12-01", "ANSWER"),
+        ("2026-11-20", "2026-12-02", "REVIEW"),
+        ("2026-11-23", "2026-12-02", "ANSWER"),
+    ]:
+        assert (await fetch(c, "job c", valid_at=valid, known_at=known))["status"] == status
     corrected = (await fetch(c, valid_at="2026-11-21"))["facts"][0]
     old = (await c.get("/api/memories/" + migration["old_revision_ids"][0])).json()
     assert corrected["fact_id"] == old["revision"]["fact_id"]
@@ -300,7 +307,9 @@ async def test_idempotency_serializes_writes_and_rejects_changed_payload(world):
         # Three seed events, one manual ACCEPT and one fixture SUPERSEDE.
         assert db.scalar(select(func.count()).select_from(Event)) == 5
         assert db.scalar(select(func.count()).select_from(Evidence)) == 5
-        assert db.scalar(select(func.count()).select_from(Revision)) == 6
+        assert len(a["affected"]) == 2
+        # Two dependents each acquire a pre-change prefix and a review segment.
+        assert db.scalar(select(func.count()).select_from(Revision)) == 10
         assert db.scalar(select(func.count()).select_from(Fact)) == 5
         assert (
             db.scalar(select(func.count()).select_from(Edge).where(Edge.kind == "SUPERSEDES")) == 1
@@ -741,3 +750,117 @@ async def test_extracted_claim_requires_separate_reviewed_submission(world, monk
     await post(client, "memories/ingest", {**submission, "claim": reviewed})
     saved = await fetch(client, entity=reviewed["entity"], context="staging")
     assert values(saved) == ["Java 21"] and saved["facts"][0]["evidence"][0]["authority"] == 0
+
+
+async def test_graph_at_both_cutoffs_and_workspace_boundary(world):
+    c, app = world
+    initial = (await c.get("/api/graph")).json()
+    assert initial == (await c.get("/api/graph")).json()
+    names = {n["entity"]: n["id"] for n in initial["nodes"]}
+    root, service, job = [names[k] for k in ("server a", "service b", "job c")]
+    assert {(e["source"], e["target"]) for e in initial["edges"]} == {
+        (job, service),
+        (service, root),
+    }
+    assert all(e["evidence_id"] for e in initial["edges"])
+    assert (await c.get("/api/impact/" + root, params={"known_at": "2026-11-01"})).json()[
+        "total"
+    ] == 0
+    before = (await c.get("/api/graph", params={"known_at": "2020-01-01"})).json()
+    assert before["nodes"] == before["edges"] == []
+    assert (await c.get("/api/graph", params={"workspace_id": "forged"})).status_code == 422
+    assert (await c.get("/api/graph", params={"limit": 1})).json()["truncated"]
+    async with AsyncClient(transport=ASGITransport(app=app), base_url=c.base_url) as other:
+        assert (await other.get("/api/graph")).status_code == 401
+        await other.post("/api/session")
+        assert (await other.get("/api/impact/" + root)).status_code == 404
+        assert not set(names.values()).intersection(
+            n["id"] for n in (await other.get("/api/graph")).json()["nodes"]
+        )
+    changed = await event(c, "verified_migration")
+    assert changed["affected"] == [service, job]
+    assert [i["path"] for i in changed["impact_paths"]] == [[root, service], [root, service, job]]
+    current = (await c.get("/api/graph")).json()
+    assert root not in {n["id"] for n in current["nodes"]}
+    overlay = (await c.get("/api/graph", params={"include_history": "true"})).json()
+    assert any(n["id"] == root and n["state"] == "HISTORICAL" for n in overlay["nodes"])
+    assert (await c.get("/api/impact/" + root)).json()["total"] == 2
+    assert (await c.get("/api/impact/" + job)).json()["total"] == 0
+    old = (
+        await c.get("/api/graph", params={"valid_at": "2026-11-26", "known_at": "2026-11-27"})
+    ).json()
+    assert not any(n["review_required"] for n in old["nodes"])
+    assert (await event(c, "untrusted_conflict"))["affected"] == []
+    conflicts = (await c.get("/api/conflicts", params={"state": "QUARANTINED"})).json()["items"]
+    assert len(conflicts) == 1 and conflicts[0]["incoming"]["state"] == "QUARANTINED"
+
+
+async def test_graph_dispute_propagates_once_without_changing_values(world):
+    c, _ = world
+    payload = dict(event_key="equal_authority_dispute", idempotency_key="dispute-once")
+    change = await post(c, "demo/event", payload)
+    assert len(change["affected"]) == 2
+    job = await fetch(c, "job c")
+    assert job["status"] == "REVIEW" and values(job) == ["Python 3.10"]
+    assert change == await post(c, "demo/event", payload)
+
+
+async def test_graph_path_requires_simultaneous_dependency_intervals(world):
+    client, app = world
+    nodes = (await client.get("/api/graph")).json()["nodes"]
+    names = {n["entity"]: n["id"] for n in nodes}
+    from app.core.claims import instant
+
+    with workspace_transaction(app.state.engine, client.cookies["mm_session"], write=True) as (
+        db,
+        ws,
+    ):
+        # At the second edge's start, the first edge has already expired.
+        for edge in db.scalars(select(Edge).where(Edge.workspace_id == ws.id)):
+            if edge.from_fact_id == names["service b"]:
+                edge.valid_to = instant("2026-11-27")
+            else:
+                edge.valid_from = instant("2026-11-27")
+    app.state.settings.max_graph_nodes = 1
+    change = await event(client, "verified_migration")
+    assert change["affected"] == [names["service b"]]
+    for day, status in [
+        ("2026-11-24", "ANSWER"),
+        ("2026-11-25", "REVIEW"),
+        ("2026-11-27", "ANSWER"),
+    ]:
+        assert (await fetch(client, "service b", valid_at=day))["status"] == status
+        assert (await fetch(client, "job c", valid_at=day))["status"] == "ANSWER"
+
+
+async def test_graph_display_cap_and_public_dependency_rejection(world):
+    client, app = world
+    initial = (await client.get("/api/graph")).json()
+    root = next(n["id"] for n in initial["nodes"] if n["entity"] == "server a")
+    app.state.settings.max_graph_nodes = 1
+    preview = (await client.get("/api/impact/" + root)).json()
+    assert preview["total"] == 2 and len(preview["items"]) == 1 and preview["truncated"]
+    fake = await post(client, "memories/ingest", body(predicate="depends_on"))
+    assert fake["action"] == "REJECT" and fake["affected"] == []
+    duplicate = await post(client, "memories/ingest", body(value="Python 3.10"))
+    assert duplicate["action"] == "MERGE" and duplicate["affected"] == []
+    assert len((await event(client, "verified_migration"))["affected"]) == 2
+
+
+async def test_graph_edge_recorded_cutoff_with_visible_endpoints(world):
+    c, app = world
+    nodes = (await c.get("/api/graph")).json()["nodes"]
+    names = {n["entity"]: n["id"] for n in nodes}
+    from app.core.claims import instant
+
+    with workspace_transaction(app.state.engine, c.cookies["mm_session"], write=True) as (db, ws):
+        edge = db.scalars(
+            select(Edge).where(Edge.workspace_id == ws.id, Edge.from_fact_id == names["job c"])
+        ).one()
+        edge.tx_from = instant("2026-11-28")
+    for known, count in [("2026-11-27", 1), ("2026-11-28", 2)]:
+        params = {"known_at": known, "valid_at": "2026-11-26"}
+        graph = (await c.get("/api/graph", params=params)).json()
+        assert len(graph["nodes"]) == 3 and len(graph["edges"]) == count
+        impact = (await c.get("/api/impact/" + names["server a"], params=params)).json()
+        assert impact["total"] == count

@@ -1,5 +1,7 @@
 # AI assistance disclosure log
 
+**M3 implementation, 2 Dec 2026.** Codex implemented and tested graph projection, interval-aware review propagation, API reads, reproduction script and evidence records. The local smoke and timing script produced the recorded IDs, paths and measurements. G4 human reproduction and approval are pending.
+
 **G3 verified, 2 Dec 2026.** The developer independently executed the M2 smoke and reviewed the two incorrect independent proposals, then approved G3 subject to final checks. Codex inspected the routes, added and ran a regression for successful preview, edited confirmation and invalid evidence, and prepared the release records. The automated regression was performed by Codex.
 
 **M2 · 2 Dec 2026.** OpenAI Codex implemented CPU embedding/NLI adapters, the local and configurable cloud provider paths, proposal validation, grounded retrieval, readiness reporting, tests and reproduction scripts. Codex installed the dependencies into the project venv, downloaded pinned public models, ran the real local demos and documented rejected outputs and outages. The recorded Ollama text and neural scores came from local inference. Human G2 approval applies to M1. Human M2 review is pending.
@@ -19,3 +21,8 @@ Initial actual assistance: ChatGPT generated engineering planning/specification 
 | 2026-12-02 11:49 UTC | OpenAI Codex | Final M1 correctness audit, reproduction and repair of two defects, focused regression tests and documentation | Exact-duplicate target selection, exclusive-slot abstention, provenance and interval checks, retry row counts, public fixture boundary and live smoke. See [DEVELOPMENT_LOG.md](DEVELOPMENT_LOG.md). | The human confirmed review of the previous implementation report. Codex ran 66 backend and 5 frontend tests and the five scenarios. Human manual verification and G2 approval are pending. |
 
 Append each actual session; do not prefill invented work. Include generated code, debugging, UI, presentation and evaluation assistance. Record human modifications and tests accurately, not generic 'I wrote everything'. Distinguish product inference models (Ollama/Groq/MiniLM/NLI) from coding assistance. Final disclosure example, adapt to actual facts: `I developed and validated the project individually with AI-assisted planning/coding; pretrained models and open-source libraries are credited. I am responsible for implementation and evaluation.` Do not claim unsupported sole manual authorship. No private prompts with secrets.
+
+**M3 handoff pass · 2 Dec 2026.** Codex performed a focused contract/diff check and updated the resume record under the user's resource constraint. Existing test results were retained. Human G4 approval is pending.
+
+
+G4 sign-off · 2 Dec 2026. The developer independently ran the M3 smoke and verified the migration, two unique downstream impacts, paths and historical snapshot. The developer approved G4 and authorized commit/push. Codex recorded approval and inspected the intended release files. No additional model inference or broad audit was performed.

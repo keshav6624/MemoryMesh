@@ -89,6 +89,12 @@ For Groq, configure `LLM_PROVIDER=groq`, a server-side `GROQ_API_KEY` and an acc
 
 An empty proposal list means the extractor found no supported fact. An invalid proposal or a provider error can also require manual input. In either case, use `POST /api/memories/ingest` with the original text, a reviewed structured claim and an idempotency key. This path works during a provider outage. The server assigns public source authority.
 
+## Reproduce M3 on Windows
+
+From `backend/`, run `.\.venv\Scripts\python.exe -m scripts.smoke_m3`. It opens a fresh canonical fixture through FastAPI in a temporary SQLite database. The output includes each API request and response and then three local synthetic BFS timings. Compare the migration event's two affected IDs with Service B and Job C in the initial graph. The history overlay shows the old Server A lineage. The earlier recorded snapshot retains Python 3.10 and neither dependent needs review at that cutoff. [Observed transcript](08-compliance/M3_SMOKE.txt)
+
+For interactive inspection, create a session via local Swagger, request `GET /api/graph`, submit the verified migration, then request `GET /api/impact/{fact_id}` using the **original** Server A fact ID. Stored arrows run from dependent to prerequisite. Each impact path runs from prerequisite to dependent. `GET /api/conflicts` lists stored conflict events filtered by state. Graph reads work with the LLM disabled.
+
 ## Engineering harness
 
 This is a development specification, not completed software or measured experimental evidence. Extract the contents at the repository root. Start with [START_HERE](START_HERE.md), then [AGENTS](AGENTS.md). Use the implementation milestones in [MASTER_PLAN](MASTER_PLAN.md) and update [PROGRESS](PROGRESS.md) after each gate. The actual application belongs in `backend/`, `frontend/`, `evaluation/`, `datasets/` and `artifacts/` beside these specifications.

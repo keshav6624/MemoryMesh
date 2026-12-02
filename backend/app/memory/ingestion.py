@@ -22,6 +22,7 @@ from app.database.models import (
     Source,
     Workspace,
 )
+from app.graph.engine import propagate
 from app.memory.demo import FixtureEvent
 from app.schemas.memory import Ingest, Resolution
 
@@ -37,6 +38,8 @@ def uid() -> str:
 def result(event: Event) -> Resolution:
     return Resolution(
         action=event.action,
+        affected=[i["fact_id"] for i in event.impacted],
+        impact_paths=event.impacted,
         nli=event.nli,
         event_id=event.id,
         reason_codes=event.reason_codes,
@@ -422,6 +425,7 @@ def _commit_request(
         if decision.action == "QUARANTINE":
             writer.link_contradictions(fact, claim, decision.targets)
             conflicts = [(c.id, rid) for c in decision.targets]
+    impacted = propagate(RevisionWriter(db, owner, timestamp, ev), decision, claim)
     event = Event(
         id=uid(),
         workspace_id=owner,
@@ -437,7 +441,7 @@ def _commit_request(
         old_revision_ids=[c.id for c in decision.targets],
         new_revision_ids=writer.created,
         nli=nli,
-        impacted=[],
+        impacted=impacted,
         created_at=timestamp,
         observed_at=observed,
     )

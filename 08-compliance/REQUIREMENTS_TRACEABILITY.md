@@ -1,5 +1,18 @@
 # Requirement traceability matrix
 
+## M3 evidence · G4 VERIFIED
+
+The human independently reproduced the canonical migration, two unique downstream impacts, dependency paths and historical snapshot, and approved G4 on 2 Dec 2026. R1–R6 are mapped below.
+
+| Requirement | Implementation and reproduction |
+|---|---|
+| R1 graph, R8 dependencies | `backend/app/graph/{views,engine}.py` and GET graph/impact. `test_graph_at_both_cutoffs_and_workspace_boundary` checks stored direction, identities and evidence. `test_diamond_cycle_self_duplicate_and_ineligible_edges` checks shortest paths and uniqueness. |
+| R2 contradiction, R7 model scores | Existing arbitration and neural adapters, disposable M1/M2 smokes; M3 GET conflicts resolves old/new revision summaries and the recorded event. |
+| R3 temporal reasoning | `test_correction_preserves_previous_belief_and_both_remainders`, `test_graph_path_requires_simultaneous_dependency_intervals` and the edge recorded-cutoff regression. |
+| R4 provenance | Revision detail, graph evidence/source references, stored edge evidence, triggering event ID, affected paths. Smoke compares migration with the prior recorded snapshot. |
+| R5 retrieval | `app/memory/retrieval.py` enforces snapshot eligibility, dispute abstention and review on relevant dependencies. Full regression suite and real M2 smoke. |
+| R6 conflicting-input demonstration | Trusted migration and public contradiction in [M3 API transcript](M3_SMOKE.txt); M1 and real M2 demonstration scripts also passed. UI and final submission video remain later milestones. |
+
 **Final G3 sign-off, 2 Dec 2026.** T06 passed real CPU embedding/NLI checks. T07 passed local Ollama schema, quote and outage checks. The human reproduced the smoke and reviewed the independent errors. R4/R6 confirmation evidence is in test_extracted_claim_requires_separate_reviewed_submission in backend/tests/integration/test_memory.py. M4 T11 owns editable review and explicit save. Before public deployment verify Groq connectivity, expired-workspace cleanup and capacity. Continue reporting measured component readiness and preserving structured fallback.
 
 ## M2 verification · 2 Dec 2026

@@ -185,7 +185,9 @@ def detail(db: Session, ws: Workspace, rid: str) -> Detail:
         for e in db.scalars(
             select(Event).where(Event.workspace_id == ws.id).order_by(Event.created_at, Event.id)
         )
-        if ids.intersection(e.old_revision_ids) or ids.intersection(e.new_revision_ids)
+        if ids.intersection(e.old_revision_ids)
+        or ids.intersection(e.new_revision_ids)
+        or any(i["fact_id"] == fact for i in e.impacted)
     ]
     selected = next(r for r in history if r.id == rid)
     return Detail(
@@ -243,8 +245,6 @@ def query(db: Session, ws: Workspace, request: Query, neural=None) -> QueryResul
         status, reason = "ABSTAIN", "NO_VALID_EVIDENCE"
     elif filters.context is None and len(contexts) > 1:
         status, reason = "REVIEW", "AMBIGUOUS_CONTEXT"
-    elif any(r.review_required for r, _ in rows):
-        status, reason = "REVIEW", "NEEDS_REVIEW"
     else:
         status, reason = "ANSWER", "EXACT_FILTER_MATCH"
     if rows:
@@ -284,6 +284,8 @@ def query(db: Session, ws: Workspace, request: Query, neural=None) -> QueryResul
                     rows = [(r, f) for r, f in rows if ranked[r.id] >= 0.45]
                     if not rows:
                         status, reason = "ABSTAIN", "NO_SEMANTIC_MATCH"
+        if status == "ANSWER" and any(r.review_required for r, _ in rows):
+            status, reason = "REVIEW", "NEEDS_REVIEW"
         rows = sorted(
             rows, key=lambda row: (-scores.get(row[0].id, 0), -authority[row[0].id], row[0].id)
         )

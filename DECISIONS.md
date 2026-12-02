@@ -1,5 +1,15 @@
 # Architecture decision records
 
+## ADR-014 · Temporal dependency projection and review · M3
+
+SQLite schema v1 already persists dependency edges between stable fact IDs, edge evidence and both time axes. NetworkX 3.7 was present in the venv and is now pinned directly. Rebuild workspace-scoped projections inside the existing read transaction. The graph uses stored edge direction. Counters and BFS paths use the reverse of DEPENDS_ON and DERIVED_FROM only, within an identical normalized context. Duplicate edges remain inspectable as evidence and collapse to one traversal arc. The public scalar API continues rejecting dependency creation. The seeded fixture supplies the dependency claims.
+
+On SUPERSEDE, MODIFY or DISPUTE inspect old prerequisite revisions just before the new transaction timestamp. Partition the affected valid-time window at revision and edge boundaries. Within each constant slice run multi-source BFS using sorted roots and successors. Only simultaneous paths can propagate. Coalesce adjacent review windows per revision. Close and copy the old revision with the same value and evidence, preserving unflagged remainders. Record unique impacted IDs and one shortest witness per ID on the triggering event; its interval describes when that path was observed. Subsequent equivalent evidence does not clear a flag. Supersession leaves dependencies attached to the prior lineage. Correction retains lineage. No inferred rewiring or public graph mutation route.
+
+Current graph nodes are fact identities with the selected revision ID; entity groups are derived from persisted names. The optional history overlay adds the latest expired revision for otherwise absent lineages as known at the cutoff. Memory detail provides complete revision history. GET impact computes connectivity at its requested snapshot. Event impact is the immutable mutation-time result. The graph caps displayed fact nodes at 200 (or configured limit), entity groups at one per displayed fact, and edges at four times the fact limit. Impact display truncation preserves the true total. Traversal uses workspace quotas rather than an arbitrary depth cutoff.
+
+BFS visits reachable vertices and edges once, O(V+E) before deterministic neighbor sorting and path output. Sorting adds up to O(E log V); materializing all witnesses costs O(P) where P is their combined length, quadratic on a long chain. Space is O(V+E+P). Mutation cost repeats projection and traversal per distinct valid-time slice and includes database version writes. No cache, schema migration or invented retrospective audit for pre-M3 events.
+
 **G3 sign-off, 2 Dec 2026.** Retain the two-request contract. Extract returns an editable preview and can record inference telemetry. Only a separately submitted claim, original text and idempotency key enter the deterministic public ingestion transaction. The server validates the request and evidence and assigns tier 0. The API cannot attest that a person inspected a client submission. M4 T11 must require an explicit user action after editable review. Structured ingestion stays available during outages.
 
 ## ADR-013 · M2 neural inference and provider boundaries · 2026-12-02
@@ -56,3 +66,6 @@ New ADR format: ID, date, context, alternatives, choice, consequences, changed c
 An exact claim can match an old quarantine and a later eligible revision. Route new evidence to the eligible revision first and use the revision ID as a stable tie-break. A merge copies the selected state and original evidence links. Each source retains its server-assigned authority, and an existing dispute remains open.
 
 After applying both temporal filters and excluding quarantine, retrieval checks each exclusive entity/predicate/context slot for multiple normalized values before ranking and limiting results. Either an explicit dispute or incompatible visible values requires abstention. Ingestion and retrieval share the same multivalued predicate definition. The public fixture catalog and the Scenario C/D choices above continue to apply. Both audit regressions were reproduced and retested. Human G2 approval is pending.
+
+
+G4 human sign-off · 2 Dec 2026. The developer independently verified the M3 smoke and approved ADR-014 and the G4 evidence. The one-revision historical overlay, unchanged pre-M3 audit records and small synthetic performance measurements remain disclosed limitations. Groq connectivity and M6 cleanup/capacity verification remain outstanding before deployment.

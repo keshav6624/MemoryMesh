@@ -171,3 +171,30 @@ Extended `tests/unit/test_arbitration.py` and `tests/integration/test_memory.py`
 | Git preparation | Inspected 8 modified and 12 new intended paths. `git diff --check` and `git diff --cached --check` exited 0. A separate `git diff --no-index --check` comparison against an empty file checked each new path. Ignore probes covered local configuration, environments, DBs, weights, dependencies, caches and builds. A targeted content/path scan found no credential patterns or excluded artifacts in the candidate. The incidental terminal-output file remains untracked outside the candidate. |
 
 **Human review**. The human reviewed the previous implementation report. Manual reproduction of the final audit and explicit G2 approval remain pending. The [README](../README.md#reproduce-m1-on-windows) gives the single-command smoke and direct HTTP walkthrough. M2 retains the Groq connectivity check. Public deployment requires expired-workspace cleanup and capacity verification. Scenario C used ordinary ingestion for staging 3.12 and scenario D used a private fixture write with HTTP reads.
+
+## 2 Dec 2026 · M3 T08/T09 · G4 technical review
+
+Base 3ed0f853. Codex implemented temporal graph reads, reverse dependency BFS and atomic review propagation. The canonical migration held Service B for review at depth 1 and Job C at depth 2. Their original values and evidence survived. The earlier known-at snapshot had no flags. The [exact requests and responses](M3_SMOKE.txt) include the event, both paths, current/history overlay, historical graph and quarantined conflict. Human G4 review is pending.
+
+Created backend/app/graph/{engine,views}.py, backend/app/schemas/graph.py, backend/scripts/smoke_m3.py, backend/tests/unit/test_graph.py and 08-compliance/M3_SMOKE.txt. Modified backend/app/{api/memory,memory/ingestion,memory/retrieval,schemas/memory}.py, backend/requirements.txt, backend/tests/integration/test_memory.py, README, PROGRESS, DECISIONS and the development, AI usage and traceability logs. NetworkX 3.7 was already installed. No model or dependency downloads.
+
+| Command (backend venv or frontend npm.cmd) | Observed result |
+|---|---|
+| python -m pytest -q | Exit 0. 94 passed in 18.58 s including concurrent replay, rollback and workspace isolation. |
+| python -m pytest -q tests/unit/test_graph.py tests/integration/test_memory.py -k "graph or diamond or correction_preserves or rollback or idempotency_serializes" | Exit 0. 9 passed, 27 deselected. Includes disjoint path intervals, edge recorded cutoffs, limits, correction boundaries and stable shortest paths. |
+| python -m pytest -q tests/model_smoke_m2.py -m model_smoke | Exit 0. Four additional real CPU tests passed in 18.58 s, one upstream Torch JIT deprecation warning. |
+| python -m scripts.smoke_m1, python -m scripts.smoke_m2, python -m scripts.smoke_m3 | Exit 0 each. Five Uvicorn M1 scenarios, real Ollama/CPU inference and outage fallback, and temporary SQLite/FastAPI M3 exercise. |
+| ruff check ., ruff format --check ., python -m pip check | Exit 0 each. Final format check covered 45 files. No broken requirements. |
+| npm.cmd test -- --run, npm.cmd run typecheck, npm.cmd run build | Exit 0 each. Six Vitest tests passed and Vite built 18 modules. |
+| git diff --check, git diff --cached --check, git diff --no-index --check against /dev/null per intended new file | No whitespace findings. Incidental terminal output excluded. |
+
+Initial regression had 86 passes and two failures. The concurrent migration now needs ten revisions including separate review segments and unaffected prefixes. Unrelated review flags initially blocked a semantic query. Review now applies to the relevant rows after semantic filtering. A later replay test incorrectly used a fresh key and received the expected 409. It now uses the original key.
+
+On the Intel i5-13500H, 21 samples of synthetic branching graphs gave median BFS and path-materialization times of 0.066 ms for 32 nodes/46 edges, 0.368 ms for 128/190 and 2.119 ms for 500/748. These exclude database reads, temporal partitions, writes and HTTP. ADR-014 records complexity, scope and display limits. The seed contains three connected facts; disconnected behavior was tested separately. Groq connectivity, expired-workspace cleanup and capacity verification remain open before public deployment. Preserve structured fallback, honest health reporting and mandatory M4 editable confirmation. M3 remains uncommitted.
+
+### Resource-constrained completion pass · 2 Dec 2026
+
+Reviewed the current M3 diff, ADR-014, Blast Radius contract and G4 traceability. The existing technical results above cover the final implementation. This pass changed handoff records only, so no model inference or regression rerun was needed. G4 awaits actual human reproduction and approval. PROGRESS.md records the base commit, test evidence, review command, outstanding deployment requirements and Git authorization boundary.
+
+
+G4 VERIFIED · M3 COMPLETE · 2 Dec 2026. The human independently ran the M3 smoke and verified the canonical migration, two unique downstream impacts, dependency paths and historical snapshot, then explicitly approved G4. T08/T09 and R1–R6 evidence are recorded above and in requirements traceability. Retained actual results are 94 offline backend tests, four additional real CPU model tests, six frontend tests and successful M1/M2/M3 smokes and quality checks. This sign-off changes records only; those tests were not rerun. The intended files were checked for credentials, excluded runtime artifacts and whitespace before the authorized commit and push. Preserve Groq verification, expired-workspace cleanup/capacity, accurate model health, structured fallback and mandatory M4 editable review. M4 remains NOT_STARTED.

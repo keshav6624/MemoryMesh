@@ -1,6 +1,6 @@
 from collections.abc import Callable, Coroutine
 from contextlib import AbstractContextManager
-from typing import Annotated, Any
+from typing import Annotated, Any, Literal
 from uuid import UUID
 
 from fastapi import APIRouter, Request, Response
@@ -14,6 +14,7 @@ from app.api.routes import validate_write_origin
 from app.core.errors import ApiError
 from app.database.models import Workspace
 from app.database.sessions import SESSION_COOKIE, TOKEN_FORMAT
+from app.graph import views
 from app.intelligence import service
 from app.intelligence.tasks import Extract, extract
 from app.memory import retrieval
@@ -21,6 +22,7 @@ from app.memory.demo import EVENTS
 from app.memory.ingestion import apply_fixture, ingest
 from app.memory.transaction import workspace_transaction
 from app.schemas.foundation import ErrorResponse
+from app.schemas.graph import ConflictList, GraphDTO, ImpactDTO
 from app.schemas.memory import (
     DateText,
     DemoEvent,
@@ -151,3 +153,52 @@ async def extract_proposals(body: Extract, request: Request):
 @router.post("/query")
 async def structured_query(body: Query, request: Request) -> QueryResult:
     return await service.query(body, request, transaction)
+
+
+class TimeParams(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    valid_at: DateText | None = None
+    known_at: DateText | None = None
+
+
+class GraphParams(TimeParams):
+    entity: Name | None = None
+    include_history: bool = False
+    limit: int = Field(default=200, ge=1, le=200)
+
+
+@router.get("/graph", response_model=GraphDTO)
+def graph_view(request: Request, params: Annotated[GraphParams, QueryParams()]):
+    with transaction(request) as (db, ws):
+        return views.graph(
+            db,
+            ws,
+            Filters(**params.model_dump(exclude={"include_history", "limit"})),
+            params.include_history,
+            min(params.limit, request.app.state.settings.max_graph_nodes),
+        )
+
+
+@router.get("/impact/{fact_id}", response_model=ImpactDTO)
+def impact_view(fact_id: UUID, request: Request, params: Annotated[TimeParams, QueryParams()]):
+    with transaction(request) as (db, ws):
+        return views.impact(
+            db,
+            ws,
+            str(fact_id),
+            Filters(**params.model_dump()),
+            request.app.state.settings.max_graph_nodes,
+        )
+
+
+class ConflictParams(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    state: Literal["OPEN", "RESOLVED", "QUARANTINED"] | None = None
+    limit: int = Field(default=50, ge=1, le=100)
+    offset: int = Field(default=0, ge=0, le=2147483647)
+
+
+@router.get("/conflicts", response_model=ConflictList)
+def conflict_view(request: Request, params: Annotated[ConflictParams, QueryParams()]):
+    with transaction(request) as (db, ws):
+        return views.conflicts(db, ws, params.state, params.limit, params.offset)

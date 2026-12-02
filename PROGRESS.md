@@ -7,12 +7,20 @@ Update only after work occurs. Status vocabulary: NOT_STARTED / IN_PROGRESS / BL
 | M0 | VERIFIED | G1 technical checks passed and the human confirmed verification on 2 Dec 2026. |
 | M1 | VERIFIED | T03–T05 passed. The human reproduced all five scenarios and explicitly approved G2 and the local M1 commit on 2 Dec 2026. |
 | M2 | VERIFIED | M2 COMPLETE. G3 VERIFIED on 2 Dec 2026 after independent human smoke reproduction, limitations review and confirmation-boundary regression. |
-| M3 | NOT_STARTED | Add graph and impact |
+| M3 | VERIFIED | M3 COMPLETE. G4 VERIFIED after human smoke reproduction and approval on 2 Dec 2026. |
 | M4 | NOT_STARTED | Connect UI |
 | M5 | NOT_STARTED | Execute held-out tests/benchmarks |
 | M6 | NOT_STARTED | Verify expired demo workspace cleanup before public deployment, then deploy and verify |
 | M7 | NOT_STARTED | Compliance and slides |
 | M8 | NOT_STARTED | Demo and submission |
+
+### M3 handoff at G4 sign-off
+
+T08 and T09 are complete on base 3ed0f853. The human independently ran the M3 smoke, verified the canonical migration, two unique impacts, dependency paths and historical snapshot, and approved G4. The latest implementation validation passed 94 offline backend tests, four additional real CPU model tests and six frontend tests. M1, M2 and M3 smokes, Ruff, dependency consistency, TypeScript, build and whitespace checks passed. R1-R6 code/test evidence is mapped in 08-compliance/REQUIREMENTS_TRACEABILITY.md.
+
+The human authorized the validated M3 commit and push to origin/main. M4 remains NOT_STARTED and awaits a separate implementation request.
+
+Preserve Groq verification before deployment, M6 cleanup/capacity work, M2 structured fallback, accurate model health and M4 editable claim confirmation. The incidental terminal-output file is outside the intended change set. Reuse existing models and dependencies. The resource-constrained completion pass introduced only handoff documentation changes.
 
 ### M2 completion review · 2 Dec 2026
 

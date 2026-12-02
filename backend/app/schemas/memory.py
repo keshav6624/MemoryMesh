@@ -71,6 +71,7 @@ class Resolution(BaseModel):
     old_revision_ids: list[str]
     reason_codes: list[str]
     nli: dict | None = None
+    impact_paths: list[dict] = Field(default_factory=list)
     affected: list[str] = Field(default_factory=list)
 
 

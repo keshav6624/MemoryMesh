@@ -18,6 +18,7 @@ typing-extensions==4.16.0
 typing-inspection==0.4.5
 uvicorn==0.55.0
 # Install CPU Torch from the official CPU index first (see README).
+networkx==3.7
 torch==2.15.0+cpu
 transformers==4.57.6
 groq==1.7.0
