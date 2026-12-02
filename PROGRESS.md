@@ -8,9 +8,9 @@ Update only after work occurs. Status vocabulary: NOT_STARTED / IN_PROGRESS / BL
 | M1 | VERIFIED | T03–T05 passed. The human reproduced all five scenarios and explicitly approved G2 and the local M1 commit on 2 Dec 2026. |
 | M2 | VERIFIED | M2 COMPLETE. G3 VERIFIED on 2 Dec 2026 after independent human smoke reproduction, limitations review and confirmation-boundary regression. |
 | M3 | VERIFIED | M3 COMPLETE. G4 VERIFIED after human smoke reproduction and approval on 2 Dec 2026. |
-| M4 | NOT_STARTED | Connect UI |
-| M5 | NOT_STARTED | Execute held-out tests/benchmarks |
-| M6 | NOT_STARTED | Verify expired demo workspace cleanup before public deployment, then deploy and verify |
+| M4 | VERIFIED | M4 COMPLETE. G5 VERIFIED after manual frontend workflow review and approval on 2 Dec 2026. |
+| M5 | VERIFIED | M5 COMPLETE. G6/G7 VERIFIED after manual evaluation review and approval on 2 Dec 2026. See [M5 results](06-quality/M5_RESULTS.md). |
+| M6 | NOT_STARTED | Verify Groq connectivity, expired-workspace cleanup and capacity before public deployment. Verify hosted persistence and session isolation at G8. |
 | M7 | NOT_STARTED | Compliance and slides |
 | M8 | NOT_STARTED | Demo and submission |
 

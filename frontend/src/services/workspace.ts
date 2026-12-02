@@ -45,6 +45,27 @@ export type QueryResult = {
   provider: string; proposed_filters: Filters | null
 }
 
+export type EvaluationMetrics = {
+  n: number; correct: number; failed: number; accuracy: number
+  stale_count: number; current_n: number; current_accuracy: number | null
+  history_n: number; history_accuracy: number | null
+  abstain_count: number; selective_accuracy: number | null; coverage: number
+  provenance_accuracy: number | null; overwrite_prevention: number | null
+  median_ms: number; p95_ms: number
+}
+export type EvaluationReport = {
+  run_id: string; created_at: string; git_sha: string; working_tree_dirty: boolean
+  split: string; seed: number; n_cases: number; n_queries: number; dataset_sha256: string
+  systems: Record<string, EvaluationMetrics>
+  by_category: Record<string, Record<string, EvaluationMetrics>>
+  failures: { case_id: string; check: string; system?: string; index?: number; observed_status?: string; expected_status?: string; observed_values?: string[]; expected_value?: string | null; provenance?: boolean | null }[]
+  nli: { n: number; macro_f1: number }
+  arbitration: { n: number; correct: number }
+  blast_radius: { n: number; nonempty_n: number; exact: number; precision: number | null; recall: number | null }
+  extraction?: { n: number; supported_n: number; exact_supported: number; correct_abstention: number; errors: number }
+  telemetry: { cold_embedding_ms: number; peak_memory: { bytes: number; kind: string } | null }
+}
+
 export class ApiError extends Error {
   readonly status: number
   constructor(status: number, message: string) {
@@ -91,7 +112,7 @@ export const api = {
   query: (filters: Filters, question?: string, generate = false, consent = false) =>
     send<QueryResult>('/query', { filters, question: question || undefined, generate }, consent),
   demo: (event_key: DemoEvent, idempotency_key: string) => send<Resolution>('/demo/event', { event_key, idempotency_key }),
-  evaluation: (signal?: AbortSignal) => read<{ status: 'not_run' }>('/evaluation', {}, signal),
+  evaluation: (signal?: AbortSignal) => read<{ status: 'not_run' } | { status: 'complete'; report: EvaluationReport }>('/evaluation', {}, signal),
 }
 
 export function errorText(error: unknown) {

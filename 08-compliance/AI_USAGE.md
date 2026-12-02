@@ -26,3 +26,12 @@ Append each actual session; do not prefill invented work. Include generated code
 
 
 G4 sign-off · 2 Dec 2026. The developer independently ran the M3 smoke and verified the migration, two unique downstream impacts, paths and historical snapshot. The developer approved G4 and authorized commit/push. Codex recorded approval and inspected the intended release files. No additional model inference or broad audit was performed.
+
+**M4 implementation, 2 Dec 2026.** Codex implemented the six workspace routes, API integration, graph layout and review workflow, added the evaluation status endpoint and ran automated and browser checks. The displayed records and paths came from the application API. Human G5 review remains pending.
+
+**M5 implementation, 2 Dec 2026.** Codex authored the synthetic scenario rules and separate gold labels and implemented the evaluation runner, tests and Evaluation UI integration. Codex ran MiniLM and DeBERTa with existing weights on CPU and Ollama on loopback. The generated reports contain actual outcomes, including mismatches. Gold labels and the final gates await independent human review. M4's G5 approval remains pending.
+
+**M4 focused polish, 2 Dec 2026.** Codex investigated the reported dark canvas, corrected graph and Query Lab presentation and keyboard behavior, and verified the changes in Chrome against the real local API with Ollama enabled and disabled. Human G5 approval is pending.
+
+
+**Final development sign-off, 2 Dec 2026.** The developer independently verified M4 workflows and M5 evaluation results and approved G5–G7 subject to the harness. Codex checked the existing evidence and prepared the authorized commits and push. The prior actual inference and test evidence was retained.

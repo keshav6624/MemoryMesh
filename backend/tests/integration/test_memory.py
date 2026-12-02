@@ -864,3 +864,18 @@ async def test_graph_edge_recorded_cutoff_with_visible_endpoints(world):
         assert len(graph["nodes"]) == 3 and len(graph["edges"]) == count
         impact = (await c.get("/api/impact/" + names["server a"], params=params)).json()
         assert impact["total"] == count
+
+
+async def test_evaluation_report_is_session_scoped_and_absent_until_run(
+    world, monkeypatch, tmp_path
+):
+    from app.api import memory
+
+    client, app = world
+    report = tmp_path / "benchmark.json"
+    monkeypatch.setattr(memory, "EVALUATION_REPORT", report)
+    async with AsyncClient(transport=ASGITransport(app=app), base_url=client.base_url) as foreign:
+        assert (await foreign.get("/api/evaluation")).status_code == 401
+    assert (await client.get("/api/evaluation")).json() == {"status": "not_run"}
+    report.write_text('{"split":"dev"}', encoding="utf-8")
+    assert (await client.get("/api/evaluation")).status_code == 503

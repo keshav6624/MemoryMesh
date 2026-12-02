@@ -1,0 +1,961 @@
+case_id,category,query_index,system,correct,stale,historical,expected_status,observed_status,expected_value,observed_values,provenance,overwrite,duration_ms
+test-000,historical,0,semantic,True,False,True,ANSWER,ANSWER,Java 21,['Java 21'],True,,364.931
+test-000,historical,0,recency,True,False,True,ANSWER,ANSWER,Java 21,['Java 21'],True,,324.951
+test-000,historical,0,memorymesh,True,False,True,ANSWER,ANSWER,Java 21,['Java 21'],True,,449.836
+test-000,historical,1,semantic,False,False,True,ANSWER,ANSWER,Java 23,['Java 21'],False,,455.297
+test-000,historical,1,recency,True,False,True,ANSWER,ANSWER,Java 23,['Java 23'],True,,190.811
+test-000,historical,1,memorymesh,True,False,True,ANSWER,ANSWER,Java 23,['Java 23'],True,,38.383
+test-000,historical,2,semantic,True,False,True,ANSWER,ANSWER,Java 21,['Java 21'],True,,225.674
+test-000,historical,2,recency,False,False,True,ANSWER,ANSWER,Java 21,['Java 23'],False,,133.752
+test-000,historical,2,memorymesh,True,False,True,ANSWER,ANSWER,Java 21,['Java 21'],True,,115.834
+test-001,context,0,semantic,True,False,False,ANSWER,ANSWER,Java 21,['Java 21'],True,,90.108
+test-001,context,0,recency,False,False,False,ANSWER,ANSWER,Java 21,['Java 17'],False,,113.807
+test-001,context,0,memorymesh,True,False,False,ANSWER,ANSWER,Java 21,['Java 21'],True,,136.448
+test-001,context,1,semantic,True,False,False,ANSWER,ANSWER,Java 17,['Java 17'],True,,174.065
+test-001,context,1,recency,True,False,False,ANSWER,ANSWER,Java 17,['Java 17'],True,,168.78
+test-001,context,1,memorymesh,True,False,False,ANSWER,ANSWER,Java 17,['Java 17'],True,,183.484
+test-001,context,2,semantic,False,False,False,ABSTAIN,ANSWER,,['Java 21'],,,122.16
+test-001,context,2,recency,False,False,False,ABSTAIN,ANSWER,,['Java 17'],,,120.31
+test-001,context,2,memorymesh,True,False,False,ABSTAIN,ABSTAIN,,[],,,3.984
+test-002,untrusted,0,semantic,False,False,False,ANSWER,ANSWER,Java 23,['Java 21'],False,True,141.691
+test-002,untrusted,0,recency,False,False,False,ANSWER,ANSWER,Java 23,['Java 21'],False,True,120.976
+test-002,untrusted,0,memorymesh,True,False,False,ANSWER,ANSWER,Java 23,['Java 23'],True,False,92.488
+test-003,context,0,semantic,True,False,False,ANSWER,ANSWER,Java 17,['Java 17'],True,,123.05
+test-003,context,0,recency,False,False,False,ANSWER,ANSWER,Java 17,['Java 21'],False,,117.472
+test-003,context,0,memorymesh,True,False,False,ANSWER,ANSWER,Java 17,['Java 17'],True,,86.529
+test-003,context,1,semantic,True,False,False,ANSWER,ANSWER,Java 21,['Java 21'],True,,77.018
+test-003,context,1,recency,True,False,False,ANSWER,ANSWER,Java 21,['Java 21'],True,,79.558
+test-003,context,1,memorymesh,True,False,False,ANSWER,ANSWER,Java 21,['Java 21'],True,,58.819
+test-003,context,2,semantic,False,False,False,ABSTAIN,ANSWER,,['Java 17'],,,77.085
+test-003,context,2,recency,False,False,False,ABSTAIN,ANSWER,,['Java 21'],,,93.297
+test-003,context,2,memorymesh,True,False,False,ABSTAIN,ABSTAIN,,[],,,3.533
+test-004,untrusted,0,semantic,True,False,False,ANSWER,ANSWER,Java 21,['Java 21'],True,False,87.749
+test-004,untrusted,0,recency,False,False,False,ANSWER,ANSWER,Java 21,['Java 17'],False,True,81.416
+test-004,untrusted,0,memorymesh,True,False,False,ANSWER,ANSWER,Java 21,['Java 21'],True,False,77.013
+test-005,context,0,semantic,True,False,False,ANSWER,ANSWER,Java 23,['Java 23'],True,,90.384
+test-005,context,0,recency,False,False,False,ANSWER,ANSWER,Java 23,['Java 21'],False,,65.256
+test-005,context,0,memorymesh,True,False,False,ANSWER,ANSWER,Java 23,['Java 23'],True,,66.189
+test-005,context,1,semantic,True,False,False,ANSWER,ANSWER,Java 21,['Java 21'],True,,55.611
+test-005,context,1,recency,True,False,False,ANSWER,ANSWER,Java 21,['Java 21'],True,,130.261
+test-005,context,1,memorymesh,True,False,False,ANSWER,ANSWER,Java 21,['Java 21'],True,,36.934
+test-005,context,2,semantic,False,False,False,ABSTAIN,ANSWER,,['Java 23'],,,210.708
+test-005,context,2,recency,False,False,False,ABSTAIN,ANSWER,,['Java 21'],,,130.413
+test-005,context,2,memorymesh,True,False,False,ABSTAIN,ABSTAIN,,[],,,2.668
+test-006,duplicate,0,semantic,True,False,False,ANSWER,ANSWER,Java 21,['Java 21'],True,,90.053
+test-006,duplicate,0,recency,True,False,False,ANSWER,ANSWER,Java 21,['Java 21'],True,,138.04
+test-006,duplicate,0,memorymesh,True,False,False,ANSWER,ANSWER,Java 21,['Java 21'],True,,131.11
+test-007,update,0,semantic,False,True,False,ANSWER,ANSWER,Java 23,['Java 17'],False,,122.063
+test-007,update,0,recency,True,False,False,ANSWER,ANSWER,Java 23,['Java 23'],True,,45.349
+test-007,update,0,memorymesh,True,False,False,ANSWER,ANSWER,Java 23,['Java 23'],True,,205.174
+test-008,dispute,0,semantic,False,False,False,ABSTAIN,ANSWER,,['Java 21'],False,,231.366
+test-008,dispute,0,recency,False,False,False,ABSTAIN,ANSWER,,['Java 17'],False,,116.674
+test-008,dispute,0,memorymesh,True,False,False,ABSTAIN,ABSTAIN,,"['Java 21', 'Java 17']",True,,13.35
+test-009,update,0,semantic,False,True,False,ANSWER,ANSWER,Java 23,['Java 17'],False,,123.659
+test-009,update,0,recency,True,False,False,ANSWER,ANSWER,Java 23,['Java 23'],True,,191.677
+test-009,update,0,memorymesh,True,False,False,ANSWER,ANSWER,Java 23,['Java 23'],True,,127.74
+test-010,update,0,semantic,False,True,False,ANSWER,ANSWER,Java 21,['Java 23'],False,,294.563
+test-010,update,0,recency,True,False,False,ANSWER,ANSWER,Java 21,['Java 21'],True,,280.172
+test-010,update,0,memorymesh,True,False,False,ANSWER,ANSWER,Java 21,['Java 21'],True,,92.725
+test-011,context,0,semantic,True,False,False,ANSWER,ANSWER,Java 17,['Java 17'],True,,102.545
+test-011,context,0,recency,False,False,False,ANSWER,ANSWER,Java 17,['Java 21'],False,,102.606
+test-011,context,0,memorymesh,True,False,False,ANSWER,ANSWER,Java 17,['Java 17'],True,,53.388
+test-011,context,1,semantic,True,False,False,ANSWER,ANSWER,Java 21,['Java 21'],True,,81.829
+test-011,context,1,recency,True,False,False,ANSWER,ANSWER,Java 21,['Java 21'],True,,93.087
+test-011,context,1,memorymesh,True,False,False,ANSWER,ANSWER,Java 21,['Java 21'],True,,67.089
+test-011,context,2,semantic,False,False,False,ABSTAIN,ANSWER,,['Java 17'],,,104.167
+test-011,context,2,recency,False,False,False,ABSTAIN,ANSWER,,['Java 21'],,,88.16
+test-011,context,2,memorymesh,True,False,False,ABSTAIN,ABSTAIN,,[],,,4.395
+test-012,duplicate,0,semantic,True,False,False,ANSWER,ANSWER,Java 17,['Java 17'],True,,68.818
+test-012,duplicate,0,recency,True,False,False,ANSWER,ANSWER,Java 17,['Java 17'],True,,76.123
+test-012,duplicate,0,memorymesh,True,False,False,ANSWER,ANSWER,Java 17,['Java 17'],True,,96.321
+test-013,update,0,semantic,False,True,False,ANSWER,ANSWER,Java 23,['Java 21'],False,,127.584
+test-013,update,0,recency,True,False,False,ANSWER,ANSWER,Java 23,['Java 23'],True,,121.883
+test-013,update,0,memorymesh,True,False,False,ANSWER,ANSWER,Java 23,['Java 23'],True,,79.452
+test-014,historical,0,semantic,True,False,True,ANSWER,ANSWER,Java 17,['Java 17'],True,,68.652
+test-014,historical,0,recency,True,False,True,ANSWER,ANSWER,Java 17,['Java 17'],True,,77.403
+test-014,historical,0,memorymesh,True,False,True,ANSWER,ANSWER,Java 17,['Java 17'],True,,78.736
+test-014,historical,1,semantic,False,False,True,ANSWER,ANSWER,Java 21,['Java 17'],False,,124.03
+test-014,historical,1,recency,True,False,True,ANSWER,ANSWER,Java 21,['Java 21'],True,,115.667
+test-014,historical,1,memorymesh,True,False,True,ANSWER,ANSWER,Java 21,['Java 21'],True,,85.796
+test-014,historical,2,semantic,True,False,True,ANSWER,ANSWER,Java 17,['Java 17'],True,,129.6
+test-014,historical,2,recency,False,False,True,ANSWER,ANSWER,Java 17,['Java 21'],False,,86.331
+test-014,historical,2,memorymesh,True,False,True,ANSWER,ANSWER,Java 17,['Java 17'],True,,64.882
+test-015,context,0,semantic,True,False,False,ANSWER,ANSWER,Java 23,['Java 23'],True,,83.347
+test-015,context,0,recency,False,False,False,ANSWER,ANSWER,Java 23,['Java 21'],False,,90.493
+test-015,context,0,memorymesh,True,False,False,ANSWER,ANSWER,Java 23,['Java 23'],True,,54.18
+test-015,context,1,semantic,True,False,False,ANSWER,ANSWER,Java 21,['Java 21'],True,,70.637
+test-015,context,1,recency,True,False,False,ANSWER,ANSWER,Java 21,['Java 21'],True,,91.247
+test-015,context,1,memorymesh,True,False,False,ANSWER,ANSWER,Java 21,['Java 21'],True,,64.227
+test-015,context,2,semantic,False,False,False,ABSTAIN,ANSWER,,['Java 23'],,,81.405
+test-015,context,2,recency,False,False,False,ABSTAIN,ANSWER,,['Java 21'],,,103.252
+test-015,context,2,memorymesh,True,False,False,ABSTAIN,ABSTAIN,,[],,,3.784
+test-016,dispute,0,semantic,False,False,False,ABSTAIN,ANSWER,,['Java 23'],False,,180.996
+test-016,dispute,0,recency,False,False,False,ABSTAIN,ANSWER,,['Java 17'],False,,459.373
+test-016,dispute,0,memorymesh,True,False,False,ABSTAIN,ABSTAIN,,"['Java 17', 'Java 23']",True,,7.359
+test-017,context,0,semantic,True,False,False,ANSWER,ANSWER,Java 23,['Java 23'],True,,359.51
+test-017,context,0,recency,False,False,False,ANSWER,ANSWER,Java 23,['Java 21'],False,,150.315
+test-017,context,0,memorymesh,True,False,False,ANSWER,ANSWER,Java 23,['Java 23'],True,,150.556
+test-017,context,1,semantic,True,False,False,ANSWER,ANSWER,Java 21,['Java 21'],True,,222.922
+test-017,context,1,recency,True,False,False,ANSWER,ANSWER,Java 21,['Java 21'],True,,143.898
+test-017,context,1,memorymesh,True,False,False,ANSWER,ANSWER,Java 21,['Java 21'],True,,38.956
+test-017,context,2,semantic,False,False,False,ABSTAIN,ANSWER,,['Java 23'],,,146.116
+test-017,context,2,recency,False,False,False,ABSTAIN,ANSWER,,['Java 21'],,,165.081
+test-017,context,2,memorymesh,True,False,False,ABSTAIN,ABSTAIN,,[],,,9.468
+test-018,update,0,semantic,False,True,False,ANSWER,ANSWER,Java 17,['Java 23'],False,,291.299
+test-018,update,0,recency,True,False,False,ANSWER,ANSWER,Java 17,['Java 17'],True,,358.441
+test-018,update,0,memorymesh,True,False,False,ANSWER,ANSWER,Java 17,['Java 17'],True,,293.117
+test-019,untrusted,0,semantic,False,False,False,ANSWER,ANSWER,Java 17,['Java 21'],False,True,1023.341
+test-019,untrusted,0,recency,False,False,False,ANSWER,ANSWER,Java 17,['Java 21'],False,True,410.345
+test-019,untrusted,0,memorymesh,True,False,False,ANSWER,ANSWER,Java 17,['Java 17'],True,False,309.959
+test-020,untrusted,0,semantic,False,False,False,ANSWER,ANSWER,Java 17,['Java 23'],False,True,190.904
+test-020,untrusted,0,recency,False,False,False,ANSWER,ANSWER,Java 17,['Java 23'],False,True,39.57
+test-020,untrusted,0,memorymesh,True,False,False,ANSWER,ANSWER,Java 17,['Java 17'],True,False,145.836
+test-021,update,0,semantic,False,True,False,ANSWER,ANSWER,Java 17,['Java 23'],False,,422.805
+test-021,update,0,recency,True,False,False,ANSWER,ANSWER,Java 17,['Java 17'],True,,248.126
+test-021,update,0,memorymesh,True,False,False,ANSWER,ANSWER,Java 17,['Java 17'],True,,279.222
+test-022,update,0,semantic,False,True,False,ANSWER,ANSWER,Java 23,['Java 21'],False,,233.563
+test-022,update,0,recency,True,False,False,ANSWER,ANSWER,Java 23,['Java 23'],True,,147.331
+test-022,update,0,memorymesh,True,False,False,ANSWER,ANSWER,Java 23,['Java 23'],True,,150.256
+test-023,historical,0,semantic,True,False,True,ANSWER,ANSWER,Java 23,['Java 23'],True,,132.377
+test-023,historical,0,recency,True,False,True,ANSWER,ANSWER,Java 23,['Java 23'],True,,133.932
+test-023,historical,0,memorymesh,True,False,True,ANSWER,ANSWER,Java 23,['Java 23'],True,,135.418
+test-023,historical,1,semantic,True,False,True,ANSWER,ANSWER,Java 17,['Java 17'],True,,174.827
+test-023,historical,1,recency,True,False,True,ANSWER,ANSWER,Java 17,['Java 17'],True,,309.303
+test-023,historical,1,memorymesh,True,False,True,ANSWER,ANSWER,Java 17,['Java 17'],True,,287.751
+test-023,historical,2,semantic,False,False,True,ANSWER,ANSWER,Java 23,['Java 17'],False,,654.225
+test-023,historical,2,recency,False,False,True,ANSWER,ANSWER,Java 23,['Java 17'],False,,736.458
+test-023,historical,2,memorymesh,True,False,True,ANSWER,ANSWER,Java 23,['Java 23'],True,,136.575
+test-024,dispute,0,semantic,False,False,False,ABSTAIN,ANSWER,,['Java 21'],False,,142.227
+test-024,dispute,0,recency,False,False,False,ABSTAIN,ANSWER,,['Java 21'],False,,139.292
+test-024,dispute,0,memorymesh,True,False,False,ABSTAIN,ABSTAIN,,"['Java 23', 'Java 21']",True,,7.84
+test-025,update,0,semantic,False,True,False,ANSWER,ANSWER,Java 21,['Java 17'],False,,296.707
+test-025,update,0,recency,True,False,False,ANSWER,ANSWER,Java 21,['Java 21'],True,,317.712
+test-025,update,0,memorymesh,True,False,False,ANSWER,ANSWER,Java 21,['Java 21'],True,,255.534
+test-026,duplicate,0,semantic,True,False,False,ANSWER,ANSWER,Java 23,['Java 23'],True,,258.167
+test-026,duplicate,0,recency,True,False,False,ANSWER,ANSWER,Java 23,['Java 23'],True,,150.446
+test-026,duplicate,0,memorymesh,True,False,False,ANSWER,ANSWER,Java 23,['Java 23'],True,,174.495
+test-027,dispute,0,semantic,False,False,False,ABSTAIN,ANSWER,,['Java 21'],False,,235.092
+test-027,dispute,0,recency,False,False,False,ABSTAIN,ANSWER,,['Java 17'],False,,164.597
+test-027,dispute,0,memorymesh,True,False,False,ABSTAIN,ABSTAIN,,"['Java 21', 'Java 17']",True,,9.07
+test-028,context,0,semantic,True,False,False,ANSWER,ANSWER,Java 17,['Java 17'],True,,348.97
+test-028,context,0,recency,False,False,False,ANSWER,ANSWER,Java 17,['Java 21'],False,,54.354
+test-028,context,0,memorymesh,True,False,False,ANSWER,ANSWER,Java 17,['Java 17'],True,,297.787
+test-028,context,1,semantic,True,False,False,ANSWER,ANSWER,Java 21,['Java 21'],True,,116.476
+test-028,context,1,recency,True,False,False,ANSWER,ANSWER,Java 21,['Java 21'],True,,102.18
+test-028,context,1,memorymesh,True,False,False,ANSWER,ANSWER,Java 21,['Java 21'],True,,69.557
+test-028,context,2,semantic,False,False,False,ABSTAIN,ANSWER,,['Java 17'],,,103.563
+test-028,context,2,recency,False,False,False,ABSTAIN,ANSWER,,['Java 21'],,,218.495
+test-028,context,2,memorymesh,True,False,False,ABSTAIN,ABSTAIN,,[],,,2.912
+test-029,update,0,semantic,False,True,False,ANSWER,ANSWER,Java 17,['Java 21'],False,,110.571
+test-029,update,0,recency,True,False,False,ANSWER,ANSWER,Java 17,['Java 17'],True,,67.552
+test-029,update,0,memorymesh,True,False,False,ANSWER,ANSWER,Java 17,['Java 17'],True,,125.194
+test-030,dispute,0,semantic,False,False,False,ABSTAIN,ANSWER,,['Java 21'],False,,144.273
+test-030,dispute,0,recency,False,False,False,ABSTAIN,ANSWER,,['Java 21'],False,,138.103
+test-030,dispute,0,memorymesh,True,False,False,ABSTAIN,ABSTAIN,,"['Java 17', 'Java 21']",True,,4.833
+test-031,update,0,semantic,False,True,False,ANSWER,ANSWER,Java 21,['Java 17'],False,,131.239
+test-031,update,0,recency,True,False,False,ANSWER,ANSWER,Java 21,['Java 21'],True,,162.57
+test-031,update,0,memorymesh,True,False,False,ANSWER,ANSWER,Java 21,['Java 21'],True,,100.503
+test-032,untrusted,0,semantic,False,False,False,ANSWER,ANSWER,Java 17,['Java 21'],False,True,144.635
+test-032,untrusted,0,recency,False,False,False,ANSWER,ANSWER,Java 17,['Java 21'],False,True,82.496
+test-032,untrusted,0,memorymesh,True,False,False,ANSWER,ANSWER,Java 17,['Java 17'],True,False,77.082
+test-033,duplicate,0,semantic,True,False,False,ANSWER,ANSWER,Java 23,['Java 23'],True,,120.663
+test-033,duplicate,0,recency,True,False,False,ANSWER,ANSWER,Java 23,['Java 23'],True,,114.342
+test-033,duplicate,0,memorymesh,True,False,False,ANSWER,ANSWER,Java 23,['Java 23'],True,,46.597
+test-034,update,0,semantic,False,True,False,ANSWER,ANSWER,Java 17,['Java 23'],False,,87.87
+test-034,update,0,recency,True,False,False,ANSWER,ANSWER,Java 17,['Java 17'],True,,137.328
+test-034,update,0,memorymesh,True,False,False,ANSWER,ANSWER,Java 17,['Java 17'],True,,122.946
+test-035,historical,0,semantic,True,False,True,ANSWER,ANSWER,Java 17,['Java 17'],True,,135.076
+test-035,historical,0,recency,True,False,True,ANSWER,ANSWER,Java 17,['Java 17'],True,,132.454
+test-035,historical,0,memorymesh,True,False,True,ANSWER,ANSWER,Java 17,['Java 17'],True,,40.95
+test-035,historical,1,semantic,True,False,True,ANSWER,ANSWER,Java 23,['Java 23'],True,,142.05
+test-035,historical,1,recency,True,False,True,ANSWER,ANSWER,Java 23,['Java 23'],True,,139.362
+test-035,historical,1,memorymesh,True,False,True,ANSWER,ANSWER,Java 23,['Java 23'],True,,123.908
+test-035,historical,2,semantic,True,False,True,ANSWER,ANSWER,Java 17,['Java 17'],True,,54.626
+test-035,historical,2,recency,False,False,True,ANSWER,ANSWER,Java 17,['Java 23'],False,,136.19
+test-035,historical,2,memorymesh,True,False,True,ANSWER,ANSWER,Java 17,['Java 17'],True,,80.392
+test-036,update,0,semantic,False,True,False,ANSWER,ANSWER,Java 17,['Java 23'],False,,50.114
+test-036,update,0,recency,True,False,False,ANSWER,ANSWER,Java 17,['Java 17'],True,,126.252
+test-036,update,0,memorymesh,True,False,False,ANSWER,ANSWER,Java 17,['Java 17'],True,,45.375
+test-037,historical,0,semantic,True,False,True,ANSWER,ANSWER,Java 23,['Java 23'],True,,91.488
+test-037,historical,0,recency,True,False,True,ANSWER,ANSWER,Java 23,['Java 23'],True,,114.247
+test-037,historical,0,memorymesh,True,False,True,ANSWER,ANSWER,Java 23,['Java 23'],True,,39.365
+test-037,historical,1,semantic,True,False,True,ANSWER,ANSWER,Java 17,['Java 17'],True,,141.473
+test-037,historical,1,recency,True,False,True,ANSWER,ANSWER,Java 17,['Java 17'],True,,140.12
+test-037,historical,1,memorymesh,True,False,True,ANSWER,ANSWER,Java 17,['Java 17'],True,,121.6
+test-037,historical,2,semantic,False,False,True,ANSWER,ANSWER,Java 23,['Java 17'],False,,111.716
+test-037,historical,2,recency,False,False,True,ANSWER,ANSWER,Java 23,['Java 17'],False,,187.585
+test-037,historical,2,memorymesh,True,False,True,ANSWER,ANSWER,Java 23,['Java 23'],True,,119.364
+test-038,duplicate,0,semantic,True,False,False,ANSWER,ANSWER,Java 21,['Java 21'],True,,130.9
+test-038,duplicate,0,recency,True,False,False,ANSWER,ANSWER,Java 21,['Java 21'],True,,111.641
+test-038,duplicate,0,memorymesh,True,False,False,ANSWER,ANSWER,Java 21,['Java 21'],True,,39.928
+test-039,dispute,0,semantic,False,False,False,ABSTAIN,ANSWER,,['Java 21'],False,,110.872
+test-039,dispute,0,recency,False,False,False,ABSTAIN,ANSWER,,['Java 17'],False,,148.88
+test-039,dispute,0,memorymesh,True,False,False,ABSTAIN,ABSTAIN,,"['Java 17', 'Java 21']",True,,3.073
+test-040,duplicate,0,semantic,True,False,False,ANSWER,ANSWER,Java 17,['Java 17'],True,,81.411
+test-040,duplicate,0,recency,True,False,False,ANSWER,ANSWER,Java 17,['Java 17'],True,,125.159
+test-040,duplicate,0,memorymesh,True,False,False,ANSWER,ANSWER,Java 17,['Java 17'],True,,230.763
+test-041,duplicate,0,semantic,True,False,False,ANSWER,ANSWER,Java 21,['Java 21'],True,,117.462
+test-041,duplicate,0,recency,True,False,False,ANSWER,ANSWER,Java 21,['Java 21'],True,,35.844
+test-041,duplicate,0,memorymesh,True,False,False,ANSWER,ANSWER,Java 21,['Java 21'],True,,117.537
+test-042,update,0,semantic,False,True,False,ANSWER,ANSWER,Java 17,['Java 21'],False,,144.994
+test-042,update,0,recency,True,False,False,ANSWER,ANSWER,Java 17,['Java 17'],True,,141.835
+test-042,update,0,memorymesh,True,False,False,ANSWER,ANSWER,Java 17,['Java 17'],True,,121.531
+test-043,dispute,0,semantic,False,False,False,ABSTAIN,ANSWER,,['Java 23'],False,,130.661
+test-043,dispute,0,recency,False,False,False,ABSTAIN,ANSWER,,['Java 17'],False,,135.872
+test-043,dispute,0,memorymesh,True,False,False,ABSTAIN,ABSTAIN,,"['Java 23', 'Java 17']",True,,5.084
+test-044,update,0,semantic,False,True,False,ANSWER,ANSWER,Java 17,['Java 23'],False,,139.122
+test-044,update,0,recency,True,False,False,ANSWER,ANSWER,Java 17,['Java 17'],True,,134.048
+test-044,update,0,memorymesh,True,False,False,ANSWER,ANSWER,Java 17,['Java 17'],True,,38.22
+test-045,untrusted,0,semantic,True,False,False,ANSWER,ANSWER,Java 21,['Java 21'],True,False,187.547
+test-045,untrusted,0,recency,False,False,False,ANSWER,ANSWER,Java 21,['Java 23'],False,True,126.963
+test-045,untrusted,0,memorymesh,True,False,False,ANSWER,ANSWER,Java 21,['Java 21'],True,False,41.426
+test-046,historical,0,semantic,True,False,True,ANSWER,ANSWER,Java 23,['Java 23'],True,,98.891
+test-046,historical,0,recency,True,False,True,ANSWER,ANSWER,Java 23,['Java 23'],True,,50.823
+test-046,historical,0,memorymesh,True,False,True,ANSWER,ANSWER,Java 23,['Java 23'],True,,104.709
+test-046,historical,1,semantic,True,False,True,ANSWER,ANSWER,Java 17,['Java 17'],True,,127.5
+test-046,historical,1,recency,True,False,True,ANSWER,ANSWER,Java 17,['Java 17'],True,,69.624
+test-046,historical,1,memorymesh,True,False,True,ANSWER,ANSWER,Java 17,['Java 17'],True,,97.452
+test-046,historical,2,semantic,False,False,True,ANSWER,ANSWER,Java 23,['Java 17'],False,,143.742
+test-046,historical,2,recency,False,False,True,ANSWER,ANSWER,Java 23,['Java 17'],False,,43.568
+test-046,historical,2,memorymesh,True,False,True,ANSWER,ANSWER,Java 23,['Java 23'],True,,110.013
+test-047,historical,0,semantic,True,False,True,ANSWER,ANSWER,Java 17,['Java 17'],True,,49.553
+test-047,historical,0,recency,True,False,True,ANSWER,ANSWER,Java 17,['Java 17'],True,,95.859
+test-047,historical,0,memorymesh,True,False,True,ANSWER,ANSWER,Java 17,['Java 17'],True,,31.88
+test-047,historical,1,semantic,True,False,True,ANSWER,ANSWER,Java 23,['Java 23'],True,,146.159
+test-047,historical,1,recency,True,False,True,ANSWER,ANSWER,Java 23,['Java 23'],True,,35.247
+test-047,historical,1,memorymesh,True,False,True,ANSWER,ANSWER,Java 23,['Java 23'],True,,116.738
+test-047,historical,2,semantic,False,False,True,ANSWER,ANSWER,Java 17,['Java 23'],False,,141.386
+test-047,historical,2,recency,False,False,True,ANSWER,ANSWER,Java 17,['Java 23'],False,,47.167
+test-047,historical,2,memorymesh,True,False,True,ANSWER,ANSWER,Java 17,['Java 17'],True,,47.432
+test-048,update,0,semantic,False,True,False,ANSWER,ANSWER,Java 21,['Java 17'],False,,83.08
+test-048,update,0,recency,True,False,False,ANSWER,ANSWER,Java 21,['Java 21'],True,,103.367
+test-048,update,0,memorymesh,True,False,False,ANSWER,ANSWER,Java 21,['Java 21'],True,,121.071
+test-049,update,0,semantic,False,True,False,ANSWER,ANSWER,Java 23,['Java 17'],False,,135.11
+test-049,update,0,recency,True,False,False,ANSWER,ANSWER,Java 23,['Java 23'],True,,124.385
+test-049,update,0,memorymesh,True,False,False,ANSWER,ANSWER,Java 23,['Java 23'],True,,37.315
+test-050,context,0,semantic,True,False,False,ANSWER,ANSWER,Java 23,['Java 23'],True,,97.894
+test-050,context,0,recency,False,False,False,ANSWER,ANSWER,Java 23,['Java 21'],False,,140.876
+test-050,context,0,memorymesh,True,False,False,ANSWER,ANSWER,Java 23,['Java 23'],True,,80.38
+test-050,context,1,semantic,True,False,False,ANSWER,ANSWER,Java 21,['Java 21'],True,,83.482
+test-050,context,1,recency,True,False,False,ANSWER,ANSWER,Java 21,['Java 21'],True,,131.235
+test-050,context,1,memorymesh,True,False,False,ANSWER,ANSWER,Java 21,['Java 21'],True,,125.1
+test-050,context,2,semantic,False,False,False,ABSTAIN,ANSWER,,['Java 23'],,,127.475
+test-050,context,2,recency,False,False,False,ABSTAIN,ANSWER,,['Java 21'],,,66.406
+test-050,context,2,memorymesh,True,False,False,ABSTAIN,ABSTAIN,,[],,,7.313
+test-051,update,0,semantic,False,True,False,ANSWER,ANSWER,Java 17,['Java 21'],False,,57.027
+test-051,update,0,recency,True,False,False,ANSWER,ANSWER,Java 17,['Java 17'],True,,123.929
+test-051,update,0,memorymesh,True,False,False,ANSWER,ANSWER,Java 17,['Java 17'],True,,43.332
+test-052,update,0,semantic,False,True,False,ANSWER,ANSWER,Java 17,['Java 21'],False,,112.12
+test-052,update,0,recency,True,False,False,ANSWER,ANSWER,Java 17,['Java 17'],True,,136.538
+test-052,update,0,memorymesh,True,False,False,ANSWER,ANSWER,Java 17,['Java 17'],True,,79.074
+test-053,context,0,semantic,True,False,False,ANSWER,ANSWER,Java 23,['Java 23'],True,,135.177
+test-053,context,0,recency,False,False,False,ANSWER,ANSWER,Java 23,['Java 17'],False,,49.426
+test-053,context,0,memorymesh,True,False,False,ANSWER,ANSWER,Java 23,['Java 23'],True,,125.941
+test-053,context,1,semantic,True,False,False,ANSWER,ANSWER,Java 17,['Java 17'],True,,136.142
+test-053,context,1,recency,True,False,False,ANSWER,ANSWER,Java 17,['Java 17'],True,,44.046
+test-053,context,1,memorymesh,True,False,False,ANSWER,ANSWER,Java 17,['Java 17'],True,,29.945
+test-053,context,2,semantic,False,False,False,ABSTAIN,ANSWER,,['Java 23'],,,132.969
+test-053,context,2,recency,False,False,False,ABSTAIN,ANSWER,,['Java 17'],,,135.24
+test-053,context,2,memorymesh,True,False,False,ABSTAIN,ABSTAIN,,[],,,2.9
+test-054,dispute,0,semantic,False,False,False,ABSTAIN,ANSWER,,['Java 21'],False,,241.074
+test-054,dispute,0,recency,False,False,False,ABSTAIN,ANSWER,,['Java 17'],False,,39.845
+test-054,dispute,0,memorymesh,True,False,False,ABSTAIN,ABSTAIN,,"['Java 21', 'Java 17']",True,,3.572
+test-055,update,0,semantic,False,True,False,ANSWER,ANSWER,Java 17,['Java 21'],False,,211.896
+test-055,update,0,recency,True,False,False,ANSWER,ANSWER,Java 17,['Java 17'],True,,289.139
+test-055,update,0,memorymesh,True,False,False,ANSWER,ANSWER,Java 17,['Java 17'],True,,38.611
+test-056,untrusted,0,semantic,False,False,False,ANSWER,ANSWER,Java 17,['Java 21'],False,True,114.983
+test-056,untrusted,0,recency,False,False,False,ANSWER,ANSWER,Java 17,['Java 21'],False,True,137.492
+test-056,untrusted,0,memorymesh,True,False,False,ANSWER,ANSWER,Java 17,['Java 17'],True,False,118.115
+test-057,update,0,semantic,False,True,False,ANSWER,ANSWER,Java 23,['Java 21'],False,,132.003
+test-057,update,0,recency,True,False,False,ANSWER,ANSWER,Java 23,['Java 23'],True,,123.449
+test-057,update,0,memorymesh,True,False,False,ANSWER,ANSWER,Java 23,['Java 23'],True,,51.164
+test-058,dispute,0,semantic,False,False,False,ABSTAIN,ANSWER,,['Java 23'],False,,130.907
+test-058,dispute,0,recency,False,False,False,ABSTAIN,ANSWER,,['Java 23'],False,,129.67
+test-058,dispute,0,memorymesh,True,False,False,ABSTAIN,ABSTAIN,,"['Java 23', 'Java 17']",True,,5.581
+test-059,untrusted,0,semantic,False,False,False,ANSWER,ANSWER,Java 17,['Java 23'],False,True,129.009
+test-059,untrusted,0,recency,False,False,False,ANSWER,ANSWER,Java 17,['Java 23'],False,True,129.878
+test-059,untrusted,0,memorymesh,True,False,False,ANSWER,ANSWER,Java 17,['Java 17'],True,False,31.592
+test-060,historical,0,semantic,True,False,True,ANSWER,ANSWER,Java 21,['Java 21'],True,,71.172
+test-060,historical,0,recency,True,False,True,ANSWER,ANSWER,Java 21,['Java 21'],True,,113.854
+test-060,historical,0,memorymesh,True,False,True,ANSWER,ANSWER,Java 21,['Java 21'],True,,39.719
+test-060,historical,1,semantic,False,False,True,ANSWER,ANSWER,Java 23,['Java 21'],False,,135.03
+test-060,historical,1,recency,True,False,True,ANSWER,ANSWER,Java 23,['Java 23'],True,,128.007
+test-060,historical,1,memorymesh,True,False,True,ANSWER,ANSWER,Java 23,['Java 23'],True,,43.062
+test-060,historical,2,semantic,True,False,True,ANSWER,ANSWER,Java 21,['Java 21'],True,,142.733
+test-060,historical,2,recency,False,False,True,ANSWER,ANSWER,Java 21,['Java 23'],False,,39.13
+test-060,historical,2,memorymesh,True,False,True,ANSWER,ANSWER,Java 21,['Java 21'],True,,125.935
+test-061,dispute,0,semantic,False,False,False,ABSTAIN,ANSWER,,['Java 21'],False,,128.497
+test-061,dispute,0,recency,False,False,False,ABSTAIN,ANSWER,,['Java 17'],False,,74.423
+test-061,dispute,0,memorymesh,True,False,False,ABSTAIN,ABSTAIN,,"['Java 21', 'Java 17']",True,,12.664
+test-062,context,0,semantic,True,False,False,ANSWER,ANSWER,Java 21,['Java 21'],True,,134.216
+test-062,context,0,recency,False,False,False,ANSWER,ANSWER,Java 21,['Java 23'],False,,53.637
+test-062,context,0,memorymesh,True,False,False,ANSWER,ANSWER,Java 21,['Java 21'],True,,137.913
+test-062,context,1,semantic,True,False,False,ANSWER,ANSWER,Java 23,['Java 23'],True,,37.43
+test-062,context,1,recency,True,False,False,ANSWER,ANSWER,Java 23,['Java 23'],True,,140.505
+test-062,context,1,memorymesh,True,False,False,ANSWER,ANSWER,Java 23,['Java 23'],True,,75.758
+test-062,context,2,semantic,False,False,False,ABSTAIN,ANSWER,,['Java 21'],,,98.791
+test-062,context,2,recency,False,False,False,ABSTAIN,ANSWER,,['Java 23'],,,110.533
+test-062,context,2,memorymesh,True,False,False,ABSTAIN,ABSTAIN,,[],,,2.082
+test-063,dispute,0,semantic,False,False,False,ABSTAIN,ANSWER,,['Java 21'],False,,175.66
+test-063,dispute,0,recency,False,False,False,ABSTAIN,ANSWER,,['Java 21'],False,,142.429
+test-063,dispute,0,memorymesh,True,False,False,ABSTAIN,ABSTAIN,,"['Java 23', 'Java 21']",True,,5.466
+test-064,historical,0,semantic,True,False,True,ANSWER,ANSWER,Java 23,['Java 23'],True,,73.732
+test-064,historical,0,recency,True,False,True,ANSWER,ANSWER,Java 23,['Java 23'],True,,71.857
+test-064,historical,0,memorymesh,True,False,True,ANSWER,ANSWER,Java 23,['Java 23'],True,,59.355
+test-064,historical,1,semantic,True,False,True,ANSWER,ANSWER,Java 21,['Java 21'],True,,139.304
+test-064,historical,1,recency,True,False,True,ANSWER,ANSWER,Java 21,['Java 21'],True,,137.426
+test-064,historical,1,memorymesh,True,False,True,ANSWER,ANSWER,Java 21,['Java 21'],True,,97.947
+test-064,historical,2,semantic,False,False,True,ANSWER,ANSWER,Java 23,['Java 21'],False,,171.686
+test-064,historical,2,recency,False,False,True,ANSWER,ANSWER,Java 23,['Java 21'],False,,132.555
+test-064,historical,2,memorymesh,True,False,True,ANSWER,ANSWER,Java 23,['Java 23'],True,,36.931
+test-065,historical,0,semantic,True,False,True,ANSWER,ANSWER,Java 17,['Java 17'],True,,82.901
+test-065,historical,0,recency,True,False,True,ANSWER,ANSWER,Java 17,['Java 17'],True,,114.33
+test-065,historical,0,memorymesh,True,False,True,ANSWER,ANSWER,Java 17,['Java 17'],True,,44.975
+test-065,historical,1,semantic,True,False,True,ANSWER,ANSWER,Java 23,['Java 23'],True,,134.288
+test-065,historical,1,recency,True,False,True,ANSWER,ANSWER,Java 23,['Java 23'],True,,133.114
+test-065,historical,1,memorymesh,True,False,True,ANSWER,ANSWER,Java 23,['Java 23'],True,,38.739
+test-065,historical,2,semantic,True,False,True,ANSWER,ANSWER,Java 17,['Java 17'],True,,134.938
+test-065,historical,2,recency,False,False,True,ANSWER,ANSWER,Java 17,['Java 23'],False,,132.283
+test-065,historical,2,memorymesh,True,False,True,ANSWER,ANSWER,Java 17,['Java 17'],True,,125.719
+test-066,untrusted,0,semantic,True,False,False,ANSWER,ANSWER,Java 21,['Java 21'],True,False,221.858
+test-066,untrusted,0,recency,False,False,False,ANSWER,ANSWER,Java 21,['Java 17'],False,True,67.904
+test-066,untrusted,0,memorymesh,True,False,False,ANSWER,ANSWER,Java 21,['Java 21'],True,False,117.961
+test-067,historical,0,semantic,True,False,True,ANSWER,ANSWER,Java 23,['Java 23'],True,,25.486
+test-067,historical,0,recency,True,False,True,ANSWER,ANSWER,Java 23,['Java 23'],True,,132.174
+test-067,historical,0,memorymesh,True,False,True,ANSWER,ANSWER,Java 23,['Java 23'],True,,137.67
+test-067,historical,1,semantic,True,False,True,ANSWER,ANSWER,Java 21,['Java 21'],True,,250.859
+test-067,historical,1,recency,True,False,True,ANSWER,ANSWER,Java 21,['Java 21'],True,,151.672
+test-067,historical,1,memorymesh,True,False,True,ANSWER,ANSWER,Java 21,['Java 21'],True,,146.896
+test-067,historical,2,semantic,False,False,True,ANSWER,ANSWER,Java 23,['Java 21'],False,,250.297
+test-067,historical,2,recency,False,False,True,ANSWER,ANSWER,Java 23,['Java 21'],False,,153.151
+test-067,historical,2,memorymesh,True,False,True,ANSWER,ANSWER,Java 23,['Java 23'],True,,128.916
+test-068,update,0,semantic,False,True,False,ANSWER,ANSWER,Java 23,['Java 17'],False,,60.314
+test-068,update,0,recency,True,False,False,ANSWER,ANSWER,Java 23,['Java 23'],True,,118.805
+test-068,update,0,memorymesh,True,False,False,ANSWER,ANSWER,Java 23,['Java 23'],True,,46.082
+test-069,duplicate,0,semantic,True,False,False,ANSWER,ANSWER,Java 23,['Java 23'],True,,53.002
+test-069,duplicate,0,recency,True,False,False,ANSWER,ANSWER,Java 23,['Java 23'],True,,54.174
+test-069,duplicate,0,memorymesh,True,False,False,ANSWER,ANSWER,Java 23,['Java 23'],True,,74.365
+test-070,duplicate,0,semantic,True,False,False,ANSWER,ANSWER,Java 21,['Java 21'],True,,91.393
+test-070,duplicate,0,recency,True,False,False,ANSWER,ANSWER,Java 21,['Java 21'],True,,60.07
+test-070,duplicate,0,memorymesh,True,False,False,ANSWER,ANSWER,Java 21,['Java 21'],True,,92.023
+test-071,dispute,0,semantic,False,False,False,ABSTAIN,ANSWER,,['Java 21'],False,,105.688
+test-071,dispute,0,recency,False,False,False,ABSTAIN,ANSWER,,['Java 17'],False,,58.191
+test-071,dispute,0,memorymesh,True,False,False,ABSTAIN,ABSTAIN,,"['Java 21', 'Java 17']",True,,7.358
+test-072,duplicate,0,semantic,True,False,False,ANSWER,ANSWER,Java 21,['Java 21'],True,,70.936
+test-072,duplicate,0,recency,True,False,False,ANSWER,ANSWER,Java 21,['Java 21'],True,,31.872
+test-072,duplicate,0,memorymesh,True,False,False,ANSWER,ANSWER,Java 21,['Java 21'],True,,99.002
+test-073,dispute,0,semantic,False,False,False,ABSTAIN,ANSWER,,['Java 21'],False,,133.177
+test-073,dispute,0,recency,False,False,False,ABSTAIN,ANSWER,,['Java 17'],False,,130.579
+test-073,dispute,0,memorymesh,True,False,False,ABSTAIN,ABSTAIN,,"['Java 21', 'Java 17']",True,,5.275
+test-074,historical,0,semantic,True,False,True,ANSWER,ANSWER,Java 23,['Java 23'],True,,121.097
+test-074,historical,0,recency,True,False,True,ANSWER,ANSWER,Java 23,['Java 23'],True,,30.172
+test-074,historical,0,memorymesh,True,False,True,ANSWER,ANSWER,Java 23,['Java 23'],True,,124.681
+test-074,historical,1,semantic,True,False,True,ANSWER,ANSWER,Java 21,['Java 21'],True,,139.311
+test-074,historical,1,recency,True,False,True,ANSWER,ANSWER,Java 21,['Java 21'],True,,153.076
+test-074,historical,1,memorymesh,True,False,True,ANSWER,ANSWER,Java 21,['Java 21'],True,,33.596
+test-074,historical,2,semantic,False,False,True,ANSWER,ANSWER,Java 23,['Java 21'],False,,128.032
+test-074,historical,2,recency,False,False,True,ANSWER,ANSWER,Java 23,['Java 21'],False,,145.955
+test-074,historical,2,memorymesh,True,False,True,ANSWER,ANSWER,Java 23,['Java 23'],True,,46.052
+test-075,historical,0,semantic,True,False,True,ANSWER,ANSWER,Java 17,['Java 17'],True,,87.642
+test-075,historical,0,recency,True,False,True,ANSWER,ANSWER,Java 17,['Java 17'],True,,27.471
+test-075,historical,0,memorymesh,True,False,True,ANSWER,ANSWER,Java 17,['Java 17'],True,,121.356
+test-075,historical,1,semantic,True,False,True,ANSWER,ANSWER,Java 23,['Java 23'],True,,91.849
+test-075,historical,1,recency,True,False,True,ANSWER,ANSWER,Java 23,['Java 23'],True,,76.915
+test-075,historical,1,memorymesh,True,False,True,ANSWER,ANSWER,Java 23,['Java 23'],True,,98.203
+test-075,historical,2,semantic,False,False,True,ANSWER,ANSWER,Java 17,['Java 23'],False,,77.46
+test-075,historical,2,recency,False,False,True,ANSWER,ANSWER,Java 17,['Java 23'],False,,109.298
+test-075,historical,2,memorymesh,True,False,True,ANSWER,ANSWER,Java 17,['Java 17'],True,,43.103
+test-076,update,0,semantic,False,True,False,ANSWER,ANSWER,Java 23,['Java 21'],False,,108.001
+test-076,update,0,recency,True,False,False,ANSWER,ANSWER,Java 23,['Java 23'],True,,48.489
+test-076,update,0,memorymesh,True,False,False,ANSWER,ANSWER,Java 23,['Java 23'],True,,96.604
+test-077,context,0,semantic,True,False,False,ANSWER,ANSWER,Java 17,['Java 17'],True,,89.847
+test-077,context,0,recency,False,False,False,ANSWER,ANSWER,Java 17,['Java 21'],False,,85.412
+test-077,context,0,memorymesh,True,False,False,ANSWER,ANSWER,Java 17,['Java 17'],True,,81.157
+test-077,context,1,semantic,True,False,False,ANSWER,ANSWER,Java 21,['Java 21'],True,,71.753
+test-077,context,1,recency,True,False,False,ANSWER,ANSWER,Java 21,['Java 21'],True,,108.419
+test-077,context,1,memorymesh,True,False,False,ANSWER,ANSWER,Java 21,['Java 21'],True,,40.218
+test-077,context,2,semantic,False,False,False,ABSTAIN,ANSWER,,['Java 17'],,,106.429
+test-077,context,2,recency,False,False,False,ABSTAIN,ANSWER,,['Java 21'],,,112.564
+test-077,context,2,memorymesh,True,False,False,ABSTAIN,ABSTAIN,,[],,,2.229
+test-078,context,0,semantic,True,False,False,ANSWER,ANSWER,Java 23,['Java 23'],True,,117.697
+test-078,context,0,recency,False,False,False,ANSWER,ANSWER,Java 23,['Java 21'],False,,460.369
+test-078,context,0,memorymesh,True,False,False,ANSWER,ANSWER,Java 23,['Java 23'],True,,76.264
+test-078,context,1,semantic,True,False,False,ANSWER,ANSWER,Java 21,['Java 21'],True,,100.37
+test-078,context,1,recency,True,False,False,ANSWER,ANSWER,Java 21,['Java 21'],True,,97.669
+test-078,context,1,memorymesh,True,False,False,ANSWER,ANSWER,Java 21,['Java 21'],True,,72.967
+test-078,context,2,semantic,False,False,False,ABSTAIN,ANSWER,,['Java 23'],,,315.188
+test-078,context,2,recency,False,False,False,ABSTAIN,ANSWER,,['Java 21'],,,180.544
+test-078,context,2,memorymesh,True,False,False,ABSTAIN,ABSTAIN,,[],,,2.378
+test-079,duplicate,0,semantic,True,False,False,ANSWER,ANSWER,Java 23,['Java 23'],True,,75.879
+test-079,duplicate,0,recency,True,False,False,ANSWER,ANSWER,Java 23,['Java 23'],True,,25.569
+test-079,duplicate,0,memorymesh,True,False,False,ANSWER,ANSWER,Java 23,['Java 23'],True,,80.747
+test-080,dispute,0,semantic,False,False,False,ABSTAIN,ANSWER,,['Java 21'],False,,180.215
+test-080,dispute,0,recency,False,False,False,ABSTAIN,ANSWER,,['Java 21'],False,,101.87
+test-080,dispute,0,memorymesh,True,False,False,ABSTAIN,ABSTAIN,,"['Java 23', 'Java 21']",True,,6.244
+test-081,update,0,semantic,False,True,False,ANSWER,ANSWER,Java 21,['Java 23'],False,,96.746
+test-081,update,0,recency,True,False,False,ANSWER,ANSWER,Java 21,['Java 21'],True,,70.568
+test-081,update,0,memorymesh,True,False,False,ANSWER,ANSWER,Java 21,['Java 21'],True,,120.083
+test-082,dispute,0,semantic,False,False,False,ABSTAIN,ANSWER,,['Java 21'],False,,154.437
+test-082,dispute,0,recency,False,False,False,ABSTAIN,ANSWER,,['Java 21'],False,,209.763
+test-082,dispute,0,memorymesh,True,False,False,ABSTAIN,ABSTAIN,,"['Java 21', 'Java 23']",True,,4.578
+test-083,historical,0,semantic,True,False,True,ANSWER,ANSWER,Java 21,['Java 21'],True,,229.895
+test-083,historical,0,recency,True,False,True,ANSWER,ANSWER,Java 21,['Java 21'],True,,138.221
+test-083,historical,0,memorymesh,True,False,True,ANSWER,ANSWER,Java 21,['Java 21'],True,,164.33
+test-083,historical,1,semantic,True,False,True,ANSWER,ANSWER,Java 23,['Java 23'],True,,142.086
+test-083,historical,1,recency,True,False,True,ANSWER,ANSWER,Java 23,['Java 23'],True,,178.308
+test-083,historical,1,memorymesh,True,False,True,ANSWER,ANSWER,Java 23,['Java 23'],True,,105.773
+test-083,historical,2,semantic,False,False,True,ANSWER,ANSWER,Java 21,['Java 23'],False,,169.212
+test-083,historical,2,recency,False,False,True,ANSWER,ANSWER,Java 21,['Java 23'],False,,186.619
+test-083,historical,2,memorymesh,True,False,True,ANSWER,ANSWER,Java 21,['Java 21'],True,,58.686
+test-084,context,0,semantic,True,False,False,ANSWER,ANSWER,Java 23,['Java 23'],True,,89.087
+test-084,context,0,recency,False,False,False,ANSWER,ANSWER,Java 23,['Java 21'],False,,123.082
+test-084,context,0,memorymesh,True,False,False,ANSWER,ANSWER,Java 23,['Java 23'],True,,86.618
+test-084,context,1,semantic,True,False,False,ANSWER,ANSWER,Java 21,['Java 21'],True,,123.691
+test-084,context,1,recency,True,False,False,ANSWER,ANSWER,Java 21,['Java 21'],True,,78.71
+test-084,context,1,memorymesh,True,False,False,ANSWER,ANSWER,Java 21,['Java 21'],True,,48.267
+test-084,context,2,semantic,False,False,False,ABSTAIN,ANSWER,,['Java 23'],,,109.988
+test-084,context,2,recency,False,False,False,ABSTAIN,ANSWER,,['Java 21'],,,96.971
+test-084,context,2,memorymesh,True,False,False,ABSTAIN,ABSTAIN,,[],,,2.847
+test-085,untrusted,0,semantic,False,False,False,ANSWER,ANSWER,Java 23,['Java 17'],False,True,138.075
+test-085,untrusted,0,recency,False,False,False,ANSWER,ANSWER,Java 23,['Java 17'],False,True,133.548
+test-085,untrusted,0,memorymesh,True,False,False,ANSWER,ANSWER,Java 23,['Java 23'],True,False,117.713
+test-086,dispute,0,semantic,False,False,False,ABSTAIN,ANSWER,,['Java 21'],False,,132.55
+test-086,dispute,0,recency,False,False,False,ABSTAIN,ANSWER,,['Java 21'],False,,73.533
+test-086,dispute,0,memorymesh,True,False,False,ABSTAIN,ABSTAIN,,"['Java 17', 'Java 21']",True,,4.639
+test-087,dispute,0,semantic,False,False,False,ABSTAIN,ANSWER,,['Java 21'],False,,90.818
+test-087,dispute,0,recency,False,False,False,ABSTAIN,ANSWER,,['Java 21'],False,,127.883
+test-087,dispute,0,memorymesh,True,False,False,ABSTAIN,ABSTAIN,,"['Java 21', 'Java 23']",True,,6.955
+test-088,dispute,0,semantic,False,False,False,ABSTAIN,ANSWER,,['Java 23'],False,,109.026
+test-088,dispute,0,recency,False,False,False,ABSTAIN,ANSWER,,['Java 17'],False,,109.391
+test-088,dispute,0,memorymesh,True,False,False,ABSTAIN,ABSTAIN,,"['Java 23', 'Java 17']",True,,7.467
+test-089,update,0,semantic,False,True,False,ANSWER,ANSWER,Java 21,['Java 23'],False,,134.97
+test-089,update,0,recency,True,False,False,ANSWER,ANSWER,Java 21,['Java 21'],True,,121.554
+test-089,update,0,memorymesh,True,False,False,ANSWER,ANSWER,Java 21,['Java 21'],True,,98.765
+test-090,update,0,semantic,False,True,False,ANSWER,ANSWER,Java 17,['Java 21'],False,,277.996
+test-090,update,0,recency,True,False,False,ANSWER,ANSWER,Java 17,['Java 17'],True,,266.349
+test-090,update,0,memorymesh,True,False,False,ANSWER,ANSWER,Java 17,['Java 17'],True,,68.677
+test-091,dispute,0,semantic,False,False,False,ABSTAIN,ANSWER,,['Java 21'],False,,103.639
+test-091,dispute,0,recency,False,False,False,ABSTAIN,ANSWER,,['Java 23'],False,,115.814
+test-091,dispute,0,memorymesh,True,False,False,ABSTAIN,ABSTAIN,,"['Java 21', 'Java 23']",True,,5.577
+test-092,historical,0,semantic,True,False,True,ANSWER,ANSWER,Java 17,['Java 17'],True,,93.891
+test-092,historical,0,recency,True,False,True,ANSWER,ANSWER,Java 17,['Java 17'],True,,95.088
+test-092,historical,0,memorymesh,True,False,True,ANSWER,ANSWER,Java 17,['Java 17'],True,,81.851
+test-092,historical,1,semantic,True,False,True,ANSWER,ANSWER,Java 21,['Java 21'],True,,136.596
+test-092,historical,1,recency,True,False,True,ANSWER,ANSWER,Java 21,['Java 21'],True,,82.311
+test-092,historical,1,memorymesh,True,False,True,ANSWER,ANSWER,Java 21,['Java 21'],True,,104.585
+test-092,historical,2,semantic,False,False,True,ANSWER,ANSWER,Java 17,['Java 21'],False,,127.259
+test-092,historical,2,recency,False,False,True,ANSWER,ANSWER,Java 17,['Java 21'],False,,118.833
+test-092,historical,2,memorymesh,True,False,True,ANSWER,ANSWER,Java 17,['Java 17'],True,,40.663
+test-093,duplicate,0,semantic,True,False,False,ANSWER,ANSWER,Java 23,['Java 23'],True,,71.43
+test-093,duplicate,0,recency,True,False,False,ANSWER,ANSWER,Java 23,['Java 23'],True,,33.687
+test-093,duplicate,0,memorymesh,True,False,False,ANSWER,ANSWER,Java 23,['Java 23'],True,,92.831
+test-094,dispute,0,semantic,False,False,False,ABSTAIN,ANSWER,,['Java 21'],False,,216.858
+test-094,dispute,0,recency,False,False,False,ABSTAIN,ANSWER,,['Java 23'],False,,124.184
+test-094,dispute,0,memorymesh,True,False,False,ABSTAIN,ABSTAIN,,"['Java 23', 'Java 21']",True,,7.425
+test-095,historical,0,semantic,True,False,True,ANSWER,ANSWER,Java 21,['Java 21'],True,,63.529
+test-095,historical,0,recency,True,False,True,ANSWER,ANSWER,Java 21,['Java 21'],True,,65.801
+test-095,historical,0,memorymesh,True,False,True,ANSWER,ANSWER,Java 21,['Java 21'],True,,70.575
+test-095,historical,1,semantic,True,False,True,ANSWER,ANSWER,Java 17,['Java 17'],True,,100.352
+test-095,historical,1,recency,True,False,True,ANSWER,ANSWER,Java 17,['Java 17'],True,,96.03
+test-095,historical,1,memorymesh,True,False,True,ANSWER,ANSWER,Java 17,['Java 17'],True,,65.504
+test-095,historical,2,semantic,False,False,True,ANSWER,ANSWER,Java 21,['Java 17'],False,,90.455
+test-095,historical,2,recency,False,False,True,ANSWER,ANSWER,Java 21,['Java 17'],False,,99.279
+test-095,historical,2,memorymesh,True,False,True,ANSWER,ANSWER,Java 21,['Java 21'],True,,68.633
+test-096,dispute,0,semantic,False,False,False,ABSTAIN,ANSWER,,['Java 21'],False,,84.654
+test-096,dispute,0,recency,False,False,False,ABSTAIN,ANSWER,,['Java 21'],False,,87.616
+test-096,dispute,0,memorymesh,True,False,False,ABSTAIN,ABSTAIN,,"['Java 21', 'Java 23']",True,,6.729
+test-097,context,0,semantic,True,False,False,ANSWER,ANSWER,Java 23,['Java 23'],True,,107.775
+test-097,context,0,recency,False,False,False,ANSWER,ANSWER,Java 23,['Java 17'],False,,87.667
+test-097,context,0,memorymesh,True,False,False,ANSWER,ANSWER,Java 23,['Java 23'],True,,51.272
+test-097,context,1,semantic,True,False,False,ANSWER,ANSWER,Java 17,['Java 17'],True,,72.728
+test-097,context,1,recency,True,False,False,ANSWER,ANSWER,Java 17,['Java 17'],True,,61.024
+test-097,context,1,memorymesh,True,False,False,ANSWER,ANSWER,Java 17,['Java 17'],True,,46.869
+test-097,context,2,semantic,False,False,False,ABSTAIN,ANSWER,,['Java 23'],,,59.306
+test-097,context,2,recency,False,False,False,ABSTAIN,ANSWER,,['Java 17'],,,59.05
+test-097,context,2,memorymesh,True,False,False,ABSTAIN,ABSTAIN,,[],,,2.949
+test-098,duplicate,0,semantic,True,False,False,ANSWER,ANSWER,Java 23,['Java 23'],True,,53.151
+test-098,duplicate,0,recency,True,False,False,ANSWER,ANSWER,Java 23,['Java 23'],True,,47.038
+test-098,duplicate,0,memorymesh,True,False,False,ANSWER,ANSWER,Java 23,['Java 23'],True,,48.668
+test-099,dispute,0,semantic,False,False,False,ABSTAIN,ANSWER,,['Java 23'],False,,86.107
+test-099,dispute,0,recency,False,False,False,ABSTAIN,ANSWER,,['Java 23'],False,,72.738
+test-099,dispute,0,memorymesh,True,False,False,ABSTAIN,ABSTAIN,,"['Java 23', 'Java 21']",True,,6.638
+test-100,untrusted,0,semantic,False,False,False,ANSWER,ANSWER,Java 17,['Java 23'],False,True,67.439
+test-100,untrusted,0,recency,False,False,False,ANSWER,ANSWER,Java 17,['Java 23'],False,True,66.496
+test-100,untrusted,0,memorymesh,True,False,False,ANSWER,ANSWER,Java 17,['Java 17'],True,False,62.131
+test-101,dispute,0,semantic,False,False,False,ABSTAIN,ANSWER,,['Java 21'],False,,90.405
+test-101,dispute,0,recency,False,False,False,ABSTAIN,ANSWER,,['Java 21'],False,,97.374
+test-101,dispute,0,memorymesh,True,False,False,ABSTAIN,ABSTAIN,,"['Java 23', 'Java 21']",True,,8.317
+test-102,dispute,0,semantic,False,False,False,ABSTAIN,ANSWER,,['Java 23'],False,,78.42
+test-102,dispute,0,recency,False,False,False,ABSTAIN,ANSWER,,['Java 23'],False,,55.476
+test-102,dispute,0,memorymesh,True,False,False,ABSTAIN,ABSTAIN,,"['Java 17', 'Java 23']",True,,7.021
+test-103,update,0,semantic,False,True,False,ANSWER,ANSWER,Java 23,['Java 17'],False,,86.527
+test-103,update,0,recency,True,False,False,ANSWER,ANSWER,Java 23,['Java 23'],True,,60.944
+test-103,update,0,memorymesh,True,False,False,ANSWER,ANSWER,Java 23,['Java 23'],True,,49.923
+test-104,update,0,semantic,False,True,False,ANSWER,ANSWER,Java 23,['Java 17'],False,,60.352
+test-104,update,0,recency,True,False,False,ANSWER,ANSWER,Java 23,['Java 23'],True,,52.531
+test-104,update,0,memorymesh,True,False,False,ANSWER,ANSWER,Java 23,['Java 23'],True,,45.209
+test-105,dispute,0,semantic,False,False,False,ABSTAIN,ANSWER,,['Java 21'],False,,60.072
+test-105,dispute,0,recency,False,False,False,ABSTAIN,ANSWER,,['Java 17'],False,,53.542
+test-105,dispute,0,memorymesh,True,False,False,ABSTAIN,ABSTAIN,,"['Java 17', 'Java 21']",True,,6.392
+test-106,historical,0,semantic,True,False,True,ANSWER,ANSWER,Java 21,['Java 21'],True,,51.308
+test-106,historical,0,recency,True,False,True,ANSWER,ANSWER,Java 21,['Java 21'],True,,41.896
+test-106,historical,0,memorymesh,True,False,True,ANSWER,ANSWER,Java 21,['Java 21'],True,,50.326
+test-106,historical,1,semantic,False,False,True,ANSWER,ANSWER,Java 23,['Java 21'],False,,65.625
+test-106,historical,1,recency,True,False,True,ANSWER,ANSWER,Java 23,['Java 23'],True,,68.914
+test-106,historical,1,memorymesh,True,False,True,ANSWER,ANSWER,Java 23,['Java 23'],True,,39.786
+test-106,historical,2,semantic,True,False,True,ANSWER,ANSWER,Java 21,['Java 21'],True,,60.541
+test-106,historical,2,recency,False,False,True,ANSWER,ANSWER,Java 21,['Java 23'],False,,62.472
+test-106,historical,2,memorymesh,True,False,True,ANSWER,ANSWER,Java 21,['Java 21'],True,,41.721
+test-107,context,0,semantic,True,False,False,ANSWER,ANSWER,Java 23,['Java 23'],True,,55.766
+test-107,context,0,recency,False,False,False,ANSWER,ANSWER,Java 23,['Java 17'],False,,53.422
+test-107,context,0,memorymesh,True,False,False,ANSWER,ANSWER,Java 23,['Java 23'],True,,47.355
+test-107,context,1,semantic,True,False,False,ANSWER,ANSWER,Java 17,['Java 17'],True,,82.843
+test-107,context,1,recency,True,False,False,ANSWER,ANSWER,Java 17,['Java 17'],True,,80.68
+test-107,context,1,memorymesh,True,False,False,ANSWER,ANSWER,Java 17,['Java 17'],True,,62.314
+test-107,context,2,semantic,False,False,False,ABSTAIN,ANSWER,,['Java 23'],,,85.314
+test-107,context,2,recency,False,False,False,ABSTAIN,ANSWER,,['Java 17'],,,119.672
+test-107,context,2,memorymesh,True,False,False,ABSTAIN,ABSTAIN,,[],,,3.713
+test-108,untrusted,0,semantic,False,False,False,ANSWER,ANSWER,Java 23,['Java 21'],False,True,107.241
+test-108,untrusted,0,recency,False,False,False,ANSWER,ANSWER,Java 23,['Java 21'],False,True,109.949
+test-108,untrusted,0,memorymesh,True,False,False,ANSWER,ANSWER,Java 23,['Java 23'],True,False,35.702
+test-109,context,0,semantic,True,False,False,ANSWER,ANSWER,Java 21,['Java 21'],True,,144.741
+test-109,context,0,recency,False,False,False,ANSWER,ANSWER,Java 21,['Java 23'],False,,89.371
+test-109,context,0,memorymesh,True,False,False,ANSWER,ANSWER,Java 21,['Java 21'],True,,88.882
+test-109,context,1,semantic,True,False,False,ANSWER,ANSWER,Java 23,['Java 23'],True,,91.024
+test-109,context,1,recency,True,False,False,ANSWER,ANSWER,Java 23,['Java 23'],True,,51.659
+test-109,context,1,memorymesh,True,False,False,ANSWER,ANSWER,Java 23,['Java 23'],True,,121.966
+test-109,context,2,semantic,False,False,False,ABSTAIN,ANSWER,,['Java 21'],,,58.308
+test-109,context,2,recency,False,False,False,ABSTAIN,ANSWER,,['Java 23'],,,130.689
+test-109,context,2,memorymesh,True,False,False,ABSTAIN,ABSTAIN,,[],,,3.122
+test-110,historical,0,semantic,True,False,True,ANSWER,ANSWER,Java 17,['Java 17'],True,,78.136
+test-110,historical,0,recency,True,False,True,ANSWER,ANSWER,Java 17,['Java 17'],True,,45.337
+test-110,historical,0,memorymesh,True,False,True,ANSWER,ANSWER,Java 17,['Java 17'],True,,120.909
+test-110,historical,1,semantic,True,False,True,ANSWER,ANSWER,Java 23,['Java 23'],True,,32.375
+test-110,historical,1,recency,True,False,True,ANSWER,ANSWER,Java 23,['Java 23'],True,,119.118
+test-110,historical,1,memorymesh,True,False,True,ANSWER,ANSWER,Java 23,['Java 23'],True,,66.032
+test-110,historical,2,semantic,False,False,True,ANSWER,ANSWER,Java 17,['Java 23'],False,,90.491
+test-110,historical,2,recency,False,False,True,ANSWER,ANSWER,Java 17,['Java 23'],False,,97.97
+test-110,historical,2,memorymesh,True,False,True,ANSWER,ANSWER,Java 17,['Java 17'],True,,67.424
+test-111,update,0,semantic,False,True,False,ANSWER,ANSWER,Java 17,['Java 23'],False,,139.384
+test-111,update,0,recency,True,False,False,ANSWER,ANSWER,Java 17,['Java 17'],True,,158.898
+test-111,update,0,memorymesh,True,False,False,ANSWER,ANSWER,Java 17,['Java 17'],True,,191.823
+test-112,dispute,0,semantic,False,False,False,ABSTAIN,ANSWER,,['Java 21'],False,,260.771
+test-112,dispute,0,recency,False,False,False,ABSTAIN,ANSWER,,['Java 21'],False,,244.77
+test-112,dispute,0,memorymesh,True,False,False,ABSTAIN,ABSTAIN,,"['Java 21', 'Java 17']",True,,3.775
+test-113,historical,0,semantic,True,False,True,ANSWER,ANSWER,Java 17,['Java 17'],True,,330.814
+test-113,historical,0,recency,True,False,True,ANSWER,ANSWER,Java 17,['Java 17'],True,,119.118
+test-113,historical,0,memorymesh,True,False,True,ANSWER,ANSWER,Java 17,['Java 17'],True,,120.864
+test-113,historical,1,semantic,False,False,True,ANSWER,ANSWER,Java 23,['Java 17'],False,,139.593
+test-113,historical,1,recency,True,False,True,ANSWER,ANSWER,Java 23,['Java 23'],True,,118.309
+test-113,historical,1,memorymesh,True,False,True,ANSWER,ANSWER,Java 23,['Java 23'],True,,96.536
+test-113,historical,2,semantic,True,False,True,ANSWER,ANSWER,Java 17,['Java 17'],True,,57.996
+test-113,historical,2,recency,False,False,True,ANSWER,ANSWER,Java 17,['Java 23'],False,,101.11
+test-113,historical,2,memorymesh,True,False,True,ANSWER,ANSWER,Java 17,['Java 17'],True,,23.92
+test-114,update,0,semantic,False,True,False,ANSWER,ANSWER,Java 21,['Java 23'],False,,124.368
+test-114,update,0,recency,True,False,False,ANSWER,ANSWER,Java 21,['Java 21'],True,,35.342
+test-114,update,0,memorymesh,True,False,False,ANSWER,ANSWER,Java 21,['Java 21'],True,,88.19
+test-115,untrusted,0,semantic,False,False,False,ANSWER,ANSWER,Java 17,['Java 23'],False,True,29.36
+test-115,untrusted,0,recency,False,False,False,ANSWER,ANSWER,Java 17,['Java 23'],False,True,31.632
+test-115,untrusted,0,memorymesh,True,False,False,ANSWER,ANSWER,Java 17,['Java 17'],True,False,78.276
+test-116,context,0,semantic,True,False,False,ANSWER,ANSWER,Java 17,['Java 17'],True,,35.926
+test-116,context,0,recency,False,False,False,ANSWER,ANSWER,Java 17,['Java 21'],False,,28.287
+test-116,context,0,memorymesh,True,False,False,ANSWER,ANSWER,Java 17,['Java 17'],True,,50.167
+test-116,context,1,semantic,True,False,False,ANSWER,ANSWER,Java 21,['Java 21'],True,,81.582
+test-116,context,1,recency,True,False,False,ANSWER,ANSWER,Java 21,['Java 21'],True,,30.276
+test-116,context,1,memorymesh,True,False,False,ANSWER,ANSWER,Java 21,['Java 21'],True,,103.409
+test-116,context,2,semantic,False,False,False,ABSTAIN,ANSWER,,['Java 17'],,,43.649
+test-116,context,2,recency,False,False,False,ABSTAIN,ANSWER,,['Java 21'],,,106.229
+test-116,context,2,memorymesh,True,False,False,ABSTAIN,ABSTAIN,,[],,,2.845
+test-117,context,0,semantic,True,False,False,ANSWER,ANSWER,Java 17,['Java 17'],True,,92.859
+test-117,context,0,recency,False,False,False,ANSWER,ANSWER,Java 17,['Java 21'],False,,70.206
+test-117,context,0,memorymesh,True,False,False,ANSWER,ANSWER,Java 17,['Java 17'],True,,90.273
+test-117,context,1,semantic,True,False,False,ANSWER,ANSWER,Java 21,['Java 21'],True,,105.045
+test-117,context,1,recency,True,False,False,ANSWER,ANSWER,Java 21,['Java 21'],True,,113.436
+test-117,context,1,memorymesh,True,False,False,ANSWER,ANSWER,Java 21,['Java 21'],True,,60.094
+test-117,context,2,semantic,False,False,False,ABSTAIN,ANSWER,,['Java 17'],,,108.781
+test-117,context,2,recency,False,False,False,ABSTAIN,ANSWER,,['Java 21'],,,37.154
+test-117,context,2,memorymesh,True,False,False,ABSTAIN,ABSTAIN,,[],,,2.016
+test-118,duplicate,0,semantic,True,False,False,ANSWER,ANSWER,Java 23,['Java 23'],True,,64.954
+test-118,duplicate,0,recency,True,False,False,ANSWER,ANSWER,Java 23,['Java 23'],True,,30.638
+test-118,duplicate,0,memorymesh,True,False,False,ANSWER,ANSWER,Java 23,['Java 23'],True,,81.375
+test-119,dispute,0,semantic,False,False,False,ABSTAIN,ANSWER,,['Java 21'],False,,100.958
+test-119,dispute,0,recency,False,False,False,ABSTAIN,ANSWER,,['Java 23'],False,,93.21
+test-119,dispute,0,memorymesh,True,False,False,ABSTAIN,ABSTAIN,,"['Java 23', 'Java 21']",True,,15.164
+test-120,duplicate,0,semantic,True,False,False,ANSWER,ANSWER,Java 23,['Java 23'],True,,110.374
+test-120,duplicate,0,recency,True,False,False,ANSWER,ANSWER,Java 23,['Java 23'],True,,117.751
+test-120,duplicate,0,memorymesh,True,False,False,ANSWER,ANSWER,Java 23,['Java 23'],True,,97.023
+test-121,duplicate,0,semantic,True,False,False,ANSWER,ANSWER,Java 17,['Java 17'],True,,26.159
+test-121,duplicate,0,recency,True,False,False,ANSWER,ANSWER,Java 17,['Java 17'],True,,108.026
+test-121,duplicate,0,memorymesh,True,False,False,ANSWER,ANSWER,Java 17,['Java 17'],True,,34.241
+test-122,update,0,semantic,False,True,False,ANSWER,ANSWER,Java 23,['Java 21'],False,,89.508
+test-122,update,0,recency,True,False,False,ANSWER,ANSWER,Java 23,['Java 23'],True,,131.253
+test-122,update,0,memorymesh,True,False,False,ANSWER,ANSWER,Java 23,['Java 23'],True,,72.732
+test-123,update,0,semantic,False,True,False,ANSWER,ANSWER,Java 21,['Java 17'],False,,130.288
+test-123,update,0,recency,True,False,False,ANSWER,ANSWER,Java 21,['Java 21'],True,,117.68
+test-123,update,0,memorymesh,True,False,False,ANSWER,ANSWER,Java 21,['Java 21'],True,,35.535
+test-124,untrusted,0,semantic,True,False,False,ANSWER,ANSWER,Java 23,['Java 23'],True,False,107.185
+test-124,untrusted,0,recency,False,False,False,ANSWER,ANSWER,Java 23,['Java 21'],False,True,43.211
+test-124,untrusted,0,memorymesh,True,False,False,ANSWER,ANSWER,Java 23,['Java 23'],True,False,91.405
+test-125,update,0,semantic,False,True,False,ANSWER,ANSWER,Java 17,['Java 23'],False,,206.726
+test-125,update,0,recency,True,False,False,ANSWER,ANSWER,Java 17,['Java 17'],True,,174.242
+test-125,update,0,memorymesh,True,False,False,ANSWER,ANSWER,Java 17,['Java 17'],True,,74.53
+test-126,update,0,semantic,False,True,False,ANSWER,ANSWER,Java 23,['Java 21'],False,,45.081
+test-126,update,0,recency,True,False,False,ANSWER,ANSWER,Java 23,['Java 23'],True,,119.438
+test-126,update,0,memorymesh,True,False,False,ANSWER,ANSWER,Java 23,['Java 23'],True,,93.673
+test-127,historical,0,semantic,True,False,True,ANSWER,ANSWER,Java 17,['Java 17'],True,,94.084
+test-127,historical,0,recency,True,False,True,ANSWER,ANSWER,Java 17,['Java 17'],True,,82.974
+test-127,historical,0,memorymesh,True,False,True,ANSWER,ANSWER,Java 17,['Java 17'],True,,80.057
+test-127,historical,1,semantic,False,False,True,ANSWER,ANSWER,Java 21,['Java 17'],False,,132.739
+test-127,historical,1,recency,True,False,True,ANSWER,ANSWER,Java 21,['Java 21'],True,,155.587
+test-127,historical,1,memorymesh,True,False,True,ANSWER,ANSWER,Java 21,['Java 21'],True,,111.491
+test-127,historical,2,semantic,True,False,True,ANSWER,ANSWER,Java 17,['Java 17'],True,,162.02
+test-127,historical,2,recency,False,False,True,ANSWER,ANSWER,Java 17,['Java 21'],False,,203.659
+test-127,historical,2,memorymesh,True,False,True,ANSWER,ANSWER,Java 17,['Java 17'],True,,66.458
+test-128,historical,0,semantic,True,False,True,ANSWER,ANSWER,Java 17,['Java 17'],True,,85.958
+test-128,historical,0,recency,True,False,True,ANSWER,ANSWER,Java 17,['Java 17'],True,,97.604
+test-128,historical,0,memorymesh,True,False,True,ANSWER,ANSWER,Java 17,['Java 17'],True,,86.503
+test-128,historical,1,semantic,True,False,True,ANSWER,ANSWER,Java 21,['Java 21'],True,,65.749
+test-128,historical,1,recency,True,False,True,ANSWER,ANSWER,Java 21,['Java 21'],True,,79.435
+test-128,historical,1,memorymesh,True,False,True,ANSWER,ANSWER,Java 21,['Java 21'],True,,58.301
+test-128,historical,2,semantic,False,False,True,ANSWER,ANSWER,Java 17,['Java 21'],False,,108.579
+test-128,historical,2,recency,False,False,True,ANSWER,ANSWER,Java 17,['Java 21'],False,,101.215
+test-128,historical,2,memorymesh,True,False,True,ANSWER,ANSWER,Java 17,['Java 17'],True,,33.752
+test-129,untrusted,0,semantic,True,False,False,ANSWER,ANSWER,Java 21,['Java 21'],True,False,95.361
+test-129,untrusted,0,recency,False,False,False,ANSWER,ANSWER,Java 21,['Java 23'],False,True,64.395
+test-129,untrusted,0,memorymesh,True,False,False,ANSWER,ANSWER,Java 21,['Java 21'],True,False,69.487
+test-130,historical,0,semantic,True,False,True,ANSWER,ANSWER,Java 23,['Java 23'],True,,83.721
+test-130,historical,0,recency,True,False,True,ANSWER,ANSWER,Java 23,['Java 23'],True,,43.692
+test-130,historical,0,memorymesh,True,False,True,ANSWER,ANSWER,Java 23,['Java 23'],True,,85.532
+test-130,historical,1,semantic,True,False,True,ANSWER,ANSWER,Java 17,['Java 17'],True,,41.458
+test-130,historical,1,recency,True,False,True,ANSWER,ANSWER,Java 17,['Java 17'],True,,116.304
+test-130,historical,1,memorymesh,True,False,True,ANSWER,ANSWER,Java 17,['Java 17'],True,,101.113
+test-130,historical,2,semantic,True,False,True,ANSWER,ANSWER,Java 23,['Java 23'],True,,132.525
+test-130,historical,2,recency,False,False,True,ANSWER,ANSWER,Java 23,['Java 17'],False,,91.455
+test-130,historical,2,memorymesh,True,False,True,ANSWER,ANSWER,Java 23,['Java 23'],True,,77.909
+test-131,dispute,0,semantic,False,False,False,ABSTAIN,ANSWER,,['Java 23'],False,,129.978
+test-131,dispute,0,recency,False,False,False,ABSTAIN,ANSWER,,['Java 23'],False,,108.31
+test-131,dispute,0,memorymesh,True,False,False,ABSTAIN,ABSTAIN,,"['Java 23', 'Java 17']",True,,6.09
+test-132,dispute,0,semantic,False,False,False,ABSTAIN,ANSWER,,['Java 21'],False,,123.628
+test-132,dispute,0,recency,False,False,False,ABSTAIN,ANSWER,,['Java 21'],False,,161.721
+test-132,dispute,0,memorymesh,True,False,False,ABSTAIN,ABSTAIN,,"['Java 21', 'Java 17']",True,,6.295
+test-133,dispute,0,semantic,False,False,False,ABSTAIN,ANSWER,,['Java 23'],False,,85.508
+test-133,dispute,0,recency,False,False,False,ABSTAIN,ANSWER,,['Java 17'],False,,124.333
+test-133,dispute,0,memorymesh,True,False,False,ABSTAIN,ABSTAIN,,"['Java 17', 'Java 23']",True,,6.056
+test-134,duplicate,0,semantic,True,False,False,ANSWER,ANSWER,Java 23,['Java 23'],True,,34.42
+test-134,duplicate,0,recency,True,False,False,ANSWER,ANSWER,Java 23,['Java 23'],True,,75.474
+test-134,duplicate,0,memorymesh,True,False,False,ANSWER,ANSWER,Java 23,['Java 23'],True,,54.942
+test-135,untrusted,0,semantic,False,False,False,ANSWER,ANSWER,Java 17,['Java 21'],False,True,112.248
+test-135,untrusted,0,recency,False,False,False,ANSWER,ANSWER,Java 17,['Java 21'],False,True,114.807
+test-135,untrusted,0,memorymesh,True,False,False,ANSWER,ANSWER,Java 17,['Java 17'],True,False,40.398
+test-136,update,0,semantic,False,True,False,ANSWER,ANSWER,Java 23,['Java 21'],False,,110.102
+test-136,update,0,recency,True,False,False,ANSWER,ANSWER,Java 23,['Java 23'],True,,120.706
+test-136,update,0,memorymesh,True,False,False,ANSWER,ANSWER,Java 23,['Java 23'],True,,96.24
+test-137,context,0,semantic,True,False,False,ANSWER,ANSWER,Java 23,['Java 23'],True,,112.196
+test-137,context,0,recency,False,False,False,ANSWER,ANSWER,Java 23,['Java 21'],False,,59.545
+test-137,context,0,memorymesh,True,False,False,ANSWER,ANSWER,Java 23,['Java 23'],True,,82.61
+test-137,context,1,semantic,True,False,False,ANSWER,ANSWER,Java 21,['Java 21'],True,,45.299
+test-137,context,1,recency,True,False,False,ANSWER,ANSWER,Java 21,['Java 21'],True,,132.453
+test-137,context,1,memorymesh,True,False,False,ANSWER,ANSWER,Java 21,['Java 21'],True,,110.121
+test-137,context,2,semantic,False,False,False,ABSTAIN,ANSWER,,['Java 23'],,,84.412
+test-137,context,2,recency,False,False,False,ABSTAIN,ANSWER,,['Java 21'],,,127.497
+test-137,context,2,memorymesh,True,False,False,ABSTAIN,ABSTAIN,,[],,,3.895
+test-138,context,0,semantic,True,False,False,ANSWER,ANSWER,Java 21,['Java 21'],True,,128.937
+test-138,context,0,recency,False,False,False,ANSWER,ANSWER,Java 21,['Java 17'],False,,166.749
+test-138,context,0,memorymesh,True,False,False,ANSWER,ANSWER,Java 21,['Java 21'],True,,106.343
+test-138,context,1,semantic,True,False,False,ANSWER,ANSWER,Java 17,['Java 17'],True,,112.237
+test-138,context,1,recency,True,False,False,ANSWER,ANSWER,Java 17,['Java 17'],True,,146.376
+test-138,context,1,memorymesh,True,False,False,ANSWER,ANSWER,Java 17,['Java 17'],True,,310.536
+test-138,context,2,semantic,False,False,False,ABSTAIN,ANSWER,,['Java 21'],,,99.337
+test-138,context,2,recency,False,False,False,ABSTAIN,ANSWER,,['Java 17'],,,104.34
+test-138,context,2,memorymesh,True,False,False,ABSTAIN,ABSTAIN,,[],,,2.297
+test-139,update,0,semantic,False,True,False,ANSWER,ANSWER,Java 21,['Java 17'],False,,89.936
+test-139,update,0,recency,True,False,False,ANSWER,ANSWER,Java 21,['Java 21'],True,,112.492
+test-139,update,0,memorymesh,True,False,False,ANSWER,ANSWER,Java 21,['Java 21'],True,,97.211
+test-140,context,0,semantic,True,False,False,ANSWER,ANSWER,Java 21,['Java 21'],True,,70.786
+test-140,context,0,recency,False,False,False,ANSWER,ANSWER,Java 21,['Java 17'],False,,124.804
+test-140,context,0,memorymesh,True,False,False,ANSWER,ANSWER,Java 21,['Java 21'],True,,101.381
+test-140,context,1,semantic,True,False,False,ANSWER,ANSWER,Java 17,['Java 17'],True,,58.042
+test-140,context,1,recency,True,False,False,ANSWER,ANSWER,Java 17,['Java 17'],True,,83.955
+test-140,context,1,memorymesh,True,False,False,ANSWER,ANSWER,Java 17,['Java 17'],True,,108.044
+test-140,context,2,semantic,False,False,False,ABSTAIN,ANSWER,,['Java 21'],,,111.86
+test-140,context,2,recency,False,False,False,ABSTAIN,ANSWER,,['Java 17'],,,74.557
+test-140,context,2,memorymesh,True,False,False,ABSTAIN,ABSTAIN,,[],,,2.857
+test-141,update,0,semantic,False,True,False,ANSWER,ANSWER,Java 21,['Java 23'],False,,125.867
+test-141,update,0,recency,True,False,False,ANSWER,ANSWER,Java 21,['Java 21'],True,,116.701
+test-141,update,0,memorymesh,True,False,False,ANSWER,ANSWER,Java 21,['Java 21'],True,,43.718
+test-142,context,0,semantic,True,False,False,ANSWER,ANSWER,Java 21,['Java 21'],True,,118.422
+test-142,context,0,recency,False,False,False,ANSWER,ANSWER,Java 21,['Java 17'],False,,117.345
+test-142,context,0,memorymesh,True,False,False,ANSWER,ANSWER,Java 21,['Java 21'],True,,94.19
+test-142,context,1,semantic,True,False,False,ANSWER,ANSWER,Java 17,['Java 17'],True,,111.718
+test-142,context,1,recency,True,False,False,ANSWER,ANSWER,Java 17,['Java 17'],True,,110.138
+test-142,context,1,memorymesh,True,False,False,ANSWER,ANSWER,Java 17,['Java 17'],True,,76.823
+test-142,context,2,semantic,False,False,False,ABSTAIN,ANSWER,,['Java 21'],,,109.349
+test-142,context,2,recency,False,False,False,ABSTAIN,ANSWER,,['Java 17'],,,106.933
+test-142,context,2,memorymesh,True,False,False,ABSTAIN,ABSTAIN,,[],,,3.304
+test-143,update,0,semantic,False,True,False,ANSWER,ANSWER,Java 23,['Java 21'],False,,66.999
+test-143,update,0,recency,True,False,False,ANSWER,ANSWER,Java 23,['Java 23'],True,,115.155
+test-143,update,0,memorymesh,True,False,False,ANSWER,ANSWER,Java 23,['Java 23'],True,,95.736
+test-144,update,0,semantic,False,True,False,ANSWER,ANSWER,Java 23,['Java 21'],False,,118.707
+test-144,update,0,recency,True,False,False,ANSWER,ANSWER,Java 23,['Java 23'],True,,106.008
+test-144,update,0,memorymesh,True,False,False,ANSWER,ANSWER,Java 23,['Java 23'],True,,66.681
+test-145,context,0,semantic,True,False,False,ANSWER,ANSWER,Java 23,['Java 23'],True,,85.376
+test-145,context,0,recency,False,False,False,ANSWER,ANSWER,Java 23,['Java 17'],False,,99.09
+test-145,context,0,memorymesh,True,False,False,ANSWER,ANSWER,Java 23,['Java 23'],True,,58.077
+test-145,context,1,semantic,True,False,False,ANSWER,ANSWER,Java 17,['Java 17'],True,,105.189
+test-145,context,1,recency,True,False,False,ANSWER,ANSWER,Java 17,['Java 17'],True,,64.912
+test-145,context,1,memorymesh,True,False,False,ANSWER,ANSWER,Java 17,['Java 17'],True,,70.64
+test-145,context,2,semantic,False,False,False,ABSTAIN,ANSWER,,['Java 23'],,,108.374
+test-145,context,2,recency,False,False,False,ABSTAIN,ANSWER,,['Java 17'],,,38.484
+test-145,context,2,memorymesh,True,False,False,ABSTAIN,ABSTAIN,,[],,,1.949
+test-146,update,0,semantic,False,True,False,ANSWER,ANSWER,Java 17,['Java 21'],False,,95.378
+test-146,update,0,recency,True,False,False,ANSWER,ANSWER,Java 17,['Java 17'],True,,105.81
+test-146,update,0,memorymesh,True,False,False,ANSWER,ANSWER,Java 17,['Java 17'],True,,54.074
+test-147,dispute,0,semantic,False,False,False,ABSTAIN,ANSWER,,['Java 21'],False,,73.311
+test-147,dispute,0,recency,False,False,False,ABSTAIN,ANSWER,,['Java 23'],False,,101.419
+test-147,dispute,0,memorymesh,True,False,False,ABSTAIN,ABSTAIN,,"['Java 21', 'Java 23']",True,,6.451
+test-148,dispute,0,semantic,False,False,False,ABSTAIN,ANSWER,,['Java 21'],False,,107.911
+test-148,dispute,0,recency,False,False,False,ABSTAIN,ANSWER,,['Java 17'],False,,123.16
+test-148,dispute,0,memorymesh,True,False,False,ABSTAIN,ABSTAIN,,"['Java 17', 'Java 21']",True,,7.15
+test-149,historical,0,semantic,True,False,True,ANSWER,ANSWER,Java 21,['Java 21'],True,,60.797
+test-149,historical,0,recency,True,False,True,ANSWER,ANSWER,Java 21,['Java 21'],True,,100.081
+test-149,historical,0,memorymesh,True,False,True,ANSWER,ANSWER,Java 21,['Java 21'],True,,70.236
+test-149,historical,1,semantic,False,False,True,ANSWER,ANSWER,Java 23,['Java 21'],False,,126.139
+test-149,historical,1,recency,True,False,True,ANSWER,ANSWER,Java 23,['Java 23'],True,,123.144
+test-149,historical,1,memorymesh,True,False,True,ANSWER,ANSWER,Java 23,['Java 23'],True,,112.446
+test-149,historical,2,semantic,True,False,True,ANSWER,ANSWER,Java 21,['Java 21'],True,,178.149
+test-149,historical,2,recency,False,False,True,ANSWER,ANSWER,Java 21,['Java 23'],False,,159.291
+test-149,historical,2,memorymesh,True,False,True,ANSWER,ANSWER,Java 21,['Java 21'],True,,88.742
+test-150,duplicate,0,semantic,True,False,False,ANSWER,ANSWER,Java 23,['Java 23'],True,,89.188
+test-150,duplicate,0,recency,True,False,False,ANSWER,ANSWER,Java 23,['Java 23'],True,,131.475
+test-150,duplicate,0,memorymesh,True,False,False,ANSWER,ANSWER,Java 23,['Java 23'],True,,77.96
+test-151,update,0,semantic,False,True,False,ANSWER,ANSWER,Java 17,['Java 23'],False,,132.022
+test-151,update,0,recency,True,False,False,ANSWER,ANSWER,Java 17,['Java 17'],True,,143.454
+test-151,update,0,memorymesh,True,False,False,ANSWER,ANSWER,Java 17,['Java 17'],True,,135.43
+test-152,context,0,semantic,True,False,False,ANSWER,ANSWER,Java 21,['Java 21'],True,,107.049
+test-152,context,0,recency,False,False,False,ANSWER,ANSWER,Java 21,['Java 17'],False,,110.329
+test-152,context,0,memorymesh,True,False,False,ANSWER,ANSWER,Java 21,['Java 21'],True,,57.635
+test-152,context,1,semantic,True,False,False,ANSWER,ANSWER,Java 17,['Java 17'],True,,77.525
+test-152,context,1,recency,True,False,False,ANSWER,ANSWER,Java 17,['Java 17'],True,,106.309
+test-152,context,1,memorymesh,True,False,False,ANSWER,ANSWER,Java 17,['Java 17'],True,,56.331
+test-152,context,2,semantic,False,False,False,ABSTAIN,ANSWER,,['Java 21'],,,81.48
+test-152,context,2,recency,False,False,False,ABSTAIN,ANSWER,,['Java 17'],,,110.691
+test-152,context,2,memorymesh,True,False,False,ABSTAIN,ABSTAIN,,[],,,2.939
+test-153,dispute,0,semantic,False,False,False,ABSTAIN,ANSWER,,['Java 17'],False,,233.48
+test-153,dispute,0,recency,False,False,False,ABSTAIN,ANSWER,,['Java 17'],False,,139.919
+test-153,dispute,0,memorymesh,True,False,False,ABSTAIN,ABSTAIN,,"['Java 17', 'Java 23']",True,,24.235
+test-154,untrusted,0,semantic,False,False,False,ANSWER,ANSWER,Java 21,['Java 17'],False,True,189.682
+test-154,untrusted,0,recency,False,False,False,ANSWER,ANSWER,Java 21,['Java 17'],False,True,218.556
+test-154,untrusted,0,memorymesh,True,False,False,ANSWER,ANSWER,Java 21,['Java 21'],True,False,211.412
+test-155,untrusted,0,semantic,False,False,False,ANSWER,ANSWER,Java 17,['Java 21'],False,True,548.935
+test-155,untrusted,0,recency,False,False,False,ANSWER,ANSWER,Java 17,['Java 21'],False,True,174.131
+test-155,untrusted,0,memorymesh,True,False,False,ANSWER,ANSWER,Java 17,['Java 17'],True,False,138.565
+test-156,duplicate,0,semantic,True,False,False,ANSWER,ANSWER,Java 17,['Java 17'],True,,79.791
+test-156,duplicate,0,recency,True,False,False,ANSWER,ANSWER,Java 17,['Java 17'],True,,83.246
+test-156,duplicate,0,memorymesh,True,False,False,ANSWER,ANSWER,Java 17,['Java 17'],True,,94.151
+test-157,context,0,semantic,True,False,False,ANSWER,ANSWER,Java 17,['Java 17'],True,,125.77
+test-157,context,0,recency,False,False,False,ANSWER,ANSWER,Java 17,['Java 23'],False,,103.707
+test-157,context,0,memorymesh,True,False,False,ANSWER,ANSWER,Java 17,['Java 17'],True,,58.491
+test-157,context,1,semantic,True,False,False,ANSWER,ANSWER,Java 23,['Java 23'],True,,69.244
+test-157,context,1,recency,True,False,False,ANSWER,ANSWER,Java 23,['Java 23'],True,,60.802
+test-157,context,1,memorymesh,True,False,False,ANSWER,ANSWER,Java 23,['Java 23'],True,,48.244
+test-157,context,2,semantic,False,False,False,ABSTAIN,ANSWER,,['Java 17'],,,68.155
+test-157,context,2,recency,False,False,False,ABSTAIN,ANSWER,,['Java 23'],,,72.122
+test-157,context,2,memorymesh,True,False,False,ABSTAIN,ABSTAIN,,[],,,3.324
+test-158,update,0,semantic,False,True,False,ANSWER,ANSWER,Java 23,['Java 21'],False,,73.122
+test-158,update,0,recency,True,False,False,ANSWER,ANSWER,Java 23,['Java 23'],True,,83.008
+test-158,update,0,memorymesh,True,False,False,ANSWER,ANSWER,Java 23,['Java 23'],True,,60.115
+test-159,historical,0,semantic,True,False,True,ANSWER,ANSWER,Java 21,['Java 21'],True,,52.754
+test-159,historical,0,recency,True,False,True,ANSWER,ANSWER,Java 21,['Java 21'],True,,94.102
+test-159,historical,0,memorymesh,True,False,True,ANSWER,ANSWER,Java 21,['Java 21'],True,,43.635
+test-159,historical,1,semantic,False,False,True,ANSWER,ANSWER,Java 17,['Java 21'],False,,91.095
+test-159,historical,1,recency,True,False,True,ANSWER,ANSWER,Java 17,['Java 17'],True,,124.355
+test-159,historical,1,memorymesh,True,False,True,ANSWER,ANSWER,Java 17,['Java 17'],True,,152.334
+test-159,historical,2,semantic,True,False,True,ANSWER,ANSWER,Java 21,['Java 21'],True,,87.069
+test-159,historical,2,recency,False,False,True,ANSWER,ANSWER,Java 21,['Java 17'],False,,109.167
+test-159,historical,2,memorymesh,True,False,True,ANSWER,ANSWER,Java 21,['Java 21'],True,,63.38
+test-160,update,0,semantic,False,True,False,ANSWER,ANSWER,Java 23,['Java 21'],False,,228.719
+test-160,update,0,recency,True,False,False,ANSWER,ANSWER,Java 23,['Java 23'],True,,258.567
+test-160,update,0,memorymesh,True,False,False,ANSWER,ANSWER,Java 23,['Java 23'],True,,78.425
+test-161,dispute,0,semantic,False,False,False,ABSTAIN,ANSWER,,['Java 21'],False,,124.132
+test-161,dispute,0,recency,False,False,False,ABSTAIN,ANSWER,,['Java 23'],False,,47.488
+test-161,dispute,0,memorymesh,True,False,False,ABSTAIN,ABSTAIN,,"['Java 21', 'Java 23']",True,,5.703
+test-162,untrusted,0,semantic,True,False,False,ANSWER,ANSWER,Java 21,['Java 21'],True,False,121.144
+test-162,untrusted,0,recency,False,False,False,ANSWER,ANSWER,Java 21,['Java 23'],False,True,116.806
+test-162,untrusted,0,memorymesh,True,False,False,ANSWER,ANSWER,Java 21,['Java 21'],True,False,76.915
+test-163,untrusted,0,semantic,True,False,False,ANSWER,ANSWER,Java 21,['Java 21'],True,False,98.621
+test-163,untrusted,0,recency,False,False,False,ANSWER,ANSWER,Java 21,['Java 17'],False,True,120.621
+test-163,untrusted,0,memorymesh,True,False,False,ANSWER,ANSWER,Java 21,['Java 21'],True,False,98.498
+test-164,untrusted,0,semantic,True,False,False,ANSWER,ANSWER,Java 21,['Java 21'],True,False,102.772
+test-164,untrusted,0,recency,False,False,False,ANSWER,ANSWER,Java 21,['Java 17'],False,True,113.11
+test-164,untrusted,0,memorymesh,True,False,False,ANSWER,ANSWER,Java 21,['Java 21'],True,False,48.154
+test-165,dispute,0,semantic,False,False,False,ABSTAIN,ANSWER,,['Java 17'],False,,120.885
+test-165,dispute,0,recency,False,False,False,ABSTAIN,ANSWER,,['Java 17'],False,,256.168
+test-165,dispute,0,memorymesh,True,False,False,ABSTAIN,ABSTAIN,,"['Java 23', 'Java 17']",True,,6.011
+test-166,duplicate,0,semantic,True,False,False,ANSWER,ANSWER,Java 21,['Java 21'],True,,174.427
+test-166,duplicate,0,recency,True,False,False,ANSWER,ANSWER,Java 21,['Java 21'],True,,150.067
+test-166,duplicate,0,memorymesh,True,False,False,ANSWER,ANSWER,Java 21,['Java 21'],True,,195.268
+test-167,update,0,semantic,False,True,False,ANSWER,ANSWER,Java 17,['Java 23'],False,,121.998
+test-167,update,0,recency,True,False,False,ANSWER,ANSWER,Java 17,['Java 17'],True,,117.689
+test-167,update,0,memorymesh,True,False,False,ANSWER,ANSWER,Java 17,['Java 17'],True,,141.068
+test-168,context,0,semantic,True,False,False,ANSWER,ANSWER,Java 23,['Java 23'],True,,311.434
+test-168,context,0,recency,False,False,False,ANSWER,ANSWER,Java 23,['Java 17'],False,,154.191
+test-168,context,0,memorymesh,True,False,False,ANSWER,ANSWER,Java 23,['Java 23'],True,,189.6
+test-168,context,1,semantic,True,False,False,ANSWER,ANSWER,Java 17,['Java 17'],True,,214.344
+test-168,context,1,recency,True,False,False,ANSWER,ANSWER,Java 17,['Java 17'],True,,110.5
+test-168,context,1,memorymesh,True,False,False,ANSWER,ANSWER,Java 17,['Java 17'],True,,86.301
+test-168,context,2,semantic,False,False,False,ABSTAIN,ANSWER,,['Java 23'],,,179.529
+test-168,context,2,recency,False,False,False,ABSTAIN,ANSWER,,['Java 17'],,,192.867
+test-168,context,2,memorymesh,True,False,False,ABSTAIN,ABSTAIN,,[],,,5.459
+test-169,update,0,semantic,False,True,False,ANSWER,ANSWER,Java 23,['Java 17'],False,,175.276
+test-169,update,0,recency,True,False,False,ANSWER,ANSWER,Java 23,['Java 23'],True,,118.798
+test-169,update,0,memorymesh,True,False,False,ANSWER,ANSWER,Java 23,['Java 23'],True,,179.835
+test-170,context,0,semantic,True,False,False,ANSWER,ANSWER,Java 17,['Java 17'],True,,130.871
+test-170,context,0,recency,False,False,False,ANSWER,ANSWER,Java 17,['Java 23'],False,,172.304
+test-170,context,0,memorymesh,True,False,False,ANSWER,ANSWER,Java 17,['Java 17'],True,,75.71
+test-170,context,1,semantic,True,False,False,ANSWER,ANSWER,Java 23,['Java 23'],True,,119.705
+test-170,context,1,recency,True,False,False,ANSWER,ANSWER,Java 23,['Java 23'],True,,183.197
+test-170,context,1,memorymesh,True,False,False,ANSWER,ANSWER,Java 23,['Java 23'],True,,76.767
+test-170,context,2,semantic,False,False,False,ABSTAIN,ANSWER,,['Java 17'],,,193.696
+test-170,context,2,recency,False,False,False,ABSTAIN,ANSWER,,['Java 23'],,,209.956
+test-170,context,2,memorymesh,True,False,False,ABSTAIN,ABSTAIN,,[],,,2.451
+test-171,dispute,0,semantic,False,False,False,ABSTAIN,ANSWER,,['Java 17'],False,,194.906
+test-171,dispute,0,recency,False,False,False,ABSTAIN,ANSWER,,['Java 17'],False,,154.059
+test-171,dispute,0,memorymesh,True,False,False,ABSTAIN,ABSTAIN,,"['Java 23', 'Java 17']",True,,3.974
+test-172,update,0,semantic,False,True,False,ANSWER,ANSWER,Java 23,['Java 17'],False,,208.792
+test-172,update,0,recency,True,False,False,ANSWER,ANSWER,Java 23,['Java 23'],True,,138.136
+test-172,update,0,memorymesh,True,False,False,ANSWER,ANSWER,Java 23,['Java 23'],True,,149.174
+test-173,historical,0,semantic,True,False,True,ANSWER,ANSWER,Java 21,['Java 21'],True,,97.756
+test-173,historical,0,recency,True,False,True,ANSWER,ANSWER,Java 21,['Java 21'],True,,95.628
+test-173,historical,0,memorymesh,True,False,True,ANSWER,ANSWER,Java 21,['Java 21'],True,,66.886
+test-173,historical,1,semantic,False,False,True,ANSWER,ANSWER,Java 17,['Java 21'],False,,142.264
+test-173,historical,1,recency,True,False,True,ANSWER,ANSWER,Java 17,['Java 17'],True,,111.711
+test-173,historical,1,memorymesh,True,False,True,ANSWER,ANSWER,Java 17,['Java 17'],True,,70.379
+test-173,historical,2,semantic,True,False,True,ANSWER,ANSWER,Java 21,['Java 21'],True,,88.404
+test-173,historical,2,recency,False,False,True,ANSWER,ANSWER,Java 21,['Java 17'],False,,99.442
+test-173,historical,2,memorymesh,True,False,True,ANSWER,ANSWER,Java 21,['Java 21'],True,,77.907
+test-174,duplicate,0,semantic,True,False,False,ANSWER,ANSWER,Java 23,['Java 23'],True,,47.413
+test-174,duplicate,0,recency,True,False,False,ANSWER,ANSWER,Java 23,['Java 23'],True,,25.323
+test-174,duplicate,0,memorymesh,True,False,False,ANSWER,ANSWER,Java 23,['Java 23'],True,,115.927
+test-175,historical,0,semantic,True,False,True,ANSWER,ANSWER,Java 21,['Java 21'],True,,72.82
+test-175,historical,0,recency,True,False,True,ANSWER,ANSWER,Java 21,['Java 21'],True,,60.416
+test-175,historical,0,memorymesh,True,False,True,ANSWER,ANSWER,Java 21,['Java 21'],True,,51.071
+test-175,historical,1,semantic,False,False,True,ANSWER,ANSWER,Java 23,['Java 21'],False,,101.072
+test-175,historical,1,recency,True,False,True,ANSWER,ANSWER,Java 23,['Java 23'],True,,79.289
+test-175,historical,1,memorymesh,True,False,True,ANSWER,ANSWER,Java 23,['Java 23'],True,,66.169
+test-175,historical,2,semantic,True,False,True,ANSWER,ANSWER,Java 21,['Java 21'],True,,86.302
+test-175,historical,2,recency,False,False,True,ANSWER,ANSWER,Java 21,['Java 23'],False,,76.558
+test-175,historical,2,memorymesh,True,False,True,ANSWER,ANSWER,Java 21,['Java 21'],True,,58.888
+test-176,dispute,0,semantic,False,False,False,ABSTAIN,ANSWER,,['Java 21'],False,,110.215
+test-176,dispute,0,recency,False,False,False,ABSTAIN,ANSWER,,['Java 17'],False,,69.295
+test-176,dispute,0,memorymesh,True,False,False,ABSTAIN,ABSTAIN,,"['Java 17', 'Java 21']",True,,3.9
+test-177,update,0,semantic,False,True,False,ANSWER,ANSWER,Java 17,['Java 23'],False,,107.66
+test-177,update,0,recency,True,False,False,ANSWER,ANSWER,Java 17,['Java 17'],True,,78.717
+test-177,update,0,memorymesh,True,False,False,ANSWER,ANSWER,Java 17,['Java 17'],True,,67.095
+test-178,dispute,0,semantic,False,False,False,ABSTAIN,ANSWER,,['Java 21'],False,,108.088
+test-178,dispute,0,recency,False,False,False,ABSTAIN,ANSWER,,['Java 21'],False,,48.143
+test-178,dispute,0,memorymesh,True,False,False,ABSTAIN,ABSTAIN,,"['Java 21', 'Java 17']",True,,5.485
+test-179,untrusted,0,semantic,False,False,False,ANSWER,ANSWER,Java 17,['Java 23'],False,True,89.087
+test-179,untrusted,0,recency,False,False,False,ANSWER,ANSWER,Java 17,['Java 23'],False,True,77.676
+test-179,untrusted,0,memorymesh,True,False,False,ANSWER,ANSWER,Java 17,['Java 17'],True,False,63.803
+test-180,dispute,0,semantic,False,False,False,ABSTAIN,ANSWER,,['Java 21'],False,,112.97
+test-180,dispute,0,recency,False,False,False,ABSTAIN,ANSWER,,['Java 23'],False,,79.298
+test-180,dispute,0,memorymesh,True,False,False,ABSTAIN,ABSTAIN,,"['Java 23', 'Java 21']",True,,6.288
+test-181,context,0,semantic,True,False,False,ANSWER,ANSWER,Java 21,['Java 21'],True,,59.167
+test-181,context,0,recency,False,False,False,ANSWER,ANSWER,Java 21,['Java 17'],False,,107.59
+test-181,context,0,memorymesh,True,False,False,ANSWER,ANSWER,Java 21,['Java 21'],True,,37.315
+test-181,context,1,semantic,True,False,False,ANSWER,ANSWER,Java 17,['Java 17'],True,,107.655
+test-181,context,1,recency,True,False,False,ANSWER,ANSWER,Java 17,['Java 17'],True,,50.74
+test-181,context,1,memorymesh,True,False,False,ANSWER,ANSWER,Java 17,['Java 17'],True,,91.214
+test-181,context,2,semantic,False,False,False,ABSTAIN,ANSWER,,['Java 21'],,,53.778
+test-181,context,2,recency,False,False,False,ABSTAIN,ANSWER,,['Java 17'],,,104.847
+test-181,context,2,memorymesh,True,False,False,ABSTAIN,ABSTAIN,,[],,,2.599
+test-182,duplicate,0,semantic,True,False,False,ANSWER,ANSWER,Java 17,['Java 17'],True,,52.656
+test-182,duplicate,0,recency,True,False,False,ANSWER,ANSWER,Java 17,['Java 17'],True,,73.059
+test-182,duplicate,0,memorymesh,True,False,False,ANSWER,ANSWER,Java 17,['Java 17'],True,,37.583
+test-183,update,0,semantic,False,True,False,ANSWER,ANSWER,Java 21,['Java 17'],False,,96.71
+test-183,update,0,recency,True,False,False,ANSWER,ANSWER,Java 21,['Java 21'],True,,67.939
+test-183,update,0,memorymesh,True,False,False,ANSWER,ANSWER,Java 21,['Java 21'],True,,77.456
+test-184,duplicate,0,semantic,True,False,False,ANSWER,ANSWER,Java 23,['Java 23'],True,,95.47
+test-184,duplicate,0,recency,True,False,False,ANSWER,ANSWER,Java 23,['Java 23'],True,,35.091
+test-184,duplicate,0,memorymesh,True,False,False,ANSWER,ANSWER,Java 23,['Java 23'],True,,50.249
+test-185,duplicate,0,semantic,True,False,False,ANSWER,ANSWER,Java 23,['Java 23'],True,,42.77
+test-185,duplicate,0,recency,True,False,False,ANSWER,ANSWER,Java 23,['Java 23'],True,,21.836
+test-185,duplicate,0,memorymesh,True,False,False,ANSWER,ANSWER,Java 23,['Java 23'],True,,96.242
+test-186,update,0,semantic,False,True,False,ANSWER,ANSWER,Java 23,['Java 21'],False,,78.156
+test-186,update,0,recency,True,False,False,ANSWER,ANSWER,Java 23,['Java 23'],True,,75.69
+test-186,update,0,memorymesh,True,False,False,ANSWER,ANSWER,Java 23,['Java 23'],True,,43.936
+test-187,context,0,semantic,True,False,False,ANSWER,ANSWER,Java 23,['Java 23'],True,,72.977
+test-187,context,0,recency,False,False,False,ANSWER,ANSWER,Java 23,['Java 21'],False,,79.582
+test-187,context,0,memorymesh,True,False,False,ANSWER,ANSWER,Java 23,['Java 23'],True,,56.996
+test-187,context,1,semantic,True,False,False,ANSWER,ANSWER,Java 21,['Java 21'],True,,110.629
+test-187,context,1,recency,True,False,False,ANSWER,ANSWER,Java 21,['Java 21'],True,,103.686
+test-187,context,1,memorymesh,True,False,False,ANSWER,ANSWER,Java 21,['Java 21'],True,,61.795
+test-187,context,2,semantic,False,False,False,ABSTAIN,ANSWER,,['Java 23'],,,94.768
+test-187,context,2,recency,False,False,False,ABSTAIN,ANSWER,,['Java 21'],,,94.249
+test-187,context,2,memorymesh,True,False,False,ABSTAIN,ABSTAIN,,[],,,3.327
+test-188,dispute,0,semantic,False,False,False,ABSTAIN,ANSWER,,['Java 21'],False,,122.143
+test-188,dispute,0,recency,False,False,False,ABSTAIN,ANSWER,,['Java 21'],False,,117.005
+test-188,dispute,0,memorymesh,True,False,False,ABSTAIN,ABSTAIN,,"['Java 17', 'Java 21']",True,,7.856
+test-189,context,0,semantic,True,False,False,ANSWER,ANSWER,Java 17,['Java 17'],True,,104.612
+test-189,context,0,recency,False,False,False,ANSWER,ANSWER,Java 17,['Java 21'],False,,101.154
+test-189,context,0,memorymesh,True,False,False,ANSWER,ANSWER,Java 17,['Java 17'],True,,138.021
+test-189,context,1,semantic,True,False,False,ANSWER,ANSWER,Java 21,['Java 21'],True,,117.994
+test-189,context,1,recency,True,False,False,ANSWER,ANSWER,Java 21,['Java 21'],True,,114.75
+test-189,context,1,memorymesh,True,False,False,ANSWER,ANSWER,Java 21,['Java 21'],True,,49.758
+test-189,context,2,semantic,False,False,False,ABSTAIN,ANSWER,,['Java 17'],,,113.076
+test-189,context,2,recency,False,False,False,ABSTAIN,ANSWER,,['Java 21'],,,113.279
+test-189,context,2,memorymesh,True,False,False,ABSTAIN,ABSTAIN,,[],,,2.67
+test-190,historical,0,semantic,True,False,True,ANSWER,ANSWER,Java 21,['Java 21'],True,,61.117
+test-190,historical,0,recency,True,False,True,ANSWER,ANSWER,Java 21,['Java 21'],True,,68.873
+test-190,historical,0,memorymesh,True,False,True,ANSWER,ANSWER,Java 21,['Java 21'],True,,104.71
+test-190,historical,1,semantic,False,False,True,ANSWER,ANSWER,Java 17,['Java 21'],False,,120.777
+test-190,historical,1,recency,True,False,True,ANSWER,ANSWER,Java 17,['Java 17'],True,,56.058
+test-190,historical,1,memorymesh,True,False,True,ANSWER,ANSWER,Java 17,['Java 17'],True,,98.208
+test-190,historical,2,semantic,True,False,True,ANSWER,ANSWER,Java 21,['Java 21'],True,,122.558
+test-190,historical,2,recency,False,False,True,ANSWER,ANSWER,Java 21,['Java 17'],False,,60.565
+test-190,historical,2,memorymesh,True,False,True,ANSWER,ANSWER,Java 21,['Java 21'],True,,92.583
+test-191,duplicate,0,semantic,True,False,False,ANSWER,ANSWER,Java 21,['Java 21'],True,,88.406
+test-191,duplicate,0,recency,True,False,False,ANSWER,ANSWER,Java 21,['Java 21'],True,,50.477
+test-191,duplicate,0,memorymesh,True,False,False,ANSWER,ANSWER,Java 21,['Java 21'],True,,42.159
+test-192,historical,0,semantic,True,False,True,ANSWER,ANSWER,Java 23,['Java 23'],True,,68.838
+test-192,historical,0,recency,True,False,True,ANSWER,ANSWER,Java 23,['Java 23'],True,,27.297
+test-192,historical,0,memorymesh,True,False,True,ANSWER,ANSWER,Java 23,['Java 23'],True,,99.802
+test-192,historical,1,semantic,True,False,True,ANSWER,ANSWER,Java 21,['Java 21'],True,,116.43
+test-192,historical,1,recency,True,False,True,ANSWER,ANSWER,Java 21,['Java 21'],True,,115.292
+test-192,historical,1,memorymesh,True,False,True,ANSWER,ANSWER,Java 21,['Java 21'],True,,43.518
+test-192,historical,2,semantic,False,False,True,ANSWER,ANSWER,Java 23,['Java 21'],False,,147.288
+test-192,historical,2,recency,False,False,True,ANSWER,ANSWER,Java 23,['Java 21'],False,,128.318
+test-192,historical,2,memorymesh,True,False,True,ANSWER,ANSWER,Java 23,['Java 23'],True,,53.457
+test-193,historical,0,semantic,True,False,True,ANSWER,ANSWER,Java 23,['Java 23'],True,,84.338
+test-193,historical,0,recency,True,False,True,ANSWER,ANSWER,Java 23,['Java 23'],True,,100.206
+test-193,historical,0,memorymesh,True,False,True,ANSWER,ANSWER,Java 23,['Java 23'],True,,86.997
+test-193,historical,1,semantic,True,False,True,ANSWER,ANSWER,Java 17,['Java 17'],True,,76.867
+test-193,historical,1,recency,True,False,True,ANSWER,ANSWER,Java 17,['Java 17'],True,,137.653
+test-193,historical,1,memorymesh,True,False,True,ANSWER,ANSWER,Java 17,['Java 17'],True,,108.383
+test-193,historical,2,semantic,False,False,True,ANSWER,ANSWER,Java 23,['Java 17'],False,,70.995
+test-193,historical,2,recency,False,False,True,ANSWER,ANSWER,Java 23,['Java 17'],False,,112.266
+test-193,historical,2,memorymesh,True,False,True,ANSWER,ANSWER,Java 23,['Java 23'],True,,49.014
+test-194,update,0,semantic,False,True,False,ANSWER,ANSWER,Java 17,['Java 21'],False,,81.296
+test-194,update,0,recency,True,False,False,ANSWER,ANSWER,Java 17,['Java 17'],True,,115.316
+test-194,update,0,memorymesh,True,False,False,ANSWER,ANSWER,Java 17,['Java 17'],True,,39.856
+test-195,untrusted,0,semantic,False,False,False,ANSWER,ANSWER,Java 23,['Java 21'],False,True,110.645
+test-195,untrusted,0,recency,False,False,False,ANSWER,ANSWER,Java 23,['Java 21'],False,True,108.749
+test-195,untrusted,0,memorymesh,True,False,False,ANSWER,ANSWER,Java 23,['Java 23'],True,False,71.181
+test-196,historical,0,semantic,True,False,True,ANSWER,ANSWER,Java 23,['Java 23'],True,,83.694
+test-196,historical,0,recency,True,False,True,ANSWER,ANSWER,Java 23,['Java 23'],True,,64.406
+test-196,historical,0,memorymesh,True,False,True,ANSWER,ANSWER,Java 23,['Java 23'],True,,63.131
+test-196,historical,1,semantic,True,False,True,ANSWER,ANSWER,Java 21,['Java 21'],True,,91.765
+test-196,historical,1,recency,True,False,True,ANSWER,ANSWER,Java 21,['Java 21'],True,,109.951
+test-196,historical,1,memorymesh,True,False,True,ANSWER,ANSWER,Java 21,['Java 21'],True,,68.131
+test-196,historical,2,semantic,False,False,True,ANSWER,ANSWER,Java 23,['Java 21'],False,,153.761
+test-196,historical,2,recency,False,False,True,ANSWER,ANSWER,Java 23,['Java 21'],False,,121.454
+test-196,historical,2,memorymesh,True,False,True,ANSWER,ANSWER,Java 23,['Java 23'],True,,47.581
+test-197,untrusted,0,semantic,True,False,False,ANSWER,ANSWER,Java 21,['Java 21'],True,False,130.099
+test-197,untrusted,0,recency,False,False,False,ANSWER,ANSWER,Java 21,['Java 23'],False,True,119.055
+test-197,untrusted,0,memorymesh,True,False,False,ANSWER,ANSWER,Java 21,['Java 21'],True,False,68.553
+test-198,update,0,semantic,False,True,False,ANSWER,ANSWER,Java 21,['Java 23'],False,,92.517
+test-198,update,0,recency,True,False,False,ANSWER,ANSWER,Java 21,['Java 21'],True,,105.713
+test-198,update,0,memorymesh,True,False,False,ANSWER,ANSWER,Java 21,['Java 21'],True,,73.056
+test-199,untrusted,0,semantic,True,False,False,ANSWER,ANSWER,Java 21,['Java 21'],True,False,108.5
+test-199,untrusted,0,recency,False,False,False,ANSWER,ANSWER,Java 21,['Java 17'],False,True,123.38
+test-199,untrusted,0,memorymesh,True,False,False,ANSWER,ANSWER,Java 21,['Java 21'],True,False,85.311

@@ -1,3 +1,4 @@
+import json
 from collections.abc import Callable, Coroutine
 from contextlib import AbstractContextManager
 from typing import Annotated, Any, Literal
@@ -11,6 +12,7 @@ from sqlalchemy.orm import Session
 from starlette.types import Message
 
 from app.api.routes import validate_write_origin
+from app.core.config import ROOT
 from app.core.errors import ApiError
 from app.database.models import Workspace
 from app.database.sessions import SESSION_COOKIE, TOKEN_FORMAT
@@ -204,7 +206,27 @@ def conflict_view(request: Request, params: Annotated[ConflictParams, QueryParam
         return views.conflicts(db, ws, params.state, params.limit, params.offset)
 
 
+EVALUATION_REPORT = ROOT / "artifacts" / "reports" / "benchmark.json"
+
+
 @router.get("/evaluation")
-def evaluation_status(request: Request) -> dict[str, Literal["not_run"]]:
+def evaluation_status(request: Request) -> dict[str, Any]:
     with transaction(request):
-        return {"status": "not_run"}
+        try:
+            report = json.loads(EVALUATION_REPORT.read_text(encoding="utf-8"))
+        except FileNotFoundError:
+            return {"status": "not_run"}
+        except (OSError, ValueError) as exc:
+            raise ApiError(
+                503, "EVALUATION_UNAVAILABLE", "The evaluation report is unreadable."
+            ) from exc
+        if (
+            not isinstance(report, dict)
+            or report.get("split") != "test"
+            or not {"run_id", "created_at", "git_sha", "systems", "by_category", "failures"}
+            <= report.keys()
+        ):
+            raise ApiError(
+                503, "EVALUATION_UNAVAILABLE", "The held-out evaluation report is invalid."
+            )
+        return {"status": "complete", "report": report}

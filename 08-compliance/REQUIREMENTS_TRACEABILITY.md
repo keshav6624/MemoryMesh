@@ -68,3 +68,20 @@ The [development log](DEVELOPMENT_LOG.md) records 59 passing backend tests, 5 pa
 | R6 · Conflicting-input demonstration | Five live scenarios passed. The smoke also read the quarantined revision over HTTP and checked both disputed values. The staging 3.12 scenario used public ingestion and the bounded correction used the internal fixture transaction. |
 
 Final technical run passed 66 backend tests and 5 frontend tests. The [development log](DEVELOPMENT_LOG.md) records actual commands and gate status. Human G2 approval is pending.
+
+## M4 integration evidence · G5 VERIFIED
+
+| Requirements | Frontend integration |
+|---|---|
+| R1, R3, R4, R8 | Explorer, Timeline and the inspector render persisted graph relationships, selected revisions, dual UTC cutoffs, dependency paths and provenance. |
+| R2, R6, R7 | Server-owned demo actions drive actual migration, quarantine and dispute results. Conflicts shows competing claims, authority and the returned model score when available. |
+| R5 | Query Lab supports confirmed filter previews, cited structured answers, provider fallback, review and abstention. |
+| Claim confirmation | Add memory keeps extraction separate from ingestion. Reviewed fields and exact evidence remain editable and Cancel does not submit. |
+| Evaluation status | The workspace-scoped API returns the current unevaluated state. M5 owns measured results. |
+
+## M5 evidence · G6/G7 VERIFIED
+
+The held-out evaluation tests R2–R8 where applicable using 200 synthetic streams, 320 questions per system, 30 separately scored real NLI pairs and 20 separate local Ollama extraction probes. The report includes error cases and preserves the independent M2 results. See [methodology, results and browser evidence](../06-quality/M5_RESULTS.md). T14 reused production session isolation, confirmed the report matched its artifact and observed keyboard operation, focus return and three viewport screenshots.
+
+
+**Human sign-off, 2 Dec 2026.** The developer manually verified the M4 workflows and M5 evaluation results. G5 uses the real ingestion, graph and query flows. G6 uses the frozen held-out report and documented baselines and errors. G7 uses recorded three-viewport, keyboard and focus checks. Hosted persistence and public deployment remain under G8.

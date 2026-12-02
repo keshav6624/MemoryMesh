@@ -198,3 +198,62 @@ Reviewed the current M3 diff, ADR-014, Blast Radius contract and G4 traceability
 
 
 G4 VERIFIED · M3 COMPLETE · 2 Dec 2026. The human independently ran the M3 smoke and verified the canonical migration, two unique downstream impacts, dependency paths and historical snapshot, then explicitly approved G4. T08/T09 and R1–R6 evidence are recorded above and in requirements traceability. Retained actual results are 94 offline backend tests, four additional real CPU model tests, six frontend tests and successful M1/M2/M3 smokes and quality checks. This sign-off changes records only; those tests were not rerun. The intended files were checked for credentials, excluded runtime artifacts and whitespace before the authorized commit and push. Preserve Groq verification, expired-workspace cleanup/capacity, accurate model health, structured fallback and mandatory M4 editable review. M4 remains NOT_STARTED.
+
+## 2 Dec 2026 · M4 T10–T12 · G5 technical review
+
+Started from abd8b2dde85af9c8fa24777cc2b16c32d27185a6 with synchronized main and the incidental terminal-output file untracked. Added the React workspace shell and six routes, shared inspector and filters, typed workspace API client, and claim confirmation dialog in frontend/src. The frontend manifest and lockfile pin React Flow, Dagre, Lucide and Geist. Added only the missing evaluation status route in backend/app/api/memory.py. Updated README, progress, ADR-015, AI usage, requirements traceability and third-party notices.
+
+| Check | Result |
+|---|---|
+| Frontend npm.cmd test -- --run | Exit 0. Nine tests passed, including three new focused workspace API tests for the separate extraction/submission requests, dual time cutoffs and consent header. |
+| Frontend npm.cmd run lint, npm.cmd run typecheck, npm.cmd run build | Exit 0 each. The final build split Explorer into a separate chunk. Rolldown emitted a transitive react-compiler-runtime directive warning. |
+| Backend venv python -m pytest -q | Exit 0. 94 passed in 22.81 seconds. Ruff lint and format passed. |
+| Real Chrome / FastAPI / Ollama smoke | Exit 0. 1440×900, 1280×720 and 390×844 had no page overflow. Graph zoom/fit, node inspection, direct and transitive migration paths, quarantine, the historical change from Python 3.10 to 3.12 across recorded cutoffs, filter preview, cited retrieval, dispute abstention and honest evaluation state passed. Editing and canceling an extraction issued zero ingestion requests. Confirming the reviewed proposal issued one write and the memory remained after reload. Keyboard selection and inspector focus return passed on mobile. |
+| Real Chrome / FastAPI with provider disabled | Exit 0. The mobile UI reported degraded health, displayed extraction failure, saved through structured entry and returned a cited deterministic answer when model generation was requested. |
+
+Chrome testing used an isolated temporary workspace database and a cache-only Playwright runner. Initial loopback checks required the test processes to share host access. The first live run exposed that the answer heading's live-region role masked its heading semantics. Moving the role to the wrapper fixed the accessibility issue. Later locator collisions were resolved by scoping the tests to the dialog.
+
+T10–T12 are technically complete. G5 requires human review of the build and real ingestion/graph/query flow. G7 formal accessibility review, M5 benchmarks, Groq connectivity, and M6 expired-workspace cleanup/capacity verification remain pending. The final build warning concerns an upstream dependency directive. No model/provider changes, commit or push.
+
+## 2 Dec 2026 · M5 T13/T14 technical review
+
+M0–M3 and G1–G4 are verified in PROGRESS. M4 remains uncommitted with prior G5 technical evidence and no recorded human approval. M5 adds the seed-42 generator, structured replay, semantic and recency baselines, independent NLI and Ollama evaluation, offline scorer tests, saved JSON/CSV reports, Evaluation view, report endpoint validation and control contrast fixes. No production model, policy or dependency changes.
+
+| Actual validation | Result |
+|---|---|
+| evaluation.generate_cases --seed 42 | Exit 0. 40 development and 200 held-out cases. |
+| evaluation.run_benchmark --split dev --seed 42 --output .cache/m5-dev.json | Exit 0. Semantic 32/64, recency 33/64, MemoryMesh 64/64. |
+| evaluation.neural_eval --output artifacts/reports/extraction-test.json | Exit 0 with real local Ollama. 20 probes, 6/12 supported exactly matched, 6/8 correct abstentions and two validation errors. |
+| evaluation.run_benchmark --split test --seed 42 --output artifacts/reports/benchmark.json --extraction artifacts/reports/extraction-test.json | Exit 0. 320 questions per system. Semantic 158, recency 165, MemoryMesh 320. Separate real CPU NLI macro F1 0.817 on 30 pairs. |
+| Backend pytest and scoped evaluation pytest | Exit 0. 95 backend tests and 3 offline benchmark tests. The semantic ranking unit test uses a labeled similarity double. |
+| Opt-in real-model pytest | Exit 0. Four additional real CPU model tests with the upstream Torch JIT deprecation warning. |
+| Frontend tests, lint, typecheck, production build | Exit 0. 9 tests. Existing transitive bundler directive warning persisted. |
+| Ruff and pip check | Exit 0 for backend and evaluation lint and formatting, and no broken requirements. Initial root Ruff invocation inferred different import groups in unchanged backend files. Running via the documented backend working directory resolved that invocation issue. |
+| Live Chrome report, keyboard and isolation | Exit 0. API report equaled the generated file. Keyboard category filter, Escape and focus return worked. Three screenshots and reflow check passed. Unauthenticated report 401 and other workspace's impact 404. |
+
+The structured results are synthetic and receive user-equivalent filters. Recency had zero stale results but chose every new unverified value. The separate NLI cohort missed five neutral pairs. No held-out tuning was performed. The prior M2 extraction observations remain intact. See the [M5 evaluation record](../06-quality/M5_RESULTS.md) for denominators, timings, raw artifacts and limitations. G6 and G7 await human review. Groq connectivity and expired-workspace cleanup/capacity remain outstanding before deployment. No commit or push.
+
+## 2 Dec 2026 · Focused M4 polish · G5 review pending
+
+React Flow 13 declared its own light/dark color scheme with a dark background fallback. Explorer now forces light and applies the Precision Light canvas token. Updated node title wrapping, layout and keyboard activation. The audit-backed migration summary precedes the canvas, and the two actual paths link to provenance. Query Lab prioritizes the prompt, offers two fixture examples, groups structured filters and explains cold, unavailable and disabled provider states. Closing the inspector restores focus after the graph remeasures. Add Memory cycles Tab and Shift+Tab within its modal.
+
+Validation used the existing cache-only Chrome runner, real FastAPI and Vite, and an isolated SQLite file. With the OS dark preference, the canvas computed to #f7f8f5 at 1440×900, 1280×720, 390×844 and 720×450 (desktop reflow check). The initial desktop pages fit without vertical scrolling. Service B and Job C titles fit. Chrome verified zoom/fit, visible keyboard focus, node selection, provenance and Escape focus return, empty search recovery, 2 affected / 1 direct / 1 transitive, both paths and the cited historical and current answers. The first browser checks exposed delayed focus restoration and Tab escaping the dialog to browser chrome. Both fixes passed the final runs.
+
+Local Ollama listed llama3.2:3b. API LLM readiness was not_initialized at startup and ready after an actual Query Lab preview. Existing server behavior also reverts to not_initialized after 300 seconds without a successful model request. A separate browser run with the provider disabled verified the explained inactive controls, structured cited answer, modal focus loop and Escape. Sampled contrast ratios were 15.26:1 for node text, 7.13:1 for the focus ring, 3.81:1 for input borders, 6.11:1 for impact labels and 5.02:1 for edge labels. These are focused accessibility checks.
+
+Frontend: 9 tests passed. Lint, typecheck and production build exited 0. The existing transitive bundler directive warning persisted. Backend source and dependency versions for this polish were unchanged. The G5 human review remains pending. Existing benchmark evidence was preserved.
+
+## 2 Dec 2026 · M5 verification after M4 polish
+
+G1–G4 remain recorded as verified. G5 has technical UI evidence and awaits human approval. T13/T14 evidence is intact. Regenerated the split contents in memory from seed 42 and confirmed byte identity for all 40 development and 200 test cases. The held-out dataset and raw-extraction hashes matched the benchmark report. Recounted the CSV to verify each system's 320 observations, correct totals and stale counts.
+
+Re-ran 3 offline benchmark tests, 95 backend tests and 9 frontend tests. Backend and evaluator Ruff checks, pip check, frontend lint, typecheck and build passed. The build retained the existing transitive directive warning. Live Chrome verified the API response matched the saved file, three viewport layouts, reflow, keyboard selection and dialog focus, report authorization and workspace isolation. The previous real MiniLM, DeBERTa and Ollama results and separate four-test real CPU run remain the recorded model evidence. No benchmark inputs, model settings or generated results changed in this verification pass. See [M5 results](../06-quality/M5_RESULTS.md). G6 and G7 await human review.
+
+
+## 2 Dec 2026 · Final development sign-off
+
+The developer manually verified the M4 frontend workflows and M5 evaluation results and approved G5, G6 and G7 subject to the harness. G5 has a production build and real ingestion, graph and query evidence. G6 has the seeded held-out report, baseline methodology and failure counts. G7 has three viewport checks, keyboard use and focus evidence. M4 and M5 are complete.
+
+Retained validation includes 95 backend tests, 3 offline benchmark tests, 4 additional real CPU model tests and 9 frontend tests. No regression rerun was performed for sign-off. On 200 held-out synthetic cases and 320 questions per system, semantic RAG matched 158, the 80% cosine/20% recorded-recency baseline matched 165, and MemoryMesh matched 320 with explicit structured filters. The baselines used the same raw events, MiniLM and recorded-time cutoff. These results characterize the structured policies on this dataset. DeBERTa macro F1 was 0.817 on 30 pairs with five neutral errors. Ollama fully matched 6/12 supported extraction inputs, including two validation errors across the 20-input cohort. The separate M2 limitations remain recorded. [Evaluation methods and results](../06-quality/M5_RESULTS.md)
+
+The developer authorized the validated commits and push to origin/main. M6 remains unstarted. Verify Groq connectivity, expired-workspace cleanup and capacity before public deployment. G8 still requires verification of hosted persistence and session isolation.

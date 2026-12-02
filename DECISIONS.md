@@ -1,5 +1,19 @@
 # Architecture decision records
 
+## ADR-016 · M5 benchmark and report integration
+
+Generate labeled development and test streams from seeded, authored scenario rules. Replay the test stream in an isolated SQLite workspace per case, through production fixture ingestion and retrieval. The baselines rank the same raw events at the same known-at cutoff using MiniLM cosine, with the second baseline adding the harness's fixed 20% recency term. MemoryMesh receives explicit user filters and runs the existing structured engine. Test labels are scorer inputs only. Evaluate DeBERTa and raw Ollama extraction in separate cohorts. Report retrieval timings and extraction/model telemetry separately.
+
+Persist reports outside the workspace database. The session-scoped Evaluation endpoint reads the generated held-out report from one fixed path. It returns `not_run` when absent and an explicit error if unreadable. Report metadata identifies the committed base, working-tree status and dataset hash. No benchmark execution is exposed over HTTP.
+
+## ADR-015 · M4 workspace and API integration
+
+Use the existing React/Vite foundation with self-hosted Geist, Lucide, React Flow and Dagre. Native controls and dialog use Precision Light tokens. Navigation uses browser history and data hooks key requests to the selected view, snapshot and mutation version. The server session cookie owns workspace selection.
+
+An extraction response opens editable proposals. Each confirmation sends one reviewed claim, the original evidence and an idempotency key. Cancel closes the form without calling ingestion. Query Lab uses the same preview-then-confirm interaction for proposed filters. Display mutation impact from the audit response and use the impact endpoint to inspect a selected prerequisite.
+
+The API contract listed evaluation before the backend exposed it. Added the workspace-scoped `GET /api/evaluation` response with `status: not_run`. Evaluation metrics and report persistence belong to M5.
+
 ## ADR-014 · Temporal dependency projection and review · M3
 
 SQLite schema v1 already persists dependency edges between stable fact IDs, edge evidence and both time axes. NetworkX 3.7 was present in the venv and is now pinned directly. Rebuild workspace-scoped projections inside the existing read transaction. The graph uses stored edge direction. Counters and BFS paths use the reverse of DEPENDS_ON and DERIVED_FROM only, within an identical normalized context. Duplicate edges remain inspectable as evidence and collapse to one traversal arc. The public scalar API continues rejecting dependency creation. The seeded fixture supplies the dependency claims.
@@ -69,3 +83,6 @@ After applying both temporal filters and excluding quarantine, retrieval checks 
 
 
 G4 human sign-off · 2 Dec 2026. The developer independently verified the M3 smoke and approved ADR-014 and the G4 evidence. The one-revision historical overlay, unchanged pre-M3 audit records and small synthetic performance measurements remain disclosed limitations. Groq connectivity and M6 cleanup/capacity verification remain outstanding before deployment.
+
+
+**G5–G7 sign-off, 2 Dec 2026.** The developer approved M4 and M5 after manually verifying the workflows and evaluation results. Preserve the distinction between structured synthetic results and model extraction, as well as the reporting limits in ADR-016. Hosted provider verification, expiry cleanup and capacity remain deployment work.

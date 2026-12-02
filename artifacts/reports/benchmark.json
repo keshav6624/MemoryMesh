@@ -1,0 +1,5236 @@
+{
+  "run_id": "c98c3fbd-aa97-4bef-8774-963f0ea838a4",
+  "created_at": "2026-12-02T15:49:52.925621+00:00",
+  "git_sha": "abd8b2dde85af9c8fa24777cc2b16c32d27185a6",
+  "working_tree_dirty": true,
+  "dataset_sha256": "a011222331444eb467cd5f438bee16c7805f29307d5cd2aed894bd9a93a75b64",
+  "split": "test",
+  "seed": 42,
+  "config": {
+    "recency_weights": [
+      0.8,
+      0.2
+    ],
+    "top_k_baselines": 1,
+    "engine": "structured replay; MiniLM retrieval; arbitration isolated from NLI and LLM",
+    "known_at": "identical cutoff for all",
+    "current": "all probes not designated historical"
+  },
+  "models": {
+    "sentence-transformers/all-MiniLM-L6-v2": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+    "cross-encoder/nli-deberta-v3-xsmall": "a150876415327c80daeff35ca6f68f5ed8cf5c24"
+  },
+  "hardware": {
+    "os": "Windows-11-10.0.26300-SP0",
+    "cpu": "Intel64 Family 6 Model 186 Stepping 2, GenuineIntel",
+    "logical_cpus": 16,
+    "python": "3.12.10",
+    "device": "cpu",
+    "threads": 4
+  },
+  "n_cases": 200,
+  "n_queries": 320,
+  "case_mix": {
+    "historical": 30,
+    "context": 30,
+    "untrusted": 25,
+    "duplicate": 25,
+    "update": 50,
+    "dispute": 40
+  },
+  "telemetry": {
+    "cold_embedding_ms": 31879.746,
+    "peak_memory": {
+      "bytes": 621543424,
+      "kind": "peak Windows working set",
+      "scope": "benchmark Python process"
+    },
+    "llm": [
+      {
+        "id": "text-01",
+        "error": null,
+        "wall_ms": 25818.355900000824,
+        "calls": [
+          {
+            "operation": "Proposals",
+            "model": "llama3.2:3b",
+            "usage": {
+              "prompt_eval_count": 210,
+              "eval_count": 14
+            },
+            "duration_ms": 9766,
+            "outcome": "schema_valid"
+          },
+          {
+            "operation": "ReviewedProposals",
+            "model": "llama3.2:3b",
+            "usage": {
+              "prompt_eval_count": 527,
+              "eval_count": 68
+            },
+            "duration_ms": 16031,
+            "outcome": "schema_valid"
+          }
+        ]
+      },
+      {
+        "id": "text-02",
+        "error": null,
+        "wall_ms": 10034.244500000568,
+        "calls": [
+          {
+            "operation": "Proposals",
+            "model": "llama3.2:3b",
+            "usage": {
+              "prompt_eval_count": 209,
+              "eval_count": 14
+            },
+            "duration_ms": 2953,
+            "outcome": "schema_valid"
+          },
+          {
+            "operation": "ReviewedProposals",
+            "model": "llama3.2:3b",
+            "usage": {
+              "prompt_eval_count": 526,
+              "eval_count": 69
+            },
+            "duration_ms": 7078,
+            "outcome": "schema_valid"
+          }
+        ]
+      },
+      {
+        "id": "text-03",
+        "error": null,
+        "wall_ms": 11046.163300001353,
+        "calls": [
+          {
+            "operation": "Proposals",
+            "model": "llama3.2:3b",
+            "usage": {
+              "prompt_eval_count": 207,
+              "eval_count": 14
+            },
+            "duration_ms": 3234,
+            "outcome": "schema_valid"
+          },
+          {
+            "operation": "ReviewedProposals",
+            "model": "llama3.2:3b",
+            "usage": {
+              "prompt_eval_count": 524,
+              "eval_count": 66
+            },
+            "duration_ms": 7813,
+            "outcome": "schema_valid"
+          }
+        ]
+      }
+    ]
+  },
+  "nli": {
+    "n": 30,
+    "labels": [
+      "contradiction",
+      "entailment",
+      "neutral"
+    ],
+    "confusion": {
+      "contradiction": {
+        "contradiction": 10,
+        "entailment": 0,
+        "neutral": 0
+      },
+      "entailment": {
+        "contradiction": 0,
+        "entailment": 10,
+        "neutral": 0
+      },
+      "neutral": {
+        "contradiction": 4,
+        "entailment": 1,
+        "neutral": 5
+      }
+    },
+    "by_label_f1": {
+      "contradiction": 0.8333333333333334,
+      "entailment": 0.9523809523809523,
+      "neutral": 0.6666666666666666
+    },
+    "macro_f1": 0.8174603174603176,
+    "failures": [
+      {
+        "premise": "A lamp is glowing.",
+        "hypothesis": "A cyclist is wearing gloves.",
+        "expected": "neutral",
+        "observed": "contradiction",
+        "scores": {
+          "contradiction": 0.9546874165534973,
+          "entailment": 0.002551297890022397,
+          "neutral": 0.04276122525334358
+        }
+      },
+      {
+        "premise": "The Orchid worker runs Rust 1.81 in staging.",
+        "hypothesis": "The Orchid worker runs Rust 1.82 in prod.",
+        "expected": "neutral",
+        "observed": "contradiction",
+        "scores": {
+          "contradiction": 0.9253705739974976,
+          "entailment": 0.005889624357223511,
+          "neutral": 0.06873991340398788
+        }
+      },
+      {
+        "premise": "The stone is warm.",
+        "hypothesis": "A letter arrived late.",
+        "expected": "neutral",
+        "observed": "contradiction",
+        "scores": {
+          "contradiction": 0.6412708759307861,
+          "entailment": 0.0314081646502018,
+          "neutral": 0.32732093334198
+        }
+      },
+      {
+        "premise": "The Ember service requires Go 1.23.",
+        "hypothesis": "The Ember service uses Go 1.23.",
+        "expected": "neutral",
+        "observed": "entailment",
+        "scores": {
+          "contradiction": 0.0005090140621177852,
+          "entailment": 0.995800793170929,
+          "neutral": 0.003690156154334545
+        }
+      },
+      {
+        "premise": "Lichen has Ruby 3.4 installed.",
+        "hypothesis": "Lichen has Ruby 3.3 installed.",
+        "expected": "neutral",
+        "observed": "contradiction",
+        "scores": {
+          "contradiction": 0.9629822969436646,
+          "entailment": 0.0049766055308282375,
+          "neutral": 0.032041098922491074
+        }
+      }
+    ],
+    "cold_first_ms": 1138.242,
+    "warm": {
+      "n": 29,
+      "median_ms": 201.523,
+      "p95_ms": 339.832
+    }
+  },
+  "extraction": {
+    "n": 20,
+    "supported_n": 12,
+    "provider": "ollama",
+    "model": "llama3.2:3b",
+    "correct_claims": 6,
+    "missed_claims": 6,
+    "extra_claims": 6,
+    "correct_abstention": 6,
+    "exact_supported": 6,
+    "errors": 2,
+    "sha256": "0614372422926409e9af99b3902faa3877109493ff1d9068d952dcec8ae4fd50"
+  },
+  "systems": {
+    "semantic": {
+      "n": 320,
+      "correct": 158,
+      "accuracy": 0.49375,
+      "failed": 162,
+      "stale_count": 50,
+      "stale_rate": 0.21739130434782608,
+      "current_n": 230,
+      "current_accuracy": 0.41304347826086957,
+      "abstain_count": 0,
+      "abstain_coverage": 0.0,
+      "coverage": 1.0,
+      "selective_accuracy": 0.49375,
+      "history_n": 90,
+      "history_accuracy": 0.7,
+      "provenance_n": 290,
+      "provenance_accuracy": 0.5448275862068965,
+      "overwrite_n": 25,
+      "overwrite_prevention": 0.4,
+      "median_ms": 108.68,
+      "p95_ms": 258.167,
+      "macro_accuracy": 0.4611111111111111,
+      "cache_cold": {
+        "n": 20,
+        "median_ms": 122.605,
+        "p95_ms": 364.931
+      },
+      "warm": {
+        "n": 20,
+        "median_ms": 0.067,
+        "p95_ms": 0.131
+      }
+    },
+    "recency": {
+      "n": 320,
+      "correct": 165,
+      "accuracy": 0.515625,
+      "failed": 155,
+      "stale_count": 0,
+      "stale_rate": 0.0,
+      "current_n": 230,
+      "current_accuracy": 0.45652173913043476,
+      "abstain_count": 0,
+      "abstain_coverage": 0.0,
+      "coverage": 1.0,
+      "selective_accuracy": 0.515625,
+      "history_n": 90,
+      "history_accuracy": 0.6666666666666666,
+      "provenance_n": 290,
+      "provenance_accuracy": 0.5689655172413793,
+      "overwrite_n": 25,
+      "overwrite_prevention": 0.0,
+      "median_ms": 110.415,
+      "p95_ms": 218.495,
+      "macro_accuracy": 0.5,
+      "cache_cold": {
+        "n": 20,
+        "median_ms": 120.643,
+        "p95_ms": 280.172
+      },
+      "warm": {
+        "n": 20,
+        "median_ms": 0.074,
+        "p95_ms": 0.106
+      }
+    },
+    "memorymesh": {
+      "n": 320,
+      "correct": 320,
+      "accuracy": 1.0,
+      "failed": 0,
+      "stale_count": 0,
+      "stale_rate": 0.0,
+      "current_n": 230,
+      "current_accuracy": 1.0,
+      "abstain_count": 70,
+      "abstain_coverage": 0.21875,
+      "coverage": 0.78125,
+      "selective_accuracy": 1.0,
+      "history_n": 90,
+      "history_accuracy": 1.0,
+      "provenance_n": 290,
+      "provenance_accuracy": 1.0,
+      "overwrite_n": 25,
+      "overwrite_prevention": 1.0,
+      "median_ms": 66.323,
+      "p95_ms": 174.495,
+      "macro_accuracy": 1.0,
+      "cache_cold": {
+        "n": 20,
+        "median_ms": 81.771,
+        "p95_ms": 205.174
+      },
+      "warm": {
+        "n": 20,
+        "median_ms": 5.98,
+        "p95_ms": 12.254
+      }
+    }
+  },
+  "by_category": {
+    "context": {
+      "semantic": {
+        "n": 90,
+        "correct": 60,
+        "accuracy": 0.6666666666666666,
+        "failed": 30,
+        "stale_count": 0,
+        "stale_rate": 0.0,
+        "current_n": 90,
+        "current_accuracy": 0.6666666666666666,
+        "abstain_count": 0,
+        "abstain_coverage": 0.0,
+        "coverage": 1.0,
+        "selective_accuracy": 0.6666666666666666,
+        "history_n": 0,
+        "history_accuracy": null,
+        "provenance_n": 60,
+        "provenance_accuracy": 1.0,
+        "overwrite_n": 0,
+        "overwrite_prevention": null,
+        "median_ms": 104.389,
+        "p95_ms": 222.922
+      },
+      "recency": {
+        "n": 90,
+        "correct": 30,
+        "accuracy": 0.3333333333333333,
+        "failed": 60,
+        "stale_count": 0,
+        "stale_rate": 0.0,
+        "current_n": 90,
+        "current_accuracy": 0.3333333333333333,
+        "abstain_count": 0,
+        "abstain_coverage": 0.0,
+        "coverage": 1.0,
+        "selective_accuracy": 0.3333333333333333,
+        "history_n": 0,
+        "history_accuracy": null,
+        "provenance_n": 60,
+        "provenance_accuracy": 0.5,
+        "overwrite_n": 0,
+        "overwrite_prevention": null,
+        "median_ms": 104.594,
+        "p95_ms": 183.197
+      },
+      "memorymesh": {
+        "n": 90,
+        "correct": 90,
+        "accuracy": 1.0,
+        "failed": 0,
+        "stale_count": 0,
+        "stale_rate": 0.0,
+        "current_n": 90,
+        "current_accuracy": 1.0,
+        "abstain_count": 30,
+        "abstain_coverage": 0.3333333333333333,
+        "coverage": 0.6666666666666666,
+        "selective_accuracy": 1.0,
+        "history_n": 0,
+        "history_accuracy": null,
+        "provenance_n": 60,
+        "provenance_accuracy": 1.0,
+        "overwrite_n": 0,
+        "overwrite_prevention": null,
+        "median_ms": 56.663,
+        "p95_ms": 150.556
+      }
+    },
+    "dispute": {
+      "semantic": {
+        "n": 40,
+        "correct": 0,
+        "accuracy": 0.0,
+        "failed": 40,
+        "stale_count": 0,
+        "stale_rate": 0.0,
+        "current_n": 40,
+        "current_accuracy": 0.0,
+        "abstain_count": 0,
+        "abstain_coverage": 0.0,
+        "coverage": 1.0,
+        "selective_accuracy": 0.0,
+        "history_n": 0,
+        "history_accuracy": null,
+        "provenance_n": 40,
+        "provenance_accuracy": 0.0,
+        "overwrite_n": 0,
+        "overwrite_prevention": null,
+        "median_ms": 123.88,
+        "p95_ms": 235.092
+      },
+      "recency": {
+        "n": 40,
+        "correct": 0,
+        "accuracy": 0.0,
+        "failed": 40,
+        "stale_count": 0,
+        "stale_rate": 0.0,
+        "current_n": 40,
+        "current_accuracy": 0.0,
+        "abstain_count": 0,
+        "abstain_coverage": 0.0,
+        "coverage": 1.0,
+        "selective_accuracy": 0.0,
+        "history_n": 0,
+        "history_accuracy": null,
+        "provenance_n": 40,
+        "provenance_accuracy": 0.0,
+        "overwrite_n": 0,
+        "overwrite_prevention": null,
+        "median_ms": 116.84,
+        "p95_ms": 244.77
+      },
+      "memorymesh": {
+        "n": 40,
+        "correct": 40,
+        "accuracy": 1.0,
+        "failed": 0,
+        "stale_count": 0,
+        "stale_rate": 0.0,
+        "current_n": 40,
+        "current_accuracy": 1.0,
+        "abstain_count": 40,
+        "abstain_coverage": 1.0,
+        "coverage": 0.0,
+        "selective_accuracy": null,
+        "history_n": 0,
+        "history_accuracy": null,
+        "provenance_n": 40,
+        "provenance_accuracy": 1.0,
+        "overwrite_n": 0,
+        "overwrite_prevention": null,
+        "median_ms": 6.292,
+        "p95_ms": 13.35
+      }
+    },
+    "duplicate": {
+      "semantic": {
+        "n": 25,
+        "correct": 25,
+        "accuracy": 1.0,
+        "failed": 0,
+        "stale_count": 0,
+        "stale_rate": 0.0,
+        "current_n": 25,
+        "current_accuracy": 1.0,
+        "abstain_count": 0,
+        "abstain_coverage": 0.0,
+        "coverage": 1.0,
+        "selective_accuracy": 1.0,
+        "history_n": 0,
+        "history_accuracy": null,
+        "provenance_n": 25,
+        "provenance_accuracy": 1.0,
+        "overwrite_n": 0,
+        "overwrite_prevention": null,
+        "median_ms": 79.791,
+        "p95_ms": 174.427
+      },
+      "recency": {
+        "n": 25,
+        "correct": 25,
+        "accuracy": 1.0,
+        "failed": 0,
+        "stale_count": 0,
+        "stale_rate": 0.0,
+        "current_n": 25,
+        "current_accuracy": 1.0,
+        "abstain_count": 0,
+        "abstain_coverage": 0.0,
+        "coverage": 1.0,
+        "selective_accuracy": 1.0,
+        "history_n": 0,
+        "history_accuracy": null,
+        "provenance_n": 25,
+        "provenance_accuracy": 1.0,
+        "overwrite_n": 0,
+        "overwrite_prevention": null,
+        "median_ms": 73.059,
+        "p95_ms": 150.067
+      },
+      "memorymesh": {
+        "n": 25,
+        "correct": 25,
+        "accuracy": 1.0,
+        "failed": 0,
+        "stale_count": 0,
+        "stale_rate": 0.0,
+        "current_n": 25,
+        "current_accuracy": 1.0,
+        "abstain_count": 0,
+        "abstain_coverage": 0.0,
+        "coverage": 1.0,
+        "selective_accuracy": 1.0,
+        "history_n": 0,
+        "history_accuracy": null,
+        "provenance_n": 25,
+        "provenance_accuracy": 1.0,
+        "overwrite_n": 0,
+        "overwrite_prevention": null,
+        "median_ms": 92.023,
+        "p95_ms": 195.268
+      }
+    },
+    "historical": {
+      "semantic": {
+        "n": 90,
+        "correct": 63,
+        "accuracy": 0.7,
+        "failed": 27,
+        "stale_count": 0,
+        "stale_rate": null,
+        "current_n": 0,
+        "current_accuracy": null,
+        "abstain_count": 0,
+        "abstain_coverage": 0.0,
+        "coverage": 1.0,
+        "selective_accuracy": 0.7,
+        "history_n": 90,
+        "history_accuracy": 0.7,
+        "provenance_n": 90,
+        "provenance_accuracy": 0.7,
+        "overwrite_n": 0,
+        "overwrite_prevention": null,
+        "median_ms": 110.147,
+        "p95_ms": 250.859
+      },
+      "recency": {
+        "n": 90,
+        "correct": 60,
+        "accuracy": 0.6666666666666666,
+        "failed": 30,
+        "stale_count": 0,
+        "stale_rate": null,
+        "current_n": 0,
+        "current_accuracy": null,
+        "abstain_count": 0,
+        "abstain_coverage": 0.0,
+        "coverage": 1.0,
+        "selective_accuracy": 0.6666666666666666,
+        "history_n": 90,
+        "history_accuracy": 0.6666666666666666,
+        "provenance_n": 90,
+        "provenance_accuracy": 0.6666666666666666,
+        "overwrite_n": 0,
+        "overwrite_prevention": null,
+        "median_ms": 109.624,
+        "p95_ms": 190.811
+      },
+      "memorymesh": {
+        "n": 90,
+        "correct": 90,
+        "accuracy": 1.0,
+        "failed": 0,
+        "stale_count": 0,
+        "stale_rate": null,
+        "current_n": 0,
+        "current_accuracy": null,
+        "abstain_count": 0,
+        "abstain_coverage": 0.0,
+        "coverage": 1.0,
+        "selective_accuracy": 1.0,
+        "history_n": 90,
+        "history_accuracy": 1.0,
+        "provenance_n": 90,
+        "provenance_accuracy": 1.0,
+        "overwrite_n": 0,
+        "overwrite_prevention": null,
+        "median_ms": 78.323,
+        "p95_ms": 146.896
+      }
+    },
+    "untrusted": {
+      "semantic": {
+        "n": 25,
+        "correct": 10,
+        "accuracy": 0.4,
+        "failed": 15,
+        "stale_count": 0,
+        "stale_rate": 0.0,
+        "current_n": 25,
+        "current_accuracy": 0.4,
+        "abstain_count": 0,
+        "abstain_coverage": 0.0,
+        "coverage": 1.0,
+        "selective_accuracy": 0.4,
+        "history_n": 0,
+        "history_accuracy": null,
+        "provenance_n": 25,
+        "provenance_accuracy": 0.4,
+        "overwrite_n": 25,
+        "overwrite_prevention": 0.4,
+        "median_ms": 114.983,
+        "p95_ms": 548.935
+      },
+      "recency": {
+        "n": 25,
+        "correct": 0,
+        "accuracy": 0.0,
+        "failed": 25,
+        "stale_count": 0,
+        "stale_rate": 0.0,
+        "current_n": 25,
+        "current_accuracy": 0.0,
+        "abstain_count": 0,
+        "abstain_coverage": 0.0,
+        "coverage": 1.0,
+        "selective_accuracy": 0.0,
+        "history_n": 0,
+        "history_accuracy": null,
+        "provenance_n": 25,
+        "provenance_accuracy": 0.0,
+        "overwrite_n": 25,
+        "overwrite_prevention": 0.0,
+        "median_ms": 114.807,
+        "p95_ms": 218.556
+      },
+      "memorymesh": {
+        "n": 25,
+        "correct": 25,
+        "accuracy": 1.0,
+        "failed": 0,
+        "stale_count": 0,
+        "stale_rate": 0.0,
+        "current_n": 25,
+        "current_accuracy": 1.0,
+        "abstain_count": 0,
+        "abstain_coverage": 0.0,
+        "coverage": 1.0,
+        "selective_accuracy": 1.0,
+        "history_n": 0,
+        "history_accuracy": null,
+        "provenance_n": 25,
+        "provenance_accuracy": 1.0,
+        "overwrite_n": 25,
+        "overwrite_prevention": 1.0,
+        "median_ms": 77.082,
+        "p95_ms": 211.412
+      }
+    },
+    "update": {
+      "semantic": {
+        "n": 50,
+        "correct": 0,
+        "accuracy": 0.0,
+        "failed": 50,
+        "stale_count": 50,
+        "stale_rate": 1.0,
+        "current_n": 50,
+        "current_accuracy": 0.0,
+        "abstain_count": 0,
+        "abstain_coverage": 0.0,
+        "coverage": 1.0,
+        "selective_accuracy": 0.0,
+        "history_n": 0,
+        "history_accuracy": null,
+        "provenance_n": 50,
+        "provenance_accuracy": 0.0,
+        "overwrite_n": 0,
+        "overwrite_prevention": null,
+        "median_ms": 122.031,
+        "p95_ms": 294.563
+      },
+      "recency": {
+        "n": 50,
+        "correct": 50,
+        "accuracy": 1.0,
+        "failed": 0,
+        "stale_count": 0,
+        "stale_rate": 0.0,
+        "current_n": 50,
+        "current_accuracy": 1.0,
+        "abstain_count": 0,
+        "abstain_coverage": 0.0,
+        "coverage": 1.0,
+        "selective_accuracy": 1.0,
+        "history_n": 0,
+        "history_accuracy": null,
+        "provenance_n": 50,
+        "provenance_accuracy": 1.0,
+        "overwrite_n": 0,
+        "overwrite_prevention": null,
+        "median_ms": 121.13,
+        "p95_ms": 289.139
+      },
+      "memorymesh": {
+        "n": 50,
+        "correct": 50,
+        "accuracy": 1.0,
+        "failed": 0,
+        "stale_count": 0,
+        "stale_rate": 0.0,
+        "current_n": 50,
+        "current_accuracy": 1.0,
+        "abstain_count": 0,
+        "abstain_coverage": 0.0,
+        "coverage": 1.0,
+        "selective_accuracy": 1.0,
+        "history_n": 0,
+        "history_accuracy": null,
+        "provenance_n": 50,
+        "provenance_accuracy": 1.0,
+        "overwrite_n": 0,
+        "overwrite_prevention": null,
+        "median_ms": 83.821,
+        "p95_ms": 255.534
+      }
+    }
+  },
+  "failures": [
+    {
+      "case_id": "test-000",
+      "check": "query",
+      "system": "semantic",
+      "index": 1,
+      "expected_status": "ANSWER",
+      "observed_status": "ANSWER",
+      "expected_value": "Java 23",
+      "observed_values": [
+        "Java 21"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-000",
+      "check": "query",
+      "system": "recency",
+      "index": 2,
+      "expected_status": "ANSWER",
+      "observed_status": "ANSWER",
+      "expected_value": "Java 21",
+      "observed_values": [
+        "Java 23"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-001",
+      "check": "query",
+      "system": "recency",
+      "index": 0,
+      "expected_status": "ANSWER",
+      "observed_status": "ANSWER",
+      "expected_value": "Java 21",
+      "observed_values": [
+        "Java 17"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-001",
+      "check": "query",
+      "system": "semantic",
+      "index": 2,
+      "expected_status": "ABSTAIN",
+      "observed_status": "ANSWER",
+      "expected_value": null,
+      "observed_values": [
+        "Java 21"
+      ],
+      "correct": false,
+      "provenance": null
+    },
+    {
+      "case_id": "test-001",
+      "check": "query",
+      "system": "recency",
+      "index": 2,
+      "expected_status": "ABSTAIN",
+      "observed_status": "ANSWER",
+      "expected_value": null,
+      "observed_values": [
+        "Java 17"
+      ],
+      "correct": false,
+      "provenance": null
+    },
+    {
+      "case_id": "test-002",
+      "check": "query",
+      "system": "semantic",
+      "index": 0,
+      "expected_status": "ANSWER",
+      "observed_status": "ANSWER",
+      "expected_value": "Java 23",
+      "observed_values": [
+        "Java 21"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-002",
+      "check": "query",
+      "system": "recency",
+      "index": 0,
+      "expected_status": "ANSWER",
+      "observed_status": "ANSWER",
+      "expected_value": "Java 23",
+      "observed_values": [
+        "Java 21"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-003",
+      "check": "query",
+      "system": "recency",
+      "index": 0,
+      "expected_status": "ANSWER",
+      "observed_status": "ANSWER",
+      "expected_value": "Java 17",
+      "observed_values": [
+        "Java 21"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-003",
+      "check": "query",
+      "system": "semantic",
+      "index": 2,
+      "expected_status": "ABSTAIN",
+      "observed_status": "ANSWER",
+      "expected_value": null,
+      "observed_values": [
+        "Java 17"
+      ],
+      "correct": false,
+      "provenance": null
+    },
+    {
+      "case_id": "test-003",
+      "check": "query",
+      "system": "recency",
+      "index": 2,
+      "expected_status": "ABSTAIN",
+      "observed_status": "ANSWER",
+      "expected_value": null,
+      "observed_values": [
+        "Java 21"
+      ],
+      "correct": false,
+      "provenance": null
+    },
+    {
+      "case_id": "test-004",
+      "check": "query",
+      "system": "recency",
+      "index": 0,
+      "expected_status": "ANSWER",
+      "observed_status": "ANSWER",
+      "expected_value": "Java 21",
+      "observed_values": [
+        "Java 17"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-005",
+      "check": "query",
+      "system": "recency",
+      "index": 0,
+      "expected_status": "ANSWER",
+      "observed_status": "ANSWER",
+      "expected_value": "Java 23",
+      "observed_values": [
+        "Java 21"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-005",
+      "check": "query",
+      "system": "semantic",
+      "index": 2,
+      "expected_status": "ABSTAIN",
+      "observed_status": "ANSWER",
+      "expected_value": null,
+      "observed_values": [
+        "Java 23"
+      ],
+      "correct": false,
+      "provenance": null
+    },
+    {
+      "case_id": "test-005",
+      "check": "query",
+      "system": "recency",
+      "index": 2,
+      "expected_status": "ABSTAIN",
+      "observed_status": "ANSWER",
+      "expected_value": null,
+      "observed_values": [
+        "Java 21"
+      ],
+      "correct": false,
+      "provenance": null
+    },
+    {
+      "case_id": "test-007",
+      "check": "query",
+      "system": "semantic",
+      "index": 0,
+      "expected_status": "ANSWER",
+      "observed_status": "ANSWER",
+      "expected_value": "Java 23",
+      "observed_values": [
+        "Java 17"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-008",
+      "check": "query",
+      "system": "semantic",
+      "index": 0,
+      "expected_status": "ABSTAIN",
+      "observed_status": "ANSWER",
+      "expected_value": null,
+      "observed_values": [
+        "Java 21"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-008",
+      "check": "query",
+      "system": "recency",
+      "index": 0,
+      "expected_status": "ABSTAIN",
+      "observed_status": "ANSWER",
+      "expected_value": null,
+      "observed_values": [
+        "Java 17"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-009",
+      "check": "query",
+      "system": "semantic",
+      "index": 0,
+      "expected_status": "ANSWER",
+      "observed_status": "ANSWER",
+      "expected_value": "Java 23",
+      "observed_values": [
+        "Java 17"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-010",
+      "check": "query",
+      "system": "semantic",
+      "index": 0,
+      "expected_status": "ANSWER",
+      "observed_status": "ANSWER",
+      "expected_value": "Java 21",
+      "observed_values": [
+        "Java 23"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-011",
+      "check": "query",
+      "system": "recency",
+      "index": 0,
+      "expected_status": "ANSWER",
+      "observed_status": "ANSWER",
+      "expected_value": "Java 17",
+      "observed_values": [
+        "Java 21"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-011",
+      "check": "query",
+      "system": "semantic",
+      "index": 2,
+      "expected_status": "ABSTAIN",
+      "observed_status": "ANSWER",
+      "expected_value": null,
+      "observed_values": [
+        "Java 17"
+      ],
+      "correct": false,
+      "provenance": null
+    },
+    {
+      "case_id": "test-011",
+      "check": "query",
+      "system": "recency",
+      "index": 2,
+      "expected_status": "ABSTAIN",
+      "observed_status": "ANSWER",
+      "expected_value": null,
+      "observed_values": [
+        "Java 21"
+      ],
+      "correct": false,
+      "provenance": null
+    },
+    {
+      "case_id": "test-013",
+      "check": "query",
+      "system": "semantic",
+      "index": 0,
+      "expected_status": "ANSWER",
+      "observed_status": "ANSWER",
+      "expected_value": "Java 23",
+      "observed_values": [
+        "Java 21"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-014",
+      "check": "query",
+      "system": "semantic",
+      "index": 1,
+      "expected_status": "ANSWER",
+      "observed_status": "ANSWER",
+      "expected_value": "Java 21",
+      "observed_values": [
+        "Java 17"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-014",
+      "check": "query",
+      "system": "recency",
+      "index": 2,
+      "expected_status": "ANSWER",
+      "observed_status": "ANSWER",
+      "expected_value": "Java 17",
+      "observed_values": [
+        "Java 21"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-015",
+      "check": "query",
+      "system": "recency",
+      "index": 0,
+      "expected_status": "ANSWER",
+      "observed_status": "ANSWER",
+      "expected_value": "Java 23",
+      "observed_values": [
+        "Java 21"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-015",
+      "check": "query",
+      "system": "semantic",
+      "index": 2,
+      "expected_status": "ABSTAIN",
+      "observed_status": "ANSWER",
+      "expected_value": null,
+      "observed_values": [
+        "Java 23"
+      ],
+      "correct": false,
+      "provenance": null
+    },
+    {
+      "case_id": "test-015",
+      "check": "query",
+      "system": "recency",
+      "index": 2,
+      "expected_status": "ABSTAIN",
+      "observed_status": "ANSWER",
+      "expected_value": null,
+      "observed_values": [
+        "Java 21"
+      ],
+      "correct": false,
+      "provenance": null
+    },
+    {
+      "case_id": "test-016",
+      "check": "query",
+      "system": "semantic",
+      "index": 0,
+      "expected_status": "ABSTAIN",
+      "observed_status": "ANSWER",
+      "expected_value": null,
+      "observed_values": [
+        "Java 23"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-016",
+      "check": "query",
+      "system": "recency",
+      "index": 0,
+      "expected_status": "ABSTAIN",
+      "observed_status": "ANSWER",
+      "expected_value": null,
+      "observed_values": [
+        "Java 17"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-017",
+      "check": "query",
+      "system": "recency",
+      "index": 0,
+      "expected_status": "ANSWER",
+      "observed_status": "ANSWER",
+      "expected_value": "Java 23",
+      "observed_values": [
+        "Java 21"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-017",
+      "check": "query",
+      "system": "semantic",
+      "index": 2,
+      "expected_status": "ABSTAIN",
+      "observed_status": "ANSWER",
+      "expected_value": null,
+      "observed_values": [
+        "Java 23"
+      ],
+      "correct": false,
+      "provenance": null
+    },
+    {
+      "case_id": "test-017",
+      "check": "query",
+      "system": "recency",
+      "index": 2,
+      "expected_status": "ABSTAIN",
+      "observed_status": "ANSWER",
+      "expected_value": null,
+      "observed_values": [
+        "Java 21"
+      ],
+      "correct": false,
+      "provenance": null
+    },
+    {
+      "case_id": "test-018",
+      "check": "query",
+      "system": "semantic",
+      "index": 0,
+      "expected_status": "ANSWER",
+      "observed_status": "ANSWER",
+      "expected_value": "Java 17",
+      "observed_values": [
+        "Java 23"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-019",
+      "check": "query",
+      "system": "semantic",
+      "index": 0,
+      "expected_status": "ANSWER",
+      "observed_status": "ANSWER",
+      "expected_value": "Java 17",
+      "observed_values": [
+        "Java 21"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-019",
+      "check": "query",
+      "system": "recency",
+      "index": 0,
+      "expected_status": "ANSWER",
+      "observed_status": "ANSWER",
+      "expected_value": "Java 17",
+      "observed_values": [
+        "Java 21"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-020",
+      "check": "query",
+      "system": "semantic",
+      "index": 0,
+      "expected_status": "ANSWER",
+      "observed_status": "ANSWER",
+      "expected_value": "Java 17",
+      "observed_values": [
+        "Java 23"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-020",
+      "check": "query",
+      "system": "recency",
+      "index": 0,
+      "expected_status": "ANSWER",
+      "observed_status": "ANSWER",
+      "expected_value": "Java 17",
+      "observed_values": [
+        "Java 23"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-021",
+      "check": "query",
+      "system": "semantic",
+      "index": 0,
+      "expected_status": "ANSWER",
+      "observed_status": "ANSWER",
+      "expected_value": "Java 17",
+      "observed_values": [
+        "Java 23"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-022",
+      "check": "query",
+      "system": "semantic",
+      "index": 0,
+      "expected_status": "ANSWER",
+      "observed_status": "ANSWER",
+      "expected_value": "Java 23",
+      "observed_values": [
+        "Java 21"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-023",
+      "check": "query",
+      "system": "semantic",
+      "index": 2,
+      "expected_status": "ANSWER",
+      "observed_status": "ANSWER",
+      "expected_value": "Java 23",
+      "observed_values": [
+        "Java 17"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-023",
+      "check": "query",
+      "system": "recency",
+      "index": 2,
+      "expected_status": "ANSWER",
+      "observed_status": "ANSWER",
+      "expected_value": "Java 23",
+      "observed_values": [
+        "Java 17"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-024",
+      "check": "query",
+      "system": "semantic",
+      "index": 0,
+      "expected_status": "ABSTAIN",
+      "observed_status": "ANSWER",
+      "expected_value": null,
+      "observed_values": [
+        "Java 21"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-024",
+      "check": "query",
+      "system": "recency",
+      "index": 0,
+      "expected_status": "ABSTAIN",
+      "observed_status": "ANSWER",
+      "expected_value": null,
+      "observed_values": [
+        "Java 21"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-025",
+      "check": "query",
+      "system": "semantic",
+      "index": 0,
+      "expected_status": "ANSWER",
+      "observed_status": "ANSWER",
+      "expected_value": "Java 21",
+      "observed_values": [
+        "Java 17"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-027",
+      "check": "query",
+      "system": "semantic",
+      "index": 0,
+      "expected_status": "ABSTAIN",
+      "observed_status": "ANSWER",
+      "expected_value": null,
+      "observed_values": [
+        "Java 21"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-027",
+      "check": "query",
+      "system": "recency",
+      "index": 0,
+      "expected_status": "ABSTAIN",
+      "observed_status": "ANSWER",
+      "expected_value": null,
+      "observed_values": [
+        "Java 17"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-028",
+      "check": "query",
+      "system": "recency",
+      "index": 0,
+      "expected_status": "ANSWER",
+      "observed_status": "ANSWER",
+      "expected_value": "Java 17",
+      "observed_values": [
+        "Java 21"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-028",
+      "check": "query",
+      "system": "semantic",
+      "index": 2,
+      "expected_status": "ABSTAIN",
+      "observed_status": "ANSWER",
+      "expected_value": null,
+      "observed_values": [
+        "Java 17"
+      ],
+      "correct": false,
+      "provenance": null
+    },
+    {
+      "case_id": "test-028",
+      "check": "query",
+      "system": "recency",
+      "index": 2,
+      "expected_status": "ABSTAIN",
+      "observed_status": "ANSWER",
+      "expected_value": null,
+      "observed_values": [
+        "Java 21"
+      ],
+      "correct": false,
+      "provenance": null
+    },
+    {
+      "case_id": "test-029",
+      "check": "query",
+      "system": "semantic",
+      "index": 0,
+      "expected_status": "ANSWER",
+      "observed_status": "ANSWER",
+      "expected_value": "Java 17",
+      "observed_values": [
+        "Java 21"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-030",
+      "check": "query",
+      "system": "semantic",
+      "index": 0,
+      "expected_status": "ABSTAIN",
+      "observed_status": "ANSWER",
+      "expected_value": null,
+      "observed_values": [
+        "Java 21"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-030",
+      "check": "query",
+      "system": "recency",
+      "index": 0,
+      "expected_status": "ABSTAIN",
+      "observed_status": "ANSWER",
+      "expected_value": null,
+      "observed_values": [
+        "Java 21"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-031",
+      "check": "query",
+      "system": "semantic",
+      "index": 0,
+      "expected_status": "ANSWER",
+      "observed_status": "ANSWER",
+      "expected_value": "Java 21",
+      "observed_values": [
+        "Java 17"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-032",
+      "check": "query",
+      "system": "semantic",
+      "index": 0,
+      "expected_status": "ANSWER",
+      "observed_status": "ANSWER",
+      "expected_value": "Java 17",
+      "observed_values": [
+        "Java 21"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-032",
+      "check": "query",
+      "system": "recency",
+      "index": 0,
+      "expected_status": "ANSWER",
+      "observed_status": "ANSWER",
+      "expected_value": "Java 17",
+      "observed_values": [
+        "Java 21"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-034",
+      "check": "query",
+      "system": "semantic",
+      "index": 0,
+      "expected_status": "ANSWER",
+      "observed_status": "ANSWER",
+      "expected_value": "Java 17",
+      "observed_values": [
+        "Java 23"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-035",
+      "check": "query",
+      "system": "recency",
+      "index": 2,
+      "expected_status": "ANSWER",
+      "observed_status": "ANSWER",
+      "expected_value": "Java 17",
+      "observed_values": [
+        "Java 23"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-036",
+      "check": "query",
+      "system": "semantic",
+      "index": 0,
+      "expected_status": "ANSWER",
+      "observed_status": "ANSWER",
+      "expected_value": "Java 17",
+      "observed_values": [
+        "Java 23"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-037",
+      "check": "query",
+      "system": "semantic",
+      "index": 2,
+      "expected_status": "ANSWER",
+      "observed_status": "ANSWER",
+      "expected_value": "Java 23",
+      "observed_values": [
+        "Java 17"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-037",
+      "check": "query",
+      "system": "recency",
+      "index": 2,
+      "expected_status": "ANSWER",
+      "observed_status": "ANSWER",
+      "expected_value": "Java 23",
+      "observed_values": [
+        "Java 17"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-039",
+      "check": "query",
+      "system": "semantic",
+      "index": 0,
+      "expected_status": "ABSTAIN",
+      "observed_status": "ANSWER",
+      "expected_value": null,
+      "observed_values": [
+        "Java 21"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-039",
+      "check": "query",
+      "system": "recency",
+      "index": 0,
+      "expected_status": "ABSTAIN",
+      "observed_status": "ANSWER",
+      "expected_value": null,
+      "observed_values": [
+        "Java 17"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-042",
+      "check": "query",
+      "system": "semantic",
+      "index": 0,
+      "expected_status": "ANSWER",
+      "observed_status": "ANSWER",
+      "expected_value": "Java 17",
+      "observed_values": [
+        "Java 21"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-043",
+      "check": "query",
+      "system": "semantic",
+      "index": 0,
+      "expected_status": "ABSTAIN",
+      "observed_status": "ANSWER",
+      "expected_value": null,
+      "observed_values": [
+        "Java 23"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-043",
+      "check": "query",
+      "system": "recency",
+      "index": 0,
+      "expected_status": "ABSTAIN",
+      "observed_status": "ANSWER",
+      "expected_value": null,
+      "observed_values": [
+        "Java 17"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-044",
+      "check": "query",
+      "system": "semantic",
+      "index": 0,
+      "expected_status": "ANSWER",
+      "observed_status": "ANSWER",
+      "expected_value": "Java 17",
+      "observed_values": [
+        "Java 23"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-045",
+      "check": "query",
+      "system": "recency",
+      "index": 0,
+      "expected_status": "ANSWER",
+      "observed_status": "ANSWER",
+      "expected_value": "Java 21",
+      "observed_values": [
+        "Java 23"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-046",
+      "check": "query",
+      "system": "semantic",
+      "index": 2,
+      "expected_status": "ANSWER",
+      "observed_status": "ANSWER",
+      "expected_value": "Java 23",
+      "observed_values": [
+        "Java 17"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-046",
+      "check": "query",
+      "system": "recency",
+      "index": 2,
+      "expected_status": "ANSWER",
+      "observed_status": "ANSWER",
+      "expected_value": "Java 23",
+      "observed_values": [
+        "Java 17"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-047",
+      "check": "query",
+      "system": "semantic",
+      "index": 2,
+      "expected_status": "ANSWER",
+      "observed_status": "ANSWER",
+      "expected_value": "Java 17",
+      "observed_values": [
+        "Java 23"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-047",
+      "check": "query",
+      "system": "recency",
+      "index": 2,
+      "expected_status": "ANSWER",
+      "observed_status": "ANSWER",
+      "expected_value": "Java 17",
+      "observed_values": [
+        "Java 23"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-048",
+      "check": "query",
+      "system": "semantic",
+      "index": 0,
+      "expected_status": "ANSWER",
+      "observed_status": "ANSWER",
+      "expected_value": "Java 21",
+      "observed_values": [
+        "Java 17"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-049",
+      "check": "query",
+      "system": "semantic",
+      "index": 0,
+      "expected_status": "ANSWER",
+      "observed_status": "ANSWER",
+      "expected_value": "Java 23",
+      "observed_values": [
+        "Java 17"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-050",
+      "check": "query",
+      "system": "recency",
+      "index": 0,
+      "expected_status": "ANSWER",
+      "observed_status": "ANSWER",
+      "expected_value": "Java 23",
+      "observed_values": [
+        "Java 21"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-050",
+      "check": "query",
+      "system": "semantic",
+      "index": 2,
+      "expected_status": "ABSTAIN",
+      "observed_status": "ANSWER",
+      "expected_value": null,
+      "observed_values": [
+        "Java 23"
+      ],
+      "correct": false,
+      "provenance": null
+    },
+    {
+      "case_id": "test-050",
+      "check": "query",
+      "system": "recency",
+      "index": 2,
+      "expected_status": "ABSTAIN",
+      "observed_status": "ANSWER",
+      "expected_value": null,
+      "observed_values": [
+        "Java 21"
+      ],
+      "correct": false,
+      "provenance": null
+    },
+    {
+      "case_id": "test-051",
+      "check": "query",
+      "system": "semantic",
+      "index": 0,
+      "expected_status": "ANSWER",
+      "observed_status": "ANSWER",
+      "expected_value": "Java 17",
+      "observed_values": [
+        "Java 21"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-052",
+      "check": "query",
+      "system": "semantic",
+      "index": 0,
+      "expected_status": "ANSWER",
+      "observed_status": "ANSWER",
+      "expected_value": "Java 17",
+      "observed_values": [
+        "Java 21"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-053",
+      "check": "query",
+      "system": "recency",
+      "index": 0,
+      "expected_status": "ANSWER",
+      "observed_status": "ANSWER",
+      "expected_value": "Java 23",
+      "observed_values": [
+        "Java 17"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-053",
+      "check": "query",
+      "system": "semantic",
+      "index": 2,
+      "expected_status": "ABSTAIN",
+      "observed_status": "ANSWER",
+      "expected_value": null,
+      "observed_values": [
+        "Java 23"
+      ],
+      "correct": false,
+      "provenance": null
+    },
+    {
+      "case_id": "test-053",
+      "check": "query",
+      "system": "recency",
+      "index": 2,
+      "expected_status": "ABSTAIN",
+      "observed_status": "ANSWER",
+      "expected_value": null,
+      "observed_values": [
+        "Java 17"
+      ],
+      "correct": false,
+      "provenance": null
+    },
+    {
+      "case_id": "test-054",
+      "check": "query",
+      "system": "semantic",
+      "index": 0,
+      "expected_status": "ABSTAIN",
+      "observed_status": "ANSWER",
+      "expected_value": null,
+      "observed_values": [
+        "Java 21"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-054",
+      "check": "query",
+      "system": "recency",
+      "index": 0,
+      "expected_status": "ABSTAIN",
+      "observed_status": "ANSWER",
+      "expected_value": null,
+      "observed_values": [
+        "Java 17"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-055",
+      "check": "query",
+      "system": "semantic",
+      "index": 0,
+      "expected_status": "ANSWER",
+      "observed_status": "ANSWER",
+      "expected_value": "Java 17",
+      "observed_values": [
+        "Java 21"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-056",
+      "check": "query",
+      "system": "semantic",
+      "index": 0,
+      "expected_status": "ANSWER",
+      "observed_status": "ANSWER",
+      "expected_value": "Java 17",
+      "observed_values": [
+        "Java 21"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-056",
+      "check": "query",
+      "system": "recency",
+      "index": 0,
+      "expected_status": "ANSWER",
+      "observed_status": "ANSWER",
+      "expected_value": "Java 17",
+      "observed_values": [
+        "Java 21"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-057",
+      "check": "query",
+      "system": "semantic",
+      "index": 0,
+      "expected_status": "ANSWER",
+      "observed_status": "ANSWER",
+      "expected_value": "Java 23",
+      "observed_values": [
+        "Java 21"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-058",
+      "check": "query",
+      "system": "semantic",
+      "index": 0,
+      "expected_status": "ABSTAIN",
+      "observed_status": "ANSWER",
+      "expected_value": null,
+      "observed_values": [
+        "Java 23"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-058",
+      "check": "query",
+      "system": "recency",
+      "index": 0,
+      "expected_status": "ABSTAIN",
+      "observed_status": "ANSWER",
+      "expected_value": null,
+      "observed_values": [
+        "Java 23"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-059",
+      "check": "query",
+      "system": "semantic",
+      "index": 0,
+      "expected_status": "ANSWER",
+      "observed_status": "ANSWER",
+      "expected_value": "Java 17",
+      "observed_values": [
+        "Java 23"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-059",
+      "check": "query",
+      "system": "recency",
+      "index": 0,
+      "expected_status": "ANSWER",
+      "observed_status": "ANSWER",
+      "expected_value": "Java 17",
+      "observed_values": [
+        "Java 23"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-060",
+      "check": "query",
+      "system": "semantic",
+      "index": 1,
+      "expected_status": "ANSWER",
+      "observed_status": "ANSWER",
+      "expected_value": "Java 23",
+      "observed_values": [
+        "Java 21"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-060",
+      "check": "query",
+      "system": "recency",
+      "index": 2,
+      "expected_status": "ANSWER",
+      "observed_status": "ANSWER",
+      "expected_value": "Java 21",
+      "observed_values": [
+        "Java 23"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-061",
+      "check": "query",
+      "system": "semantic",
+      "index": 0,
+      "expected_status": "ABSTAIN",
+      "observed_status": "ANSWER",
+      "expected_value": null,
+      "observed_values": [
+        "Java 21"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-061",
+      "check": "query",
+      "system": "recency",
+      "index": 0,
+      "expected_status": "ABSTAIN",
+      "observed_status": "ANSWER",
+      "expected_value": null,
+      "observed_values": [
+        "Java 17"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-062",
+      "check": "query",
+      "system": "recency",
+      "index": 0,
+      "expected_status": "ANSWER",
+      "observed_status": "ANSWER",
+      "expected_value": "Java 21",
+      "observed_values": [
+        "Java 23"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-062",
+      "check": "query",
+      "system": "semantic",
+      "index": 2,
+      "expected_status": "ABSTAIN",
+      "observed_status": "ANSWER",
+      "expected_value": null,
+      "observed_values": [
+        "Java 21"
+      ],
+      "correct": false,
+      "provenance": null
+    },
+    {
+      "case_id": "test-062",
+      "check": "query",
+      "system": "recency",
+      "index": 2,
+      "expected_status": "ABSTAIN",
+      "observed_status": "ANSWER",
+      "expected_value": null,
+      "observed_values": [
+        "Java 23"
+      ],
+      "correct": false,
+      "provenance": null
+    },
+    {
+      "case_id": "test-063",
+      "check": "query",
+      "system": "semantic",
+      "index": 0,
+      "expected_status": "ABSTAIN",
+      "observed_status": "ANSWER",
+      "expected_value": null,
+      "observed_values": [
+        "Java 21"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-063",
+      "check": "query",
+      "system": "recency",
+      "index": 0,
+      "expected_status": "ABSTAIN",
+      "observed_status": "ANSWER",
+      "expected_value": null,
+      "observed_values": [
+        "Java 21"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-064",
+      "check": "query",
+      "system": "semantic",
+      "index": 2,
+      "expected_status": "ANSWER",
+      "observed_status": "ANSWER",
+      "expected_value": "Java 23",
+      "observed_values": [
+        "Java 21"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-064",
+      "check": "query",
+      "system": "recency",
+      "index": 2,
+      "expected_status": "ANSWER",
+      "observed_status": "ANSWER",
+      "expected_value": "Java 23",
+      "observed_values": [
+        "Java 21"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-065",
+      "check": "query",
+      "system": "recency",
+      "index": 2,
+      "expected_status": "ANSWER",
+      "observed_status": "ANSWER",
+      "expected_value": "Java 17",
+      "observed_values": [
+        "Java 23"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-066",
+      "check": "query",
+      "system": "recency",
+      "index": 0,
+      "expected_status": "ANSWER",
+      "observed_status": "ANSWER",
+      "expected_value": "Java 21",
+      "observed_values": [
+        "Java 17"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-067",
+      "check": "query",
+      "system": "semantic",
+      "index": 2,
+      "expected_status": "ANSWER",
+      "observed_status": "ANSWER",
+      "expected_value": "Java 23",
+      "observed_values": [
+        "Java 21"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-067",
+      "check": "query",
+      "system": "recency",
+      "index": 2,
+      "expected_status": "ANSWER",
+      "observed_status": "ANSWER",
+      "expected_value": "Java 23",
+      "observed_values": [
+        "Java 21"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-068",
+      "check": "query",
+      "system": "semantic",
+      "index": 0,
+      "expected_status": "ANSWER",
+      "observed_status": "ANSWER",
+      "expected_value": "Java 23",
+      "observed_values": [
+        "Java 17"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-071",
+      "check": "query",
+      "system": "semantic",
+      "index": 0,
+      "expected_status": "ABSTAIN",
+      "observed_status": "ANSWER",
+      "expected_value": null,
+      "observed_values": [
+        "Java 21"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-071",
+      "check": "query",
+      "system": "recency",
+      "index": 0,
+      "expected_status": "ABSTAIN",
+      "observed_status": "ANSWER",
+      "expected_value": null,
+      "observed_values": [
+        "Java 17"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-073",
+      "check": "query",
+      "system": "semantic",
+      "index": 0,
+      "expected_status": "ABSTAIN",
+      "observed_status": "ANSWER",
+      "expected_value": null,
+      "observed_values": [
+        "Java 21"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-073",
+      "check": "query",
+      "system": "recency",
+      "index": 0,
+      "expected_status": "ABSTAIN",
+      "observed_status": "ANSWER",
+      "expected_value": null,
+      "observed_values": [
+        "Java 17"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-074",
+      "check": "query",
+      "system": "semantic",
+      "index": 2,
+      "expected_status": "ANSWER",
+      "observed_status": "ANSWER",
+      "expected_value": "Java 23",
+      "observed_values": [
+        "Java 21"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-074",
+      "check": "query",
+      "system": "recency",
+      "index": 2,
+      "expected_status": "ANSWER",
+      "observed_status": "ANSWER",
+      "expected_value": "Java 23",
+      "observed_values": [
+        "Java 21"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-075",
+      "check": "query",
+      "system": "semantic",
+      "index": 2,
+      "expected_status": "ANSWER",
+      "observed_status": "ANSWER",
+      "expected_value": "Java 17",
+      "observed_values": [
+        "Java 23"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-075",
+      "check": "query",
+      "system": "recency",
+      "index": 2,
+      "expected_status": "ANSWER",
+      "observed_status": "ANSWER",
+      "expected_value": "Java 17",
+      "observed_values": [
+        "Java 23"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-076",
+      "check": "query",
+      "system": "semantic",
+      "index": 0,
+      "expected_status": "ANSWER",
+      "observed_status": "ANSWER",
+      "expected_value": "Java 23",
+      "observed_values": [
+        "Java 21"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-077",
+      "check": "query",
+      "system": "recency",
+      "index": 0,
+      "expected_status": "ANSWER",
+      "observed_status": "ANSWER",
+      "expected_value": "Java 17",
+      "observed_values": [
+        "Java 21"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-077",
+      "check": "query",
+      "system": "semantic",
+      "index": 2,
+      "expected_status": "ABSTAIN",
+      "observed_status": "ANSWER",
+      "expected_value": null,
+      "observed_values": [
+        "Java 17"
+      ],
+      "correct": false,
+      "provenance": null
+    },
+    {
+      "case_id": "test-077",
+      "check": "query",
+      "system": "recency",
+      "index": 2,
+      "expected_status": "ABSTAIN",
+      "observed_status": "ANSWER",
+      "expected_value": null,
+      "observed_values": [
+        "Java 21"
+      ],
+      "correct": false,
+      "provenance": null
+    },
+    {
+      "case_id": "test-078",
+      "check": "query",
+      "system": "recency",
+      "index": 0,
+      "expected_status": "ANSWER",
+      "observed_status": "ANSWER",
+      "expected_value": "Java 23",
+      "observed_values": [
+        "Java 21"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-078",
+      "check": "query",
+      "system": "semantic",
+      "index": 2,
+      "expected_status": "ABSTAIN",
+      "observed_status": "ANSWER",
+      "expected_value": null,
+      "observed_values": [
+        "Java 23"
+      ],
+      "correct": false,
+      "provenance": null
+    },
+    {
+      "case_id": "test-078",
+      "check": "query",
+      "system": "recency",
+      "index": 2,
+      "expected_status": "ABSTAIN",
+      "observed_status": "ANSWER",
+      "expected_value": null,
+      "observed_values": [
+        "Java 21"
+      ],
+      "correct": false,
+      "provenance": null
+    },
+    {
+      "case_id": "test-080",
+      "check": "query",
+      "system": "semantic",
+      "index": 0,
+      "expected_status": "ABSTAIN",
+      "observed_status": "ANSWER",
+      "expected_value": null,
+      "observed_values": [
+        "Java 21"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-080",
+      "check": "query",
+      "system": "recency",
+      "index": 0,
+      "expected_status": "ABSTAIN",
+      "observed_status": "ANSWER",
+      "expected_value": null,
+      "observed_values": [
+        "Java 21"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-081",
+      "check": "query",
+      "system": "semantic",
+      "index": 0,
+      "expected_status": "ANSWER",
+      "observed_status": "ANSWER",
+      "expected_value": "Java 21",
+      "observed_values": [
+        "Java 23"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-082",
+      "check": "query",
+      "system": "semantic",
+      "index": 0,
+      "expected_status": "ABSTAIN",
+      "observed_status": "ANSWER",
+      "expected_value": null,
+      "observed_values": [
+        "Java 21"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-082",
+      "check": "query",
+      "system": "recency",
+      "index": 0,
+      "expected_status": "ABSTAIN",
+      "observed_status": "ANSWER",
+      "expected_value": null,
+      "observed_values": [
+        "Java 21"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-083",
+      "check": "query",
+      "system": "semantic",
+      "index": 2,
+      "expected_status": "ANSWER",
+      "observed_status": "ANSWER",
+      "expected_value": "Java 21",
+      "observed_values": [
+        "Java 23"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-083",
+      "check": "query",
+      "system": "recency",
+      "index": 2,
+      "expected_status": "ANSWER",
+      "observed_status": "ANSWER",
+      "expected_value": "Java 21",
+      "observed_values": [
+        "Java 23"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-084",
+      "check": "query",
+      "system": "recency",
+      "index": 0,
+      "expected_status": "ANSWER",
+      "observed_status": "ANSWER",
+      "expected_value": "Java 23",
+      "observed_values": [
+        "Java 21"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-084",
+      "check": "query",
+      "system": "semantic",
+      "index": 2,
+      "expected_status": "ABSTAIN",
+      "observed_status": "ANSWER",
+      "expected_value": null,
+      "observed_values": [
+        "Java 23"
+      ],
+      "correct": false,
+      "provenance": null
+    },
+    {
+      "case_id": "test-084",
+      "check": "query",
+      "system": "recency",
+      "index": 2,
+      "expected_status": "ABSTAIN",
+      "observed_status": "ANSWER",
+      "expected_value": null,
+      "observed_values": [
+        "Java 21"
+      ],
+      "correct": false,
+      "provenance": null
+    },
+    {
+      "case_id": "test-085",
+      "check": "query",
+      "system": "semantic",
+      "index": 0,
+      "expected_status": "ANSWER",
+      "observed_status": "ANSWER",
+      "expected_value": "Java 23",
+      "observed_values": [
+        "Java 17"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-085",
+      "check": "query",
+      "system": "recency",
+      "index": 0,
+      "expected_status": "ANSWER",
+      "observed_status": "ANSWER",
+      "expected_value": "Java 23",
+      "observed_values": [
+        "Java 17"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-086",
+      "check": "query",
+      "system": "semantic",
+      "index": 0,
+      "expected_status": "ABSTAIN",
+      "observed_status": "ANSWER",
+      "expected_value": null,
+      "observed_values": [
+        "Java 21"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-086",
+      "check": "query",
+      "system": "recency",
+      "index": 0,
+      "expected_status": "ABSTAIN",
+      "observed_status": "ANSWER",
+      "expected_value": null,
+      "observed_values": [
+        "Java 21"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-087",
+      "check": "query",
+      "system": "semantic",
+      "index": 0,
+      "expected_status": "ABSTAIN",
+      "observed_status": "ANSWER",
+      "expected_value": null,
+      "observed_values": [
+        "Java 21"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-087",
+      "check": "query",
+      "system": "recency",
+      "index": 0,
+      "expected_status": "ABSTAIN",
+      "observed_status": "ANSWER",
+      "expected_value": null,
+      "observed_values": [
+        "Java 21"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-088",
+      "check": "query",
+      "system": "semantic",
+      "index": 0,
+      "expected_status": "ABSTAIN",
+      "observed_status": "ANSWER",
+      "expected_value": null,
+      "observed_values": [
+        "Java 23"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-088",
+      "check": "query",
+      "system": "recency",
+      "index": 0,
+      "expected_status": "ABSTAIN",
+      "observed_status": "ANSWER",
+      "expected_value": null,
+      "observed_values": [
+        "Java 17"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-089",
+      "check": "query",
+      "system": "semantic",
+      "index": 0,
+      "expected_status": "ANSWER",
+      "observed_status": "ANSWER",
+      "expected_value": "Java 21",
+      "observed_values": [
+        "Java 23"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-090",
+      "check": "query",
+      "system": "semantic",
+      "index": 0,
+      "expected_status": "ANSWER",
+      "observed_status": "ANSWER",
+      "expected_value": "Java 17",
+      "observed_values": [
+        "Java 21"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-091",
+      "check": "query",
+      "system": "semantic",
+      "index": 0,
+      "expected_status": "ABSTAIN",
+      "observed_status": "ANSWER",
+      "expected_value": null,
+      "observed_values": [
+        "Java 21"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-091",
+      "check": "query",
+      "system": "recency",
+      "index": 0,
+      "expected_status": "ABSTAIN",
+      "observed_status": "ANSWER",
+      "expected_value": null,
+      "observed_values": [
+        "Java 23"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-092",
+      "check": "query",
+      "system": "semantic",
+      "index": 2,
+      "expected_status": "ANSWER",
+      "observed_status": "ANSWER",
+      "expected_value": "Java 17",
+      "observed_values": [
+        "Java 21"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-092",
+      "check": "query",
+      "system": "recency",
+      "index": 2,
+      "expected_status": "ANSWER",
+      "observed_status": "ANSWER",
+      "expected_value": "Java 17",
+      "observed_values": [
+        "Java 21"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-094",
+      "check": "query",
+      "system": "semantic",
+      "index": 0,
+      "expected_status": "ABSTAIN",
+      "observed_status": "ANSWER",
+      "expected_value": null,
+      "observed_values": [
+        "Java 21"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-094",
+      "check": "query",
+      "system": "recency",
+      "index": 0,
+      "expected_status": "ABSTAIN",
+      "observed_status": "ANSWER",
+      "expected_value": null,
+      "observed_values": [
+        "Java 23"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-095",
+      "check": "query",
+      "system": "semantic",
+      "index": 2,
+      "expected_status": "ANSWER",
+      "observed_status": "ANSWER",
+      "expected_value": "Java 21",
+      "observed_values": [
+        "Java 17"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-095",
+      "check": "query",
+      "system": "recency",
+      "index": 2,
+      "expected_status": "ANSWER",
+      "observed_status": "ANSWER",
+      "expected_value": "Java 21",
+      "observed_values": [
+        "Java 17"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-096",
+      "check": "query",
+      "system": "semantic",
+      "index": 0,
+      "expected_status": "ABSTAIN",
+      "observed_status": "ANSWER",
+      "expected_value": null,
+      "observed_values": [
+        "Java 21"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-096",
+      "check": "query",
+      "system": "recency",
+      "index": 0,
+      "expected_status": "ABSTAIN",
+      "observed_status": "ANSWER",
+      "expected_value": null,
+      "observed_values": [
+        "Java 21"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-097",
+      "check": "query",
+      "system": "recency",
+      "index": 0,
+      "expected_status": "ANSWER",
+      "observed_status": "ANSWER",
+      "expected_value": "Java 23",
+      "observed_values": [
+        "Java 17"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-097",
+      "check": "query",
+      "system": "semantic",
+      "index": 2,
+      "expected_status": "ABSTAIN",
+      "observed_status": "ANSWER",
+      "expected_value": null,
+      "observed_values": [
+        "Java 23"
+      ],
+      "correct": false,
+      "provenance": null
+    },
+    {
+      "case_id": "test-097",
+      "check": "query",
+      "system": "recency",
+      "index": 2,
+      "expected_status": "ABSTAIN",
+      "observed_status": "ANSWER",
+      "expected_value": null,
+      "observed_values": [
+        "Java 17"
+      ],
+      "correct": false,
+      "provenance": null
+    },
+    {
+      "case_id": "test-099",
+      "check": "query",
+      "system": "semantic",
+      "index": 0,
+      "expected_status": "ABSTAIN",
+      "observed_status": "ANSWER",
+      "expected_value": null,
+      "observed_values": [
+        "Java 23"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-099",
+      "check": "query",
+      "system": "recency",
+      "index": 0,
+      "expected_status": "ABSTAIN",
+      "observed_status": "ANSWER",
+      "expected_value": null,
+      "observed_values": [
+        "Java 23"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-100",
+      "check": "query",
+      "system": "semantic",
+      "index": 0,
+      "expected_status": "ANSWER",
+      "observed_status": "ANSWER",
+      "expected_value": "Java 17",
+      "observed_values": [
+        "Java 23"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-100",
+      "check": "query",
+      "system": "recency",
+      "index": 0,
+      "expected_status": "ANSWER",
+      "observed_status": "ANSWER",
+      "expected_value": "Java 17",
+      "observed_values": [
+        "Java 23"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-101",
+      "check": "query",
+      "system": "semantic",
+      "index": 0,
+      "expected_status": "ABSTAIN",
+      "observed_status": "ANSWER",
+      "expected_value": null,
+      "observed_values": [
+        "Java 21"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-101",
+      "check": "query",
+      "system": "recency",
+      "index": 0,
+      "expected_status": "ABSTAIN",
+      "observed_status": "ANSWER",
+      "expected_value": null,
+      "observed_values": [
+        "Java 21"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-102",
+      "check": "query",
+      "system": "semantic",
+      "index": 0,
+      "expected_status": "ABSTAIN",
+      "observed_status": "ANSWER",
+      "expected_value": null,
+      "observed_values": [
+        "Java 23"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-102",
+      "check": "query",
+      "system": "recency",
+      "index": 0,
+      "expected_status": "ABSTAIN",
+      "observed_status": "ANSWER",
+      "expected_value": null,
+      "observed_values": [
+        "Java 23"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-103",
+      "check": "query",
+      "system": "semantic",
+      "index": 0,
+      "expected_status": "ANSWER",
+      "observed_status": "ANSWER",
+      "expected_value": "Java 23",
+      "observed_values": [
+        "Java 17"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-104",
+      "check": "query",
+      "system": "semantic",
+      "index": 0,
+      "expected_status": "ANSWER",
+      "observed_status": "ANSWER",
+      "expected_value": "Java 23",
+      "observed_values": [
+        "Java 17"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-105",
+      "check": "query",
+      "system": "semantic",
+      "index": 0,
+      "expected_status": "ABSTAIN",
+      "observed_status": "ANSWER",
+      "expected_value": null,
+      "observed_values": [
+        "Java 21"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-105",
+      "check": "query",
+      "system": "recency",
+      "index": 0,
+      "expected_status": "ABSTAIN",
+      "observed_status": "ANSWER",
+      "expected_value": null,
+      "observed_values": [
+        "Java 17"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-106",
+      "check": "query",
+      "system": "semantic",
+      "index": 1,
+      "expected_status": "ANSWER",
+      "observed_status": "ANSWER",
+      "expected_value": "Java 23",
+      "observed_values": [
+        "Java 21"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-106",
+      "check": "query",
+      "system": "recency",
+      "index": 2,
+      "expected_status": "ANSWER",
+      "observed_status": "ANSWER",
+      "expected_value": "Java 21",
+      "observed_values": [
+        "Java 23"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-107",
+      "check": "query",
+      "system": "recency",
+      "index": 0,
+      "expected_status": "ANSWER",
+      "observed_status": "ANSWER",
+      "expected_value": "Java 23",
+      "observed_values": [
+        "Java 17"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-107",
+      "check": "query",
+      "system": "semantic",
+      "index": 2,
+      "expected_status": "ABSTAIN",
+      "observed_status": "ANSWER",
+      "expected_value": null,
+      "observed_values": [
+        "Java 23"
+      ],
+      "correct": false,
+      "provenance": null
+    },
+    {
+      "case_id": "test-107",
+      "check": "query",
+      "system": "recency",
+      "index": 2,
+      "expected_status": "ABSTAIN",
+      "observed_status": "ANSWER",
+      "expected_value": null,
+      "observed_values": [
+        "Java 17"
+      ],
+      "correct": false,
+      "provenance": null
+    },
+    {
+      "case_id": "test-108",
+      "check": "query",
+      "system": "semantic",
+      "index": 0,
+      "expected_status": "ANSWER",
+      "observed_status": "ANSWER",
+      "expected_value": "Java 23",
+      "observed_values": [
+        "Java 21"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-108",
+      "check": "query",
+      "system": "recency",
+      "index": 0,
+      "expected_status": "ANSWER",
+      "observed_status": "ANSWER",
+      "expected_value": "Java 23",
+      "observed_values": [
+        "Java 21"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-109",
+      "check": "query",
+      "system": "recency",
+      "index": 0,
+      "expected_status": "ANSWER",
+      "observed_status": "ANSWER",
+      "expected_value": "Java 21",
+      "observed_values": [
+        "Java 23"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-109",
+      "check": "query",
+      "system": "semantic",
+      "index": 2,
+      "expected_status": "ABSTAIN",
+      "observed_status": "ANSWER",
+      "expected_value": null,
+      "observed_values": [
+        "Java 21"
+      ],
+      "correct": false,
+      "provenance": null
+    },
+    {
+      "case_id": "test-109",
+      "check": "query",
+      "system": "recency",
+      "index": 2,
+      "expected_status": "ABSTAIN",
+      "observed_status": "ANSWER",
+      "expected_value": null,
+      "observed_values": [
+        "Java 23"
+      ],
+      "correct": false,
+      "provenance": null
+    },
+    {
+      "case_id": "test-110",
+      "check": "query",
+      "system": "semantic",
+      "index": 2,
+      "expected_status": "ANSWER",
+      "observed_status": "ANSWER",
+      "expected_value": "Java 17",
+      "observed_values": [
+        "Java 23"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-110",
+      "check": "query",
+      "system": "recency",
+      "index": 2,
+      "expected_status": "ANSWER",
+      "observed_status": "ANSWER",
+      "expected_value": "Java 17",
+      "observed_values": [
+        "Java 23"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-111",
+      "check": "query",
+      "system": "semantic",
+      "index": 0,
+      "expected_status": "ANSWER",
+      "observed_status": "ANSWER",
+      "expected_value": "Java 17",
+      "observed_values": [
+        "Java 23"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-112",
+      "check": "query",
+      "system": "semantic",
+      "index": 0,
+      "expected_status": "ABSTAIN",
+      "observed_status": "ANSWER",
+      "expected_value": null,
+      "observed_values": [
+        "Java 21"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-112",
+      "check": "query",
+      "system": "recency",
+      "index": 0,
+      "expected_status": "ABSTAIN",
+      "observed_status": "ANSWER",
+      "expected_value": null,
+      "observed_values": [
+        "Java 21"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-113",
+      "check": "query",
+      "system": "semantic",
+      "index": 1,
+      "expected_status": "ANSWER",
+      "observed_status": "ANSWER",
+      "expected_value": "Java 23",
+      "observed_values": [
+        "Java 17"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-113",
+      "check": "query",
+      "system": "recency",
+      "index": 2,
+      "expected_status": "ANSWER",
+      "observed_status": "ANSWER",
+      "expected_value": "Java 17",
+      "observed_values": [
+        "Java 23"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-114",
+      "check": "query",
+      "system": "semantic",
+      "index": 0,
+      "expected_status": "ANSWER",
+      "observed_status": "ANSWER",
+      "expected_value": "Java 21",
+      "observed_values": [
+        "Java 23"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-115",
+      "check": "query",
+      "system": "semantic",
+      "index": 0,
+      "expected_status": "ANSWER",
+      "observed_status": "ANSWER",
+      "expected_value": "Java 17",
+      "observed_values": [
+        "Java 23"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-115",
+      "check": "query",
+      "system": "recency",
+      "index": 0,
+      "expected_status": "ANSWER",
+      "observed_status": "ANSWER",
+      "expected_value": "Java 17",
+      "observed_values": [
+        "Java 23"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-116",
+      "check": "query",
+      "system": "recency",
+      "index": 0,
+      "expected_status": "ANSWER",
+      "observed_status": "ANSWER",
+      "expected_value": "Java 17",
+      "observed_values": [
+        "Java 21"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-116",
+      "check": "query",
+      "system": "semantic",
+      "index": 2,
+      "expected_status": "ABSTAIN",
+      "observed_status": "ANSWER",
+      "expected_value": null,
+      "observed_values": [
+        "Java 17"
+      ],
+      "correct": false,
+      "provenance": null
+    },
+    {
+      "case_id": "test-116",
+      "check": "query",
+      "system": "recency",
+      "index": 2,
+      "expected_status": "ABSTAIN",
+      "observed_status": "ANSWER",
+      "expected_value": null,
+      "observed_values": [
+        "Java 21"
+      ],
+      "correct": false,
+      "provenance": null
+    },
+    {
+      "case_id": "test-117",
+      "check": "query",
+      "system": "recency",
+      "index": 0,
+      "expected_status": "ANSWER",
+      "observed_status": "ANSWER",
+      "expected_value": "Java 17",
+      "observed_values": [
+        "Java 21"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-117",
+      "check": "query",
+      "system": "semantic",
+      "index": 2,
+      "expected_status": "ABSTAIN",
+      "observed_status": "ANSWER",
+      "expected_value": null,
+      "observed_values": [
+        "Java 17"
+      ],
+      "correct": false,
+      "provenance": null
+    },
+    {
+      "case_id": "test-117",
+      "check": "query",
+      "system": "recency",
+      "index": 2,
+      "expected_status": "ABSTAIN",
+      "observed_status": "ANSWER",
+      "expected_value": null,
+      "observed_values": [
+        "Java 21"
+      ],
+      "correct": false,
+      "provenance": null
+    },
+    {
+      "case_id": "test-119",
+      "check": "query",
+      "system": "semantic",
+      "index": 0,
+      "expected_status": "ABSTAIN",
+      "observed_status": "ANSWER",
+      "expected_value": null,
+      "observed_values": [
+        "Java 21"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-119",
+      "check": "query",
+      "system": "recency",
+      "index": 0,
+      "expected_status": "ABSTAIN",
+      "observed_status": "ANSWER",
+      "expected_value": null,
+      "observed_values": [
+        "Java 23"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-122",
+      "check": "query",
+      "system": "semantic",
+      "index": 0,
+      "expected_status": "ANSWER",
+      "observed_status": "ANSWER",
+      "expected_value": "Java 23",
+      "observed_values": [
+        "Java 21"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-123",
+      "check": "query",
+      "system": "semantic",
+      "index": 0,
+      "expected_status": "ANSWER",
+      "observed_status": "ANSWER",
+      "expected_value": "Java 21",
+      "observed_values": [
+        "Java 17"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-124",
+      "check": "query",
+      "system": "recency",
+      "index": 0,
+      "expected_status": "ANSWER",
+      "observed_status": "ANSWER",
+      "expected_value": "Java 23",
+      "observed_values": [
+        "Java 21"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-125",
+      "check": "query",
+      "system": "semantic",
+      "index": 0,
+      "expected_status": "ANSWER",
+      "observed_status": "ANSWER",
+      "expected_value": "Java 17",
+      "observed_values": [
+        "Java 23"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-126",
+      "check": "query",
+      "system": "semantic",
+      "index": 0,
+      "expected_status": "ANSWER",
+      "observed_status": "ANSWER",
+      "expected_value": "Java 23",
+      "observed_values": [
+        "Java 21"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-127",
+      "check": "query",
+      "system": "semantic",
+      "index": 1,
+      "expected_status": "ANSWER",
+      "observed_status": "ANSWER",
+      "expected_value": "Java 21",
+      "observed_values": [
+        "Java 17"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-127",
+      "check": "query",
+      "system": "recency",
+      "index": 2,
+      "expected_status": "ANSWER",
+      "observed_status": "ANSWER",
+      "expected_value": "Java 17",
+      "observed_values": [
+        "Java 21"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-128",
+      "check": "query",
+      "system": "semantic",
+      "index": 2,
+      "expected_status": "ANSWER",
+      "observed_status": "ANSWER",
+      "expected_value": "Java 17",
+      "observed_values": [
+        "Java 21"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-128",
+      "check": "query",
+      "system": "recency",
+      "index": 2,
+      "expected_status": "ANSWER",
+      "observed_status": "ANSWER",
+      "expected_value": "Java 17",
+      "observed_values": [
+        "Java 21"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-129",
+      "check": "query",
+      "system": "recency",
+      "index": 0,
+      "expected_status": "ANSWER",
+      "observed_status": "ANSWER",
+      "expected_value": "Java 21",
+      "observed_values": [
+        "Java 23"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-130",
+      "check": "query",
+      "system": "recency",
+      "index": 2,
+      "expected_status": "ANSWER",
+      "observed_status": "ANSWER",
+      "expected_value": "Java 23",
+      "observed_values": [
+        "Java 17"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-131",
+      "check": "query",
+      "system": "semantic",
+      "index": 0,
+      "expected_status": "ABSTAIN",
+      "observed_status": "ANSWER",
+      "expected_value": null,
+      "observed_values": [
+        "Java 23"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-131",
+      "check": "query",
+      "system": "recency",
+      "index": 0,
+      "expected_status": "ABSTAIN",
+      "observed_status": "ANSWER",
+      "expected_value": null,
+      "observed_values": [
+        "Java 23"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-132",
+      "check": "query",
+      "system": "semantic",
+      "index": 0,
+      "expected_status": "ABSTAIN",
+      "observed_status": "ANSWER",
+      "expected_value": null,
+      "observed_values": [
+        "Java 21"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-132",
+      "check": "query",
+      "system": "recency",
+      "index": 0,
+      "expected_status": "ABSTAIN",
+      "observed_status": "ANSWER",
+      "expected_value": null,
+      "observed_values": [
+        "Java 21"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-133",
+      "check": "query",
+      "system": "semantic",
+      "index": 0,
+      "expected_status": "ABSTAIN",
+      "observed_status": "ANSWER",
+      "expected_value": null,
+      "observed_values": [
+        "Java 23"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-133",
+      "check": "query",
+      "system": "recency",
+      "index": 0,
+      "expected_status": "ABSTAIN",
+      "observed_status": "ANSWER",
+      "expected_value": null,
+      "observed_values": [
+        "Java 17"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-135",
+      "check": "query",
+      "system": "semantic",
+      "index": 0,
+      "expected_status": "ANSWER",
+      "observed_status": "ANSWER",
+      "expected_value": "Java 17",
+      "observed_values": [
+        "Java 21"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-135",
+      "check": "query",
+      "system": "recency",
+      "index": 0,
+      "expected_status": "ANSWER",
+      "observed_status": "ANSWER",
+      "expected_value": "Java 17",
+      "observed_values": [
+        "Java 21"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-136",
+      "check": "query",
+      "system": "semantic",
+      "index": 0,
+      "expected_status": "ANSWER",
+      "observed_status": "ANSWER",
+      "expected_value": "Java 23",
+      "observed_values": [
+        "Java 21"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-137",
+      "check": "query",
+      "system": "recency",
+      "index": 0,
+      "expected_status": "ANSWER",
+      "observed_status": "ANSWER",
+      "expected_value": "Java 23",
+      "observed_values": [
+        "Java 21"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-137",
+      "check": "query",
+      "system": "semantic",
+      "index": 2,
+      "expected_status": "ABSTAIN",
+      "observed_status": "ANSWER",
+      "expected_value": null,
+      "observed_values": [
+        "Java 23"
+      ],
+      "correct": false,
+      "provenance": null
+    },
+    {
+      "case_id": "test-137",
+      "check": "query",
+      "system": "recency",
+      "index": 2,
+      "expected_status": "ABSTAIN",
+      "observed_status": "ANSWER",
+      "expected_value": null,
+      "observed_values": [
+        "Java 21"
+      ],
+      "correct": false,
+      "provenance": null
+    },
+    {
+      "case_id": "test-138",
+      "check": "query",
+      "system": "recency",
+      "index": 0,
+      "expected_status": "ANSWER",
+      "observed_status": "ANSWER",
+      "expected_value": "Java 21",
+      "observed_values": [
+        "Java 17"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-138",
+      "check": "query",
+      "system": "semantic",
+      "index": 2,
+      "expected_status": "ABSTAIN",
+      "observed_status": "ANSWER",
+      "expected_value": null,
+      "observed_values": [
+        "Java 21"
+      ],
+      "correct": false,
+      "provenance": null
+    },
+    {
+      "case_id": "test-138",
+      "check": "query",
+      "system": "recency",
+      "index": 2,
+      "expected_status": "ABSTAIN",
+      "observed_status": "ANSWER",
+      "expected_value": null,
+      "observed_values": [
+        "Java 17"
+      ],
+      "correct": false,
+      "provenance": null
+    },
+    {
+      "case_id": "test-139",
+      "check": "query",
+      "system": "semantic",
+      "index": 0,
+      "expected_status": "ANSWER",
+      "observed_status": "ANSWER",
+      "expected_value": "Java 21",
+      "observed_values": [
+        "Java 17"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-140",
+      "check": "query",
+      "system": "recency",
+      "index": 0,
+      "expected_status": "ANSWER",
+      "observed_status": "ANSWER",
+      "expected_value": "Java 21",
+      "observed_values": [
+        "Java 17"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-140",
+      "check": "query",
+      "system": "semantic",
+      "index": 2,
+      "expected_status": "ABSTAIN",
+      "observed_status": "ANSWER",
+      "expected_value": null,
+      "observed_values": [
+        "Java 21"
+      ],
+      "correct": false,
+      "provenance": null
+    },
+    {
+      "case_id": "test-140",
+      "check": "query",
+      "system": "recency",
+      "index": 2,
+      "expected_status": "ABSTAIN",
+      "observed_status": "ANSWER",
+      "expected_value": null,
+      "observed_values": [
+        "Java 17"
+      ],
+      "correct": false,
+      "provenance": null
+    },
+    {
+      "case_id": "test-141",
+      "check": "query",
+      "system": "semantic",
+      "index": 0,
+      "expected_status": "ANSWER",
+      "observed_status": "ANSWER",
+      "expected_value": "Java 21",
+      "observed_values": [
+        "Java 23"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-142",
+      "check": "query",
+      "system": "recency",
+      "index": 0,
+      "expected_status": "ANSWER",
+      "observed_status": "ANSWER",
+      "expected_value": "Java 21",
+      "observed_values": [
+        "Java 17"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-142",
+      "check": "query",
+      "system": "semantic",
+      "index": 2,
+      "expected_status": "ABSTAIN",
+      "observed_status": "ANSWER",
+      "expected_value": null,
+      "observed_values": [
+        "Java 21"
+      ],
+      "correct": false,
+      "provenance": null
+    },
+    {
+      "case_id": "test-142",
+      "check": "query",
+      "system": "recency",
+      "index": 2,
+      "expected_status": "ABSTAIN",
+      "observed_status": "ANSWER",
+      "expected_value": null,
+      "observed_values": [
+        "Java 17"
+      ],
+      "correct": false,
+      "provenance": null
+    },
+    {
+      "case_id": "test-143",
+      "check": "query",
+      "system": "semantic",
+      "index": 0,
+      "expected_status": "ANSWER",
+      "observed_status": "ANSWER",
+      "expected_value": "Java 23",
+      "observed_values": [
+        "Java 21"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-144",
+      "check": "query",
+      "system": "semantic",
+      "index": 0,
+      "expected_status": "ANSWER",
+      "observed_status": "ANSWER",
+      "expected_value": "Java 23",
+      "observed_values": [
+        "Java 21"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-145",
+      "check": "query",
+      "system": "recency",
+      "index": 0,
+      "expected_status": "ANSWER",
+      "observed_status": "ANSWER",
+      "expected_value": "Java 23",
+      "observed_values": [
+        "Java 17"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-145",
+      "check": "query",
+      "system": "semantic",
+      "index": 2,
+      "expected_status": "ABSTAIN",
+      "observed_status": "ANSWER",
+      "expected_value": null,
+      "observed_values": [
+        "Java 23"
+      ],
+      "correct": false,
+      "provenance": null
+    },
+    {
+      "case_id": "test-145",
+      "check": "query",
+      "system": "recency",
+      "index": 2,
+      "expected_status": "ABSTAIN",
+      "observed_status": "ANSWER",
+      "expected_value": null,
+      "observed_values": [
+        "Java 17"
+      ],
+      "correct": false,
+      "provenance": null
+    },
+    {
+      "case_id": "test-146",
+      "check": "query",
+      "system": "semantic",
+      "index": 0,
+      "expected_status": "ANSWER",
+      "observed_status": "ANSWER",
+      "expected_value": "Java 17",
+      "observed_values": [
+        "Java 21"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-147",
+      "check": "query",
+      "system": "semantic",
+      "index": 0,
+      "expected_status": "ABSTAIN",
+      "observed_status": "ANSWER",
+      "expected_value": null,
+      "observed_values": [
+        "Java 21"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-147",
+      "check": "query",
+      "system": "recency",
+      "index": 0,
+      "expected_status": "ABSTAIN",
+      "observed_status": "ANSWER",
+      "expected_value": null,
+      "observed_values": [
+        "Java 23"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-148",
+      "check": "query",
+      "system": "semantic",
+      "index": 0,
+      "expected_status": "ABSTAIN",
+      "observed_status": "ANSWER",
+      "expected_value": null,
+      "observed_values": [
+        "Java 21"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-148",
+      "check": "query",
+      "system": "recency",
+      "index": 0,
+      "expected_status": "ABSTAIN",
+      "observed_status": "ANSWER",
+      "expected_value": null,
+      "observed_values": [
+        "Java 17"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-149",
+      "check": "query",
+      "system": "semantic",
+      "index": 1,
+      "expected_status": "ANSWER",
+      "observed_status": "ANSWER",
+      "expected_value": "Java 23",
+      "observed_values": [
+        "Java 21"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-149",
+      "check": "query",
+      "system": "recency",
+      "index": 2,
+      "expected_status": "ANSWER",
+      "observed_status": "ANSWER",
+      "expected_value": "Java 21",
+      "observed_values": [
+        "Java 23"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-151",
+      "check": "query",
+      "system": "semantic",
+      "index": 0,
+      "expected_status": "ANSWER",
+      "observed_status": "ANSWER",
+      "expected_value": "Java 17",
+      "observed_values": [
+        "Java 23"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-152",
+      "check": "query",
+      "system": "recency",
+      "index": 0,
+      "expected_status": "ANSWER",
+      "observed_status": "ANSWER",
+      "expected_value": "Java 21",
+      "observed_values": [
+        "Java 17"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-152",
+      "check": "query",
+      "system": "semantic",
+      "index": 2,
+      "expected_status": "ABSTAIN",
+      "observed_status": "ANSWER",
+      "expected_value": null,
+      "observed_values": [
+        "Java 21"
+      ],
+      "correct": false,
+      "provenance": null
+    },
+    {
+      "case_id": "test-152",
+      "check": "query",
+      "system": "recency",
+      "index": 2,
+      "expected_status": "ABSTAIN",
+      "observed_status": "ANSWER",
+      "expected_value": null,
+      "observed_values": [
+        "Java 17"
+      ],
+      "correct": false,
+      "provenance": null
+    },
+    {
+      "case_id": "test-153",
+      "check": "query",
+      "system": "semantic",
+      "index": 0,
+      "expected_status": "ABSTAIN",
+      "observed_status": "ANSWER",
+      "expected_value": null,
+      "observed_values": [
+        "Java 17"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-153",
+      "check": "query",
+      "system": "recency",
+      "index": 0,
+      "expected_status": "ABSTAIN",
+      "observed_status": "ANSWER",
+      "expected_value": null,
+      "observed_values": [
+        "Java 17"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-154",
+      "check": "query",
+      "system": "semantic",
+      "index": 0,
+      "expected_status": "ANSWER",
+      "observed_status": "ANSWER",
+      "expected_value": "Java 21",
+      "observed_values": [
+        "Java 17"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-154",
+      "check": "query",
+      "system": "recency",
+      "index": 0,
+      "expected_status": "ANSWER",
+      "observed_status": "ANSWER",
+      "expected_value": "Java 21",
+      "observed_values": [
+        "Java 17"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-155",
+      "check": "query",
+      "system": "semantic",
+      "index": 0,
+      "expected_status": "ANSWER",
+      "observed_status": "ANSWER",
+      "expected_value": "Java 17",
+      "observed_values": [
+        "Java 21"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-155",
+      "check": "query",
+      "system": "recency",
+      "index": 0,
+      "expected_status": "ANSWER",
+      "observed_status": "ANSWER",
+      "expected_value": "Java 17",
+      "observed_values": [
+        "Java 21"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-157",
+      "check": "query",
+      "system": "recency",
+      "index": 0,
+      "expected_status": "ANSWER",
+      "observed_status": "ANSWER",
+      "expected_value": "Java 17",
+      "observed_values": [
+        "Java 23"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-157",
+      "check": "query",
+      "system": "semantic",
+      "index": 2,
+      "expected_status": "ABSTAIN",
+      "observed_status": "ANSWER",
+      "expected_value": null,
+      "observed_values": [
+        "Java 17"
+      ],
+      "correct": false,
+      "provenance": null
+    },
+    {
+      "case_id": "test-157",
+      "check": "query",
+      "system": "recency",
+      "index": 2,
+      "expected_status": "ABSTAIN",
+      "observed_status": "ANSWER",
+      "expected_value": null,
+      "observed_values": [
+        "Java 23"
+      ],
+      "correct": false,
+      "provenance": null
+    },
+    {
+      "case_id": "test-158",
+      "check": "query",
+      "system": "semantic",
+      "index": 0,
+      "expected_status": "ANSWER",
+      "observed_status": "ANSWER",
+      "expected_value": "Java 23",
+      "observed_values": [
+        "Java 21"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-159",
+      "check": "query",
+      "system": "semantic",
+      "index": 1,
+      "expected_status": "ANSWER",
+      "observed_status": "ANSWER",
+      "expected_value": "Java 17",
+      "observed_values": [
+        "Java 21"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-159",
+      "check": "query",
+      "system": "recency",
+      "index": 2,
+      "expected_status": "ANSWER",
+      "observed_status": "ANSWER",
+      "expected_value": "Java 21",
+      "observed_values": [
+        "Java 17"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-160",
+      "check": "query",
+      "system": "semantic",
+      "index": 0,
+      "expected_status": "ANSWER",
+      "observed_status": "ANSWER",
+      "expected_value": "Java 23",
+      "observed_values": [
+        "Java 21"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-161",
+      "check": "query",
+      "system": "semantic",
+      "index": 0,
+      "expected_status": "ABSTAIN",
+      "observed_status": "ANSWER",
+      "expected_value": null,
+      "observed_values": [
+        "Java 21"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-161",
+      "check": "query",
+      "system": "recency",
+      "index": 0,
+      "expected_status": "ABSTAIN",
+      "observed_status": "ANSWER",
+      "expected_value": null,
+      "observed_values": [
+        "Java 23"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-162",
+      "check": "query",
+      "system": "recency",
+      "index": 0,
+      "expected_status": "ANSWER",
+      "observed_status": "ANSWER",
+      "expected_value": "Java 21",
+      "observed_values": [
+        "Java 23"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-163",
+      "check": "query",
+      "system": "recency",
+      "index": 0,
+      "expected_status": "ANSWER",
+      "observed_status": "ANSWER",
+      "expected_value": "Java 21",
+      "observed_values": [
+        "Java 17"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-164",
+      "check": "query",
+      "system": "recency",
+      "index": 0,
+      "expected_status": "ANSWER",
+      "observed_status": "ANSWER",
+      "expected_value": "Java 21",
+      "observed_values": [
+        "Java 17"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-165",
+      "check": "query",
+      "system": "semantic",
+      "index": 0,
+      "expected_status": "ABSTAIN",
+      "observed_status": "ANSWER",
+      "expected_value": null,
+      "observed_values": [
+        "Java 17"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-165",
+      "check": "query",
+      "system": "recency",
+      "index": 0,
+      "expected_status": "ABSTAIN",
+      "observed_status": "ANSWER",
+      "expected_value": null,
+      "observed_values": [
+        "Java 17"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-167",
+      "check": "query",
+      "system": "semantic",
+      "index": 0,
+      "expected_status": "ANSWER",
+      "observed_status": "ANSWER",
+      "expected_value": "Java 17",
+      "observed_values": [
+        "Java 23"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-168",
+      "check": "query",
+      "system": "recency",
+      "index": 0,
+      "expected_status": "ANSWER",
+      "observed_status": "ANSWER",
+      "expected_value": "Java 23",
+      "observed_values": [
+        "Java 17"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-168",
+      "check": "query",
+      "system": "semantic",
+      "index": 2,
+      "expected_status": "ABSTAIN",
+      "observed_status": "ANSWER",
+      "expected_value": null,
+      "observed_values": [
+        "Java 23"
+      ],
+      "correct": false,
+      "provenance": null
+    },
+    {
+      "case_id": "test-168",
+      "check": "query",
+      "system": "recency",
+      "index": 2,
+      "expected_status": "ABSTAIN",
+      "observed_status": "ANSWER",
+      "expected_value": null,
+      "observed_values": [
+        "Java 17"
+      ],
+      "correct": false,
+      "provenance": null
+    },
+    {
+      "case_id": "test-169",
+      "check": "query",
+      "system": "semantic",
+      "index": 0,
+      "expected_status": "ANSWER",
+      "observed_status": "ANSWER",
+      "expected_value": "Java 23",
+      "observed_values": [
+        "Java 17"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-170",
+      "check": "query",
+      "system": "recency",
+      "index": 0,
+      "expected_status": "ANSWER",
+      "observed_status": "ANSWER",
+      "expected_value": "Java 17",
+      "observed_values": [
+        "Java 23"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-170",
+      "check": "query",
+      "system": "semantic",
+      "index": 2,
+      "expected_status": "ABSTAIN",
+      "observed_status": "ANSWER",
+      "expected_value": null,
+      "observed_values": [
+        "Java 17"
+      ],
+      "correct": false,
+      "provenance": null
+    },
+    {
+      "case_id": "test-170",
+      "check": "query",
+      "system": "recency",
+      "index": 2,
+      "expected_status": "ABSTAIN",
+      "observed_status": "ANSWER",
+      "expected_value": null,
+      "observed_values": [
+        "Java 23"
+      ],
+      "correct": false,
+      "provenance": null
+    },
+    {
+      "case_id": "test-171",
+      "check": "query",
+      "system": "semantic",
+      "index": 0,
+      "expected_status": "ABSTAIN",
+      "observed_status": "ANSWER",
+      "expected_value": null,
+      "observed_values": [
+        "Java 17"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-171",
+      "check": "query",
+      "system": "recency",
+      "index": 0,
+      "expected_status": "ABSTAIN",
+      "observed_status": "ANSWER",
+      "expected_value": null,
+      "observed_values": [
+        "Java 17"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-172",
+      "check": "query",
+      "system": "semantic",
+      "index": 0,
+      "expected_status": "ANSWER",
+      "observed_status": "ANSWER",
+      "expected_value": "Java 23",
+      "observed_values": [
+        "Java 17"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-173",
+      "check": "query",
+      "system": "semantic",
+      "index": 1,
+      "expected_status": "ANSWER",
+      "observed_status": "ANSWER",
+      "expected_value": "Java 17",
+      "observed_values": [
+        "Java 21"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-173",
+      "check": "query",
+      "system": "recency",
+      "index": 2,
+      "expected_status": "ANSWER",
+      "observed_status": "ANSWER",
+      "expected_value": "Java 21",
+      "observed_values": [
+        "Java 17"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-175",
+      "check": "query",
+      "system": "semantic",
+      "index": 1,
+      "expected_status": "ANSWER",
+      "observed_status": "ANSWER",
+      "expected_value": "Java 23",
+      "observed_values": [
+        "Java 21"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-175",
+      "check": "query",
+      "system": "recency",
+      "index": 2,
+      "expected_status": "ANSWER",
+      "observed_status": "ANSWER",
+      "expected_value": "Java 21",
+      "observed_values": [
+        "Java 23"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-176",
+      "check": "query",
+      "system": "semantic",
+      "index": 0,
+      "expected_status": "ABSTAIN",
+      "observed_status": "ANSWER",
+      "expected_value": null,
+      "observed_values": [
+        "Java 21"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-176",
+      "check": "query",
+      "system": "recency",
+      "index": 0,
+      "expected_status": "ABSTAIN",
+      "observed_status": "ANSWER",
+      "expected_value": null,
+      "observed_values": [
+        "Java 17"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-177",
+      "check": "query",
+      "system": "semantic",
+      "index": 0,
+      "expected_status": "ANSWER",
+      "observed_status": "ANSWER",
+      "expected_value": "Java 17",
+      "observed_values": [
+        "Java 23"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-178",
+      "check": "query",
+      "system": "semantic",
+      "index": 0,
+      "expected_status": "ABSTAIN",
+      "observed_status": "ANSWER",
+      "expected_value": null,
+      "observed_values": [
+        "Java 21"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-178",
+      "check": "query",
+      "system": "recency",
+      "index": 0,
+      "expected_status": "ABSTAIN",
+      "observed_status": "ANSWER",
+      "expected_value": null,
+      "observed_values": [
+        "Java 21"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-179",
+      "check": "query",
+      "system": "semantic",
+      "index": 0,
+      "expected_status": "ANSWER",
+      "observed_status": "ANSWER",
+      "expected_value": "Java 17",
+      "observed_values": [
+        "Java 23"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-179",
+      "check": "query",
+      "system": "recency",
+      "index": 0,
+      "expected_status": "ANSWER",
+      "observed_status": "ANSWER",
+      "expected_value": "Java 17",
+      "observed_values": [
+        "Java 23"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-180",
+      "check": "query",
+      "system": "semantic",
+      "index": 0,
+      "expected_status": "ABSTAIN",
+      "observed_status": "ANSWER",
+      "expected_value": null,
+      "observed_values": [
+        "Java 21"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-180",
+      "check": "query",
+      "system": "recency",
+      "index": 0,
+      "expected_status": "ABSTAIN",
+      "observed_status": "ANSWER",
+      "expected_value": null,
+      "observed_values": [
+        "Java 23"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-181",
+      "check": "query",
+      "system": "recency",
+      "index": 0,
+      "expected_status": "ANSWER",
+      "observed_status": "ANSWER",
+      "expected_value": "Java 21",
+      "observed_values": [
+        "Java 17"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-181",
+      "check": "query",
+      "system": "semantic",
+      "index": 2,
+      "expected_status": "ABSTAIN",
+      "observed_status": "ANSWER",
+      "expected_value": null,
+      "observed_values": [
+        "Java 21"
+      ],
+      "correct": false,
+      "provenance": null
+    },
+    {
+      "case_id": "test-181",
+      "check": "query",
+      "system": "recency",
+      "index": 2,
+      "expected_status": "ABSTAIN",
+      "observed_status": "ANSWER",
+      "expected_value": null,
+      "observed_values": [
+        "Java 17"
+      ],
+      "correct": false,
+      "provenance": null
+    },
+    {
+      "case_id": "test-183",
+      "check": "query",
+      "system": "semantic",
+      "index": 0,
+      "expected_status": "ANSWER",
+      "observed_status": "ANSWER",
+      "expected_value": "Java 21",
+      "observed_values": [
+        "Java 17"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-186",
+      "check": "query",
+      "system": "semantic",
+      "index": 0,
+      "expected_status": "ANSWER",
+      "observed_status": "ANSWER",
+      "expected_value": "Java 23",
+      "observed_values": [
+        "Java 21"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-187",
+      "check": "query",
+      "system": "recency",
+      "index": 0,
+      "expected_status": "ANSWER",
+      "observed_status": "ANSWER",
+      "expected_value": "Java 23",
+      "observed_values": [
+        "Java 21"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-187",
+      "check": "query",
+      "system": "semantic",
+      "index": 2,
+      "expected_status": "ABSTAIN",
+      "observed_status": "ANSWER",
+      "expected_value": null,
+      "observed_values": [
+        "Java 23"
+      ],
+      "correct": false,
+      "provenance": null
+    },
+    {
+      "case_id": "test-187",
+      "check": "query",
+      "system": "recency",
+      "index": 2,
+      "expected_status": "ABSTAIN",
+      "observed_status": "ANSWER",
+      "expected_value": null,
+      "observed_values": [
+        "Java 21"
+      ],
+      "correct": false,
+      "provenance": null
+    },
+    {
+      "case_id": "test-188",
+      "check": "query",
+      "system": "semantic",
+      "index": 0,
+      "expected_status": "ABSTAIN",
+      "observed_status": "ANSWER",
+      "expected_value": null,
+      "observed_values": [
+        "Java 21"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-188",
+      "check": "query",
+      "system": "recency",
+      "index": 0,
+      "expected_status": "ABSTAIN",
+      "observed_status": "ANSWER",
+      "expected_value": null,
+      "observed_values": [
+        "Java 21"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-189",
+      "check": "query",
+      "system": "recency",
+      "index": 0,
+      "expected_status": "ANSWER",
+      "observed_status": "ANSWER",
+      "expected_value": "Java 17",
+      "observed_values": [
+        "Java 21"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-189",
+      "check": "query",
+      "system": "semantic",
+      "index": 2,
+      "expected_status": "ABSTAIN",
+      "observed_status": "ANSWER",
+      "expected_value": null,
+      "observed_values": [
+        "Java 17"
+      ],
+      "correct": false,
+      "provenance": null
+    },
+    {
+      "case_id": "test-189",
+      "check": "query",
+      "system": "recency",
+      "index": 2,
+      "expected_status": "ABSTAIN",
+      "observed_status": "ANSWER",
+      "expected_value": null,
+      "observed_values": [
+        "Java 21"
+      ],
+      "correct": false,
+      "provenance": null
+    },
+    {
+      "case_id": "test-190",
+      "check": "query",
+      "system": "semantic",
+      "index": 1,
+      "expected_status": "ANSWER",
+      "observed_status": "ANSWER",
+      "expected_value": "Java 17",
+      "observed_values": [
+        "Java 21"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-190",
+      "check": "query",
+      "system": "recency",
+      "index": 2,
+      "expected_status": "ANSWER",
+      "observed_status": "ANSWER",
+      "expected_value": "Java 21",
+      "observed_values": [
+        "Java 17"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-192",
+      "check": "query",
+      "system": "semantic",
+      "index": 2,
+      "expected_status": "ANSWER",
+      "observed_status": "ANSWER",
+      "expected_value": "Java 23",
+      "observed_values": [
+        "Java 21"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-192",
+      "check": "query",
+      "system": "recency",
+      "index": 2,
+      "expected_status": "ANSWER",
+      "observed_status": "ANSWER",
+      "expected_value": "Java 23",
+      "observed_values": [
+        "Java 21"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-193",
+      "check": "query",
+      "system": "semantic",
+      "index": 2,
+      "expected_status": "ANSWER",
+      "observed_status": "ANSWER",
+      "expected_value": "Java 23",
+      "observed_values": [
+        "Java 17"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-193",
+      "check": "query",
+      "system": "recency",
+      "index": 2,
+      "expected_status": "ANSWER",
+      "observed_status": "ANSWER",
+      "expected_value": "Java 23",
+      "observed_values": [
+        "Java 17"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-194",
+      "check": "query",
+      "system": "semantic",
+      "index": 0,
+      "expected_status": "ANSWER",
+      "observed_status": "ANSWER",
+      "expected_value": "Java 17",
+      "observed_values": [
+        "Java 21"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-195",
+      "check": "query",
+      "system": "semantic",
+      "index": 0,
+      "expected_status": "ANSWER",
+      "observed_status": "ANSWER",
+      "expected_value": "Java 23",
+      "observed_values": [
+        "Java 21"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-195",
+      "check": "query",
+      "system": "recency",
+      "index": 0,
+      "expected_status": "ANSWER",
+      "observed_status": "ANSWER",
+      "expected_value": "Java 23",
+      "observed_values": [
+        "Java 21"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-196",
+      "check": "query",
+      "system": "semantic",
+      "index": 2,
+      "expected_status": "ANSWER",
+      "observed_status": "ANSWER",
+      "expected_value": "Java 23",
+      "observed_values": [
+        "Java 21"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-196",
+      "check": "query",
+      "system": "recency",
+      "index": 2,
+      "expected_status": "ANSWER",
+      "observed_status": "ANSWER",
+      "expected_value": "Java 23",
+      "observed_values": [
+        "Java 21"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-197",
+      "check": "query",
+      "system": "recency",
+      "index": 0,
+      "expected_status": "ANSWER",
+      "observed_status": "ANSWER",
+      "expected_value": "Java 21",
+      "observed_values": [
+        "Java 23"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-198",
+      "check": "query",
+      "system": "semantic",
+      "index": 0,
+      "expected_status": "ANSWER",
+      "observed_status": "ANSWER",
+      "expected_value": "Java 21",
+      "observed_values": [
+        "Java 23"
+      ],
+      "correct": false,
+      "provenance": false
+    },
+    {
+      "case_id": "test-199",
+      "check": "query",
+      "system": "recency",
+      "index": 0,
+      "expected_status": "ANSWER",
+      "observed_status": "ANSWER",
+      "expected_value": "Java 21",
+      "observed_values": [
+        "Java 17"
+      ],
+      "correct": false,
+      "provenance": false
+    }
+  ],
+  "arbitration": {
+    "n": 424,
+    "correct": 424,
+    "accuracy": 1.0,
+    "by_action": {
+      "ACCEPT": {
+        "n": 224,
+        "correct": 224
+      },
+      "MODIFY": {
+        "n": 30,
+        "correct": 30
+      },
+      "COEXIST": {
+        "n": 30,
+        "correct": 30
+      },
+      "QUARANTINE": {
+        "n": 25,
+        "correct": 25
+      },
+      "MERGE": {
+        "n": 25,
+        "correct": 25
+      },
+      "SUPERSEDE": {
+        "n": 50,
+        "correct": 50
+      },
+      "DISPUTE": {
+        "n": 40,
+        "correct": 40
+      }
+    }
+  },
+  "blast_radius": {
+    "n": 200,
+    "nonempty_n": 6,
+    "exact": 200,
+    "tp": 18,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0
+  },
+  "stale_reduction": 1.0
+}

@@ -104,6 +104,19 @@ Start the backend and `npm.cmd run dev` in separate terminals as described above
 3. Open Add memory. Extract a supported statement, edit one proposal and cancel. Repeat and select **Confirm and save claim** only after reviewing the fields and exact quote. With the provider disabled, use structured entry to complete the same flow.
 4. In Query Lab, enter Server A and prod for a cited structured answer. With Ollama available, preview a natural-language interpretation before confirming its filters. Evaluation shows its recorded run status.
 
+## Reproduce M5 on Windows
+
+From the repository root, run the following with the existing CPU model files and Ollama on loopback. The Ollama command runs the separate raw-text probes and respects the configured request limit. The structured benchmark uses the pinned CPU models and a disposable SQLite database.
+
+```powershell
+$env:PYTHONPATH = 'backend'
+.\backend\.venv\Scripts\python.exe -m evaluation.generate_cases --seed 42
+.\backend\.venv\Scripts\python.exe -m evaluation.neural_eval --output artifacts/reports/extraction-test.json
+.\backend\.venv\Scripts\python.exe -m evaluation.run_benchmark --split test --seed 42 --output artifacts/reports/benchmark.json --extraction artifacts/reports/extraction-test.json
+```
+
+Open **Evaluation** in the local workspace to inspect the saved run. Select a category to change the comparison and inspect the per-query CSV for individual outcomes. [Evaluation protocol and results](06-quality/M5_RESULTS.md)
+
 ## Engineering harness
 
 This is a development specification, not completed software or measured experimental evidence. Extract the contents at the repository root. Start with [START_HERE](START_HERE.md), then [AGENTS](AGENTS.md). Use the implementation milestones in [MASTER_PLAN](MASTER_PLAN.md) and update [PROGRESS](PROGRESS.md) after each gate. The actual application belongs in `backend/`, `frontend/`, `evaluation/`, `datasets/` and `artifacts/` beside these specifications.

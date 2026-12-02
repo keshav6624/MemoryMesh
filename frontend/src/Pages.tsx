@@ -4,6 +4,7 @@ import { api, errorText, type Filters, type QueryResult, type Revision } from '.
 import type { Health } from './services/foundation'
 import { environments, predicates } from './Memories'
 import { EvidenceList, RequestState, Status, TimeFields, Trace, useRead } from './shared'
+import { BenchmarkReport } from './BenchmarkReport'
 
 function ClaimSummary({ item, inspect }: { item: Revision; inspect: (id: string) => void }) {
   return <div className="page-stack">
@@ -165,6 +166,7 @@ export function Evaluation({ version, demo }: { version: number; demo: ReactNode
   return <div className="page-stack">
     <RequestState {...data} />
     {data.data?.status === 'not_run' && <div className="empty"><ChartNoAxesColumn size={28} /><h3>Evaluation has yet to run</h3><p>Measured baseline results, latency and failure counts will appear after the held-out evaluation.</p></div>}
+    {data.data?.status === 'complete' && <BenchmarkReport report={data.data.report} />}
     {demo}
   </div>
 }
